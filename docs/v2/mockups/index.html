@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LumiAI v2 plan</title>
+<meta name="claude:search" content="Plan maestro para rehacer desde cero una app Android de linterna con Material 3 Expressive. Muestra cinco propuestas de interfaz como maquetas de móvil, la auditoría de la app anterior, la estrategia para Samsung One UI, monetización freemium con anuncios y pago único, requisitos de Google Play, roadmap y equipo por departamentos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1440;--bg2:#111c55;--ink:#eef1ff;--mute:#b4bce6;--beam:#ffe9a8;--acc:#ff6b6b;--line:#2a3680;--card:#16225f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Roboto Flex",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;font-weight:750;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 12px}
+a{color:var(--beam)}
+.lead{font-size:18px;color:var(--mute)}
+.nav{position:sticky;top:0;z-index:5;background:#0a1136ee;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:14px}
+.nav a:hover,.nav a:focus-visible{background:var(--card);outline:2px solid var(--beam)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:22px 0 0}
+.dec div{background:var(--card);border-radius:22px;padding:16px 18px}
+.dec b{display:block;color:var(--beam);font-size:15px;margin-bottom:4px}
+.light{background:#fbf7ec;color:#141a3a}
+.light .lead{color:#4a5275}
+.light a{color:#3346c8}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 22px}
+.opt{flex:none;width:300px;scroll-snap-align:start}
+.opt .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#ffe9a8;color:#3a2a00;margin-bottom:8px}
+.opt .tag.rec{background:var(--acc);color:#fff}
+.opt p{font-size:15px;color:#4a5275;margin:6px 0}
+.opt ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:#2b3256}
+.ctrl{display:flex;gap:10px;margin-bottom:6px}
+button{font:inherit;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#141a3a;color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* phone */
+.ph{width:280px;height:580px;border-radius:40px;background:#000;padding:10px;box-shadow:0 18px 40px #0004;margin-bottom:14px}
+.sc{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.sb{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:12px;font-weight:600}
+.ad{margin:8px 10px;border:1px dashed currentColor;border-radius:10px;padding:8px;text-align:center;font-size:12px;opacity:.75}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;font-weight:600;font-size:12.5px;white-space:nowrap}
+.lock{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:#ff6b6b;color:#fff}
+/* p1 */
+.s1{background:#17130a;color:#fff3d1}
+.s1 .orb{width:190px;height:190px;margin:34px auto 18px;display:grid;place-items:center;filter:drop-shadow(0 0 40px #ffd25e99)}
+.s1 .wav{margin:4px 26px 0;height:28px}
+.s1 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:18px 14px 0}.s1 .chip{flex:none}
+.s1 .chip{background:#2c2514;color:#ffe9a8}.s1 .chip.on{background:#ffd25e;color:#2a1d00}
+/* p2 */
+.s2{background:#eef0f7;color:#1a1d2e}
+.s2 .top{padding:8px 18px;font-weight:800;font-size:18px}
+.s2 .dial{margin:6px auto 0;width:210px;height:210px}
+.s2 .grp{display:flex;margin:14px 16px 0;gap:3px}
+.s2 .grp span{flex:1;text-align:center;padding:11px 0;background:#d9ddef;font-weight:700;font-size:12.5px}
+.s2 .grp span:first-child{border-radius:999px 8px 8px 999px;background:#3346c8;color:#fff}
+.s2 .grp span:last-child{border-radius:8px 999px 999px 8px}
+.s2 .pw{margin:16px auto 0;width:150px;height:58px;border-radius:20px;background:#1a1d2e;color:#ffe9a8;display:grid;place-items:center;font-weight:800;font-size:16px}
+.s2 .row{display:flex;justify-content:space-between;margin:14px 22px 0;font-size:12px;color:#5a6185}
+/* p3 */
+.s3{background:#fff8ee;color:#22180a}
+.s3 .top{display:flex;justify-content:space-between;align-items:center;padding:6px 16px;font-weight:800;font-size:19px}
+.s3 .hero{margin:6px 12px;border-radius:28px;background:#ffd25e;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.s3 .hero b{font-size:20px;display:block}
+.s3 .tg{width:64px;height:36px;border-radius:999px;background:#2a1d00;position:relative}
+.s3 .tg::after{content:"";position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#ffd25e}
+.s3 .bar{height:6px;border-radius:9px;background:#2a1d0033;margin-top:10px;overflow:hidden}.s3 .bar i{display:block;height:100%;width:72%;background:#2a1d00}
+.s3 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 12px}
+.s3 .t{border-radius:22px;padding:12px;background:#f4e7cf;min-height:72px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700}
+.s3 .t:nth-child(2){border-radius:22px 22px 22px 6px}.s3 .t:nth-child(3){border-radius:6px 22px 22px 22px}
+.s3 .t small{font-weight:500;color:#6b5a3a}
+.s3 .fab{position:absolute;right:14px;bottom:62px;background:#ff6b6b;color:#fff;border-radius:18px;padding:12px 14px;font-weight:800}
+/* p4 */
+.s4{background:#101418;color:#e8eef3}
+.s4 .pill{margin:18px auto 0;width:118px;height:330px;border-radius:52px;background:#2a3138;position:relative;overflow:hidden}
+.s4 .pill i{position:absolute;left:0;right:0;bottom:0;height:64%;background:#fff1c1}
+.s4 .pill b{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#2a1d00;font-size:22px}
+.s4 .hint{text-align:center;color:#9aa6b1;font-size:12px;margin-top:8px}
+.s4 .tb{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:4px;background:#2a3138;border-radius:999px;padding:6px}
+.s4 .tb span{padding:9px 11px;border-radius:999px;font-weight:700;font-size:12px}.s4 .tb span.on{background:#fff1c1;color:#2a1d00}
+/* p5 */
+.s5{background:linear-gradient(180deg,#fff4d8,#ffc98a);color:#3a2200}
+.s5 .big{flex:1;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;opacity:.7}
+.s5 .dots{display:flex;justify-content:center;gap:10px;margin-bottom:12px}
+.s5 .dots i{width:28px;height:28px;border-radius:50%;border:3px solid #fff}
+.s5 .tb{margin:0 12px 14px;display:flex;justify-content:space-around;background:#3a2200;color:#ffe9a8;border-radius:24px;padding:12px 6px;font-weight:700;font-size:12px}
+/* sections */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{background:var(--card);border-radius:18px;padding:14px 16px}
+.steps li b{color:var(--beam)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid #d9d2bf;vertical-align:top}
+th{font-size:13.5px;color:#4a5275}
+.road{display:grid;gap:8px}
+.road div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
+.road span{display:block;background:var(--beam);color:#2a1d00;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600}
+.road span.mic{background:var(--acc);color:#fff}
+.chk{columns:2 300px;padding-left:20px}
+.chk li{break-inside:avoid;margin-bottom:6px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.team div{background:#fff;border-radius:20px;padding:14px 16px;color:#141a3a}
+.team b{display:block}
+.team small{color:#4a5275;font-size:14px}
+.sheet{width:280px;border-radius:28px;background:#fff8ee;color:#22180a;padding:18px;box-shadow:0 14px 34px #0005}
+.sheet h3{font-size:20px}
+.prog{display:flex;gap:6px;margin:12px 0}.prog i{flex:1;height:8px;border-radius:9px;background:#e5d6b8}.prog i.d{background:#ff6b6b}
+.sheet .b1,.sheet .b2{display:block;text-align:center;border-radius:999px;padding:12px;font-weight:800;margin-top:8px}
+.sheet .b1{background:#2a1d00;color:#ffe9a8}.sheet .b2{background:#ffd25e}
+.src li{margin-bottom:4px;font-size:14.5px}
+code{background:#ffffff1a;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.light code{background:#141a3a14}
+@media(prefers-reduced-motion:no-preference){.s1 .orb path{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Secciones"><a href="#ui">5 interfaces</a><a href="#samsung">Samsung</a><a href="#auditoria">Auditoría</a><a href="#monet">Monetización</a><a href="#play">Google Play</a><a href="#roadmap">Roadmap</a><a href="#equipo">Equipo</a><a href="#repo">Repo</a><a href="#fuentes">Fuentes</a></nav>
+
+<header class="band"><div class="wrap">
+<h1>LumiAI v2: una linterna nueva, mínima para Play y lista para crecer</h1>
+<p class="lead">Plan para rehacer la app desde cero con Material 3 Expressive. Publicamos una 1.0 sin micrófono, sin cuentas y sin servicio en primer plano, y añadimos un tipo de luz en cada actualización.</p>
+<div class="dec">
+<div><b>Repo nuevo privado</b>El actual es público, tiene claves y 86 versiones de parches. Queda congelado como referencia.</div>
+<div><b>Samsung: una sola notificación</b>Linterna continua sin notificación propia; Samsung muestra la suya y la Now Bar. Se valida con un spike en el S26 Ultra.</div>
+<div><b>Gratis + Pro sin login</b>Pago único de por vida, o Pro 2 h viendo 3 anuncios recompensados seguidos.</div>
+<div><b>Te toca decidir</b>Qué interfaz, si reutilizamos el paquete actual y el precio del Pro.</div>
+</div>
+</div></header>
+
+<section class="band light" id="ui"><div class="wrap">
+<h2>Cinco propuestas de interfaz</h2>
+<p class="lead">Todas usan M3 Expressive (formas que cambian, movimiento con muelle, grupos de botones, barra flotante) y dejan sitio para banner. Recomiendo la 3, con el botón con forma de la 1.</p>
+<div class="ctrl"><button id="prev" aria-label="Anterior">Anterior</button><button id="next" aria-label="Siguiente">Siguiente</button></div>
+<div class="rail" id="rail">
+
+<article class="opt"><div class="ph"><div class="sc s1">
+<div class="sb"><span>21:47</span><span>94%</span></div>
+<div class="orb"><svg viewBox="0 0 200 200" width="190" height="190" aria-hidden="true"><path fill="#ffd25e" d="M100 6c14 0 18 14 31 18s26-6 35 5-1 24 3 37 18 20 18 34-14 18-18 31 6 26-5 35-24-1-37 3-20 18-34 18-18-14-31-18-26 6-35-5 1-24-3-37S6 114 6 100s14-18 18-31-6-26 5-35 24 1 37-3S86 6 100 6z"/><text x="100" y="107" text-anchor="middle" font-size="20" font-weight="800" fill="#2a1d00">Encendida</text></svg></div>
+<svg class="wav" viewBox="0 0 228 28" aria-hidden="true"><path d="M0 14q7-10 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0" fill="none" stroke="#ffd25e" stroke-width="5" stroke-linecap="round"/><path d="M160 14h68" stroke="#4a3f22" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="14" r="9" fill="#fff3d1"/></svg>
+<div style="text-align:center;color:#c9b98a;font-size:12px">Intensidad 70%</div>
+<div class="chips"><span class="chip on">Linterna</span><span class="chip">Pantalla</span><span class="chip">SOS</span><span class="chip">Estrobo <span class="lock">Pro</span></span></div>
+<div style="flex:1"></div><div class="ad">Banner adaptativo · anuncio</div>
+</div></div>
+<span class="tag">1 · Orbe</span><h3>Un botón enorme que cambia de forma</h3><p>La forma "galleta" gira y se transforma en círculo al apagar. Intensidad con el deslizador ondulado de M3 Expressive.</p><ul><li>Muy reconocible, ideal para la ficha</li><li>Los modos se esconden en chips: escala peor con 8 modos</li></ul></article>
+
+<article class="opt"><div class="ph"><div class="sc s2">
+<div class="sb"><span>21:47</span><span>94%</span></div>
+<div class="top">LumiAI</div>
+<svg class="dial" viewBox="0 0 210 210" aria-hidden="true"><circle cx="105" cy="105" r="84" fill="none" stroke="#d9ddef" stroke-width="22"/><circle cx="105" cy="105" r="84" fill="none" stroke="#3346c8" stroke-width="22" stroke-linecap="round" stroke-dasharray="370 528" transform="rotate(135 105 105)"/><circle cx="105" cy="105" r="58" fill="#fff"/><text x="105" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#1a1d2e">70%</text><text x="105" y="134" text-anchor="middle" font-size="11" fill="#5a6185">gira para ajustar</text></svg>
+<div class="grp"><span>LED</span><span>Pantalla</span><span>SOS</span></div>
+<div class="pw">Apagar</div>
+<div class="row"><span>Temporizador · 10 min <span class="lock">Pro</span></span><span>Estrobo <span class="lock">Pro</span></span></div>
+<div style="flex:1"></div><div class="ad">Banner adaptativo · anuncio</div>
+</div></div>
+<span class="tag">2 · Dial</span><h3>Instrumento de precisión</h3><p>Un dial circular para la intensidad y un ButtonGroup conectado para elegir fuente de luz. Claro y técnico.</p><ul><li>Saca partido a la intensidad real de Samsung (API 33+)</li><li>En móviles sin intensidad el dial pierde sentido</li></ul></article>
+
+<article class="opt"><div class="ph"><div class="sc s3">
+<div class="sb"><span>21:47</span><span>94%</span></div>
+<div class="top"><span>LumiAI</span><span class="chip" style="background:#ffd25e">Pro</span></div>
+<div class="hero"><div><small>Linterna</small><b>Encendida</b><div class="bar"><i></i></div></div><div class="tg" role="img" aria-label="Interruptor encendido"></div></div>
+<div class="grid">
+<div class="t">Pantalla<small>Blanca y cálida</small></div>
+<div class="t">SOS<small>Siempre gratis</small></div>
+<div class="t">Estrobo <small><span class="lock">Pro</span> 1–15 Hz</small></div>
+<div class="t">Morse <small><span class="lock">Pro</span> Próximamente</small></div>
+</div>
+<div class="ad">Banner adaptativo · anuncio</div>
+<div class="fab">3 anuncios = Pro 2 h</div>
+</div></div>
+<span class="tag rec">3 · Hub de tarjetas · recomendada</span><h3>Una tarjeta por tipo de luz</h3><p>La linterna arriba, siempre a un toque. Cada actualización añade una tarjeta con la etiqueta "Nuevo": el roadmap se ve dentro de la app.</p><ul><li>Escala de 3 a 10 modos sin rediseñar</li><li>El banner entra natural entre tarjetas</li></ul></article>
+
+<article class="opt"><div class="ph"><div class="sc s4">
+<div class="sb"><span>21:47</span><span>94%</span></div>
+<div class="ad" style="margin-top:4px">Banner · anuncio</div>
+<div class="pill"><i></i><b>64%</b></div>
+<div class="hint">Desliza para intensidad · toca para apagar</div>
+<div class="tb"><span class="on">LED</span><span>Pantalla</span><span>SOS</span><span>Más</span></div>
+</div></div>
+<span class="tag">4 · Barra vertical</span><h3>Como el brillo de One UI</h3><p>Una pastilla gigante que se arrastra con el pulgar, con barra de herramientas flotante. Se siente nativa en Samsung.</p><ul><li>Uso con una mano, muy rápido</li><li>Menos espacio para mostrar modos Pro</li></ul></article>
+
+<article class="opt"><div class="ph"><div class="sc s5">
+<div class="sb"><span>21:47</span><span>94%</span></div>
+<div class="big">La pantalla entera es la luz<br>2700 K · 85%</div>
+<div class="dots"><i style="background:#fff"></i><i style="background:#ffd9a0"></i><i style="background:#ff9f7a"></i><i style="background:#9fd0ff"></i><i style="background:#d8a8ff"></i></div>
+<div class="tb"><span>LED</span><span>Color</span><span>Timer</span><span>Ajustes</span></div>
+</div></div>
+<span class="tag">5 · Lámpara</span><h3>Luz de pantalla primero</h3><p>Abre directamente en luz de pantalla con temperatura de color; el LED es un botón más. Pensada para leer o ambiente.</p><ul><li>Distinta a toda la competencia</li><li>Sin sitio para banner mientras alumbra</li></ul></article>
+
+</div>
+</div></section>
+
+<section class="band" id="samsung"><div class="wrap two">
+<div>
+<h2>Samsung: dejar de pelear con la notificación del sistema</h2>
+<p>One UI muestra su propia notificación "Linterna encendida · Desactivar" y, desde One UI 8.5, una tarjeta en la Now Bar. Ninguna app puede ocultarlas. La app original añadía además la suya porque usaba un servicio en primer plano incluso para la luz continua: por eso había dos, y por eso parpadeaba en SOS.</p>
+<p>La competencia no lo "arregla": simplemente no añade una segunda. Eso haremos, y lo mediremos primero.</p>
+</div>
+<ol class="steps">
+<li><b>Un solo dueño del LED.</b> <code>core:torch</code> escucha <code>TorchCallback</code>, así el botón de Samsung, su tile y otras apps actualizan nuestra UI, tile y widget.</li>
+<li><b>Continuo sin notificación propia.</b> Sin servicio en primer plano; Samsung es el control de apagado en segundo plano.</li>
+<li><b>Patrones con la app visible en 1.0.</b> SOS y estrobo mantienen la pantalla encendida.</li>
+<li><b>Spike de una semana en el S26 Ultra.</b> Comparamos patrones por API de linterna frente a sesión de cámara (<code>FLASH_MODE_TORCH</code>), que podría evitar el parpadeo a cambio del punto verde de cámara.</li>
+</ol>
+</div></section>
+
+<section class="band light" id="auditoria"><div class="wrap">
+<h2>Lo que no repetimos de la app original</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Problema</th><th>Dónde se ve</th><th>En v2</th></tr></thead><tbody>
+<tr><td>Dos notificaciones y parpadeo en Samsung</td><td>Servicio en primer plano también para luz continua; experimento revertido</td><td>Sin notificación propia en continuo</td></tr>
+<tr><td>Login obligatorio para desbloquear</td><td>Firebase Auth; borrado de cuenta aparcado (plan Spark)</td><td>Sin cuentas: Play no exige borrado y la ficha de datos es mínima</td></tr>
+<tr><td>Cuatro niveles de acceso cambiantes</td><td>BASIC, PRO, ADVANCED, AI y suscripción</td><td>Gratis o Pro, con una sola matriz testeada</td></tr>
+<tr><td>Permisos sensibles desde el inicio</td><td>Micrófono, pantalla completa, servicio especial</td><td>1.0 solo con internet; micrófono en 1.6</td></tr>
+<tr><td>Pantallas de más de 1.000 líneas</td><td>Ajustes 1.501, Hub 1.036</td><td>Módulos por función, pantallas pequeñas</td></tr>
+<tr><td>Solo vertical</td><td>Apaisado hecho y revertido</td><td>Adaptativo: Android 16 ignora el bloqueo en tablets</td></tr>
+<tr><td>Parches de toolchain y librerías viejas</td><td>Flag de metadatos, Haze rechazado por Play</td><td>Dependencias al día con bot y ADR</td></tr>
+<tr><td>Repo público con material sensible</td><td>google-services, keystore, IDs AdMob, SHA-1</td><td>Repo privado, secretos solo en CI</td></tr>
+<tr><td>Agentes sin poder compilar</td><td>Memo de 1.760 líneas de fallos de CI</td><td>Entorno con SDK y emulador; screenshot tests</td></tr>
+<tr><td>Sin tile, widget ni atajos</td><td>No existen</td><td>Los tres en la 1.0</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="monet"><div class="wrap two">
+<div>
+<h2>Gratis útil, Pro por pago único o por anuncios</h2>
+<p><b>Gratis:</b> linterna con intensidad, luz de pantalla, SOS, tile y widget, con banner.</p>
+<p><b>Pro temporal:</b> 3 recompensados seguidos dan 2 h. Se avisa del número antes de empezar, se ve el progreso y no se puede encadenar mientras está activo. Es lo que AdMob exige para anuncios en lote.</p>
+<p><b>Pro permanente:</b> producto único no consumible (propuesta 2,99 €), restaurable en cualquier móvil con la misma cuenta de Google, sin anuncios.</p>
+<p><b>Intersticial:</b> solo en pausas naturales, como mucho uno cada 3 minutos, nunca al abrir ni en SOS. Puede tener botón de saltar; lo que no se puede saltar es el recompensado.</p>
+<p><b>Consentimiento:</b> UMP antes de cargar anuncios y "Opciones de privacidad" en Ajustes.</p>
+</div>
+<div class="sheet" role="img" aria-label="Maqueta de la hoja de desbloqueo">
+<h3>Desbloquea Pro</h3><p style="font-size:14px;color:#6b5a3a">Estrobo, Morse, colores y temporizador.</p>
+<div class="prog"><i class="d"></i><i class="d"></i><i></i></div>
+<div style="font-size:13px">2 de 3 anuncios vistos</div>
+<span class="b1">Ver anuncio 3 de 3 · Pro 2 h</span>
+<span class="b2">Pro para siempre · 2,99 €</span>
+</div>
+</div></section>
+
+<section class="band light" id="play"><div class="wrap">
+<h2>Lista para que Google la acepte en pruebas</h2>
+<ul class="chk">
+<li>Target API 36: obligatorio para apps nuevas y actualizaciones desde el 31 de agosto de 2026.</li>
+<li>Compatibilidad con páginas de memoria de 16 KB.</li>
+<li>Diseño adaptativo para tablets y plegables.</li>
+<li>Política de privacidad pública, enlazada en ficha y app.</li>
+<li>Seguridad de los datos: AdMob, Crashlytics y Analytics declarados.</li>
+<li>Declaraciones de anuncios y de ID de publicidad.</li>
+<li>Clasificación IARC y público de 13 años en adelante, fuera de Familias.</li>
+<li>Sin login: nada que declarar en acceso a la app ni borrado de cuenta.</li>
+<li>Sin servicio en primer plano en 1.0: sin declaración ni vídeo.</li>
+<li>Producto de Billing y cuentas de licencia de prueba.</li>
+<li>app-ads.txt en el dominio del desarrollador.</li>
+<li>Prueba cerrada: 12 testers activos 14 días seguidos si la cuenta personal es de después de noviembre de 2023. Reclutamos 15–20.</li>
+</ul>
+</div></section>
+
+<section class="band" id="roadmap"><div class="wrap">
+<h2>Un tipo de luz por actualización</h2>
+<p class="lead">Cada 2–3 semanas, con novedades, capturas nuevas y experimento de ficha. En rojo, las que traen permisos nuevos.</p>
+<div class="road">
+<div><b>S0</b><span style="width:30%">Spike Samsung, esqueleto y CI · 1 semana</span></div>
+<div><b>1.0</b><span style="width:70%">Linterna, intensidad, pantalla, SOS, tile, widget, anuncios, Pro · 3–4 semanas + 14 días de prueba</span></div>
+<div><b>1.1</b><span style="width:40%">Estrobo y temporizador</span></div>
+<div><b>1.2</b><span style="width:40%">Morse por texto</span></div>
+<div><b>1.3</b><span class="mic" style="width:45%">Baliza en segundo plano</span></div>
+<div><b>1.4</b><span style="width:40%">Lámpara de color</span></div>
+<div><b>1.5</b><span style="width:40%">Letrero LED</span></div>
+<div><b>1.6</b><span class="mic" style="width:55%">Música · micrófono</span></div>
+<div><b>1.7</b><span class="mic" style="width:65%">Alerta sonora en el dispositivo</span></div>
+</div>
+</div></section>
+
+<section class="band light" id="equipo"><div class="wrap">
+<h2>Un equipo por departamentos que cualquier IA puede continuar</h2>
+<p class="lead">Cada departamento es un rol con su fichero en <code>docs/team/</code> y su etiqueta de issues. La memoria compartida vive en el repo, no en una herramienta: <code>AGENTS.md</code> (reglas), <code>HANDOFF.md</code> (estado vivo), <code>docs/adr/</code> (decisiones) y <code>docs/LESSONS.md</code>. Claude, Codex/ChatGPT y Grok empiezan leyendo lo mismo y terminan actualizando <code>HANDOFF.md</code>.</p>
+<div class="team">
+<div><b>Producto y coordinación</b><small>Roadmap, prioridades, HANDOFF y criterios de aceptación</small></div>
+<div><b>Diseño M3 Expressive</b><small>Maquetas, tokens y accesibilidad (Figma)</small></div>
+<div><b>Android</b><small>Kotlin/Compose, módulos, CI y rendimiento</small></div>
+<div><b>Monetización</b><small>AdMob, UMP, Billing y Remote Config</small></div>
+<div><b>QA Samsung</b><small>Matriz S26 Ultra + Pixel, vídeos de evidencia</small></div>
+<div><b>Compliance Play</b><small>Datos, privacidad, declaraciones y prueba cerrada</small></div>
+<div><b>Marketing y ASO</b><small>Ficha, keywords, capturas, reseñas y testers</small></div>
+</div>
+<h3 style="margin-top:24px">Conectores y herramientas</h3>
+<p>Ya conectados y útiles: GitHub, Figma (sistema de diseño), Google Drive/Docs, Gmail y Calendar (reclutar testers), Canva (gráficos de ficha) y WordPress (política de privacidad y app-ads.txt en tu web). Conviene añadir: Firebase MCP oficial (Crashlytics y Remote Config), una cuenta de servicio de Google Play Developer API en CI para subir a pista interna, y Dependabot o Renovate.</p>
+</div></section>
+
+<section class="band" id="repo"><div class="wrap">
+<h2>Repo nuevo privado, mismo paquete si la ficha solo está en pruebas</h2>
+<ol class="steps">
+<li><b>Rama en el repo actual:</b> no. Sigue siendo público y mezcla 86 versiones de historia.</li>
+<li><b>Repo nuevo privado <code>lumiai-v2</code>:</b> sí. Historia limpia, AGENTS.md desde el primer commit, secretos solo en CI.</li>
+<li><b>Paquete:</b> reutilizar <code>com.mejoresiagratis.lumiai</code> conserva ficha, testers y progreso. Necesita la misma clave de subida y versión mayor que 86. Un paquete nuevo empieza ficha desde cero.</li>
+</ol>
+<p style="margin-top:16px">Los documentos del plan (PLAN, ADRs, AGENTS, HANDOFF, equipo) están en la rama de trabajo del repo actual, listos para copiarse al nuevo.</p>
+</div></section>
+
+<footer class="band light" id="fuentes"><div class="wrap">
+<h2>Fuentes</h2>
+<ul class="src">
+<li><a href="https://developer.android.com/google/play/requirements/target-sdk">Requisito de API objetivo de Google Play</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465">Requisitos de prueba para cuentas personales nuevas</a></li>
+<li><a href="https://support.google.com/admob/answer/7313578">Política de anuncios recompensados de AdMob</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/16965181">Servicios en primer plano y pantalla completa</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/compose-material3">Versiones de Compose Material 3</a></li>
+<li><a href="https://www.digitaltrends.com/phones/samsungs-one-ui-8-5-makes-controlling-your-flashflight-easier/">Linterna en la Now Bar de One UI 8.5</a></li>
+<li><a href="https://www.androidauthority.com/finest-android-flashlight-apps-with-no-extra-permissions-568939/">Linternas Android con pocos permisos</a></li>
+</ul>
+</div></footer>
+<script>
+{const r=document.getElementById('rail');const go=d=>{const w=r.querySelector('.opt').offsetWidth+22;r.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));document.getElementById('next').addEventListener('click',()=>go(1));
+r.tabIndex=0;r.setAttribute('aria-label','Propuestas de interfaz');r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});}
+</script>
+</body>
+</html>
