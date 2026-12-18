@@ -2,7 +2,6 @@ import java.util.Base64
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
@@ -15,7 +14,7 @@ val lumiVersionCode: Int = (project.findProperty("versionCode") as String?)?.toI
 
 android {
     namespace = "com.mejoresiagratis.lumiai"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.mejoresiagratis.lumiai"
@@ -78,6 +77,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        resValues = true
     }
 
     lint {
@@ -87,9 +87,6 @@ android {
     }
 }
 
-kotlin {
-    compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
-}
 
 dependencies {
     implementation(project(":core:designsystem"))

@@ -1,13 +1,12 @@
-# Toolchain heredada de la ultima build verde de v1 (AGP 8.12 / Kotlin 2.2.10 / Hilt 2.57.1).
-# Material3 se fija a 1.5.0 (estable, 18-nov-2026) porque trae M3 Expressive; el BOM aporta el resto.
+# Material3 1.5.0 (M3 Expressive estable, BOM 2026.11.01) exige compileSdk 37 y AGP >= 9.1 (CI, 18-dic-2026).
+# AGP 9 trae Kotlin integrado (sin plugin kotlin-android); KSP >= 2.3.6 y Hilt >= 2.59.2 por compatibilidad.
 # Subidas de toolchain: siempre coordinadas y con ADR (docs/LESSONS.md #3).
 [versions]
-agp = "8.12.0"
+agp = "9.1.1"
 kotlin = "2.2.10"
-ksp = "2.2.10-2.0.2"
-hilt = "2.57.1"
-composeBom = "2026.06.00"
-material3 = "1.5.0"
+ksp = "2.3.6"
+hilt = "2.59.2"
+composeBom = "2026.11.01"
 coreKtx = "1.13.1"
 splashscreen = "1.0.1"
 activityCompose = "1.9.2"
@@ -30,7 +29,7 @@ androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
 androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
 androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
-androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigation" }
 androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
@@ -44,7 +43,6 @@ turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
