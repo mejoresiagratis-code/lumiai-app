@@ -14,3 +14,7 @@ Fuente completa: rama `v1`, `docs/build-failures-memo.md`. Añade aquí las nuev
 10. IDs de notificación centralizados para evitar colisiones.
 11. La importancia de un canal de notificación es inmutable: cambiarla exige un ID de canal nuevo.
 12. Verificar el tipo real (`Flow` vs `StateFlow`) antes de usar `.value`.
+
+## Material3 1.5.0 obliga a AGP 9.1 y compileSdk 37 (18-dic-2026)
+Con AGP 8.12 falla `checkDebugAarMetadata`. AGP 9 trae Kotlin integrado: no aplicar `org.jetbrains.kotlin.android`,
+KSP >= 2.3.6, Hilt >= 2.59.2, `buildFeatures.resValues = true` si se usa `resValue`. targetSdk puede seguir en 36.
