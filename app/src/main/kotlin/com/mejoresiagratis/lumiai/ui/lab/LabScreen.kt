@@ -1,6 +1,11 @@
 package com.mejoresiagratis.lumiai.ui.lab
 
 import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.os.Build
+import android.widget.Toast
+import com.mejoresiagratis.lumiai.BuildConfig
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -105,6 +110,22 @@ fun LabScreen(onBack: () -> Unit, vm: LabViewModel = hiltViewModel()) {
                     Text("Limpiar", maxLines = 1)
                 }
             }
+            FilledTonalButton(
+                onClick = {
+                    val text = buildString {
+                        appendLine("LumiAI ${BuildConfig.VERSION_NAME} · ${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
+                        log.forEach { appendLine(it) }
+                    }
+                    context.getSystemService(ClipboardManager::class.java)
+                        ?.setPrimaryClip(ClipData.newPlainText("LumiAI lab", text))
+                    // Android 13+ ya muestra su propio aviso al copiar.
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                        Toast.makeText(context, "Registro copiado", Toast.LENGTH_SHORT).show()
+                    }
+                },
+                enabled = log.isNotEmpty(),
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text("Copiar registro (${log.size} líneas)") }
             Surface(
                 color = cs.surfaceContainerLowest,
                 shape = RoundedCornerShape(16.dp),
