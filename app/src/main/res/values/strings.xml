@@ -110,4 +110,17 @@
     <string name="privacy_options">Ad privacy options</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="version_label">Version %1$s</string>
+    <string name="torch_auto_off">Flashlight · auto off</string>
+    <string name="torch_auto_off_note">Turns the flashlight off after that time, even if you leave the app. It may be a little late when the phone is in deep sleep.</string>
+    <string name="strobe_presets">Presets</string>
+    <string name="strobe_preset_slow">Slow</string>
+    <string name="strobe_preset_party">Party</string>
+    <string name="strobe_preset_fast">Fast</string>
+    <string name="strobe_preset_max">Max</string>
+    <string name="strobe_flash_length">Flash length</string>
+    <string name="strobe_flash_short">Short</string>
+    <string name="strobe_flash_medium">Medium</string>
+    <string name="strobe_flash_long">Long</string>
+    <string name="strobe_warning_title">Photosensitivity warning</string>
+    <string name="strobe_warning_ok">I understand</string>
 </resources>

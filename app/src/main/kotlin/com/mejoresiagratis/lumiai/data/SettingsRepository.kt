@@ -32,10 +32,29 @@ data class Settings(
     val sosVibrate: Boolean = false,
     /** Ya se explicó y pidió el permiso de cámara para patrones en Samsung (ADR-002). */
     val cameraAsked: Boolean = false,
+    /** Linterna: apagado automático, índice en [TORCH_TIMERS_MIN] (0 = nunca). */
+    val torchAutoOff: Int = 0,
+    /** Estrobo: destellos por segundo 1..15. */
+    val strobeHz: Int = 8,
+    /** Estrobo: duración del destello, índice en [STROBE_DUTIES]. */
+    val strobeDuty: Int = 1,
+    /** Estrobo: 0 = LED, 1 = pantalla, 2 = ambos. */
+    val strobeSource: Int = 0,
+    /** Ya se mostró y aceptó el aviso de fotosensibilidad del estrobo. */
+    val strobeWarned: Boolean = false,
 )
 
 /** Minutos de apagado automático de Pantalla; 0 = nunca. */
 val SCREEN_TIMERS_MIN = listOf(0, 5, 15, 30)
+
+/** Minutos de apagado automático de la linterna; 0 = nunca. */
+val TORCH_TIMERS_MIN = listOf(0, 5, 15, 30)
+
+/** Fracción del ciclo con el LED encendido: destello corto / medio / largo. */
+val STROBE_DUTIES = listOf(0.2f, 0.5f, 0.8f)
+
+/** Preajustes del estrobo en destellos por segundo: lento / fiesta / rápido / máximo. */
+val STROBE_PRESETS_HZ = listOf(2, 5, 10, 15)
 
 /** Unidad Morse del SOS en ms para lento / normal / rápido. */
 val SOS_UNITS_MS = listOf(320L, 200L, 120L)
@@ -52,6 +71,11 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
     private val kSosSpeed = intPreferencesKey("sos_speed")
     private val kSosVibrate = booleanPreferencesKey("sos_vibrate")
     private val kCameraAsked = booleanPreferencesKey("camera_asked")
+    private val kTorchAutoOff = intPreferencesKey("torch_auto_off")
+    private val kStrobeHz = intPreferencesKey("strobe_hz")
+    private val kStrobeDuty = intPreferencesKey("strobe_duty")
+    private val kStrobeSource = intPreferencesKey("strobe_source")
+    private val kStrobeWarned = booleanPreferencesKey("strobe_warned")
 
     val settings: Flow<Settings> = store.data.map { p ->
         Settings(
@@ -65,6 +89,11 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
             sosSpeed = (p[kSosSpeed] ?: 1).coerceIn(0, SOS_UNITS_MS.lastIndex),
             sosVibrate = p[kSosVibrate] ?: false,
             cameraAsked = p[kCameraAsked] ?: false,
+            torchAutoOff = (p[kTorchAutoOff] ?: 0).coerceIn(0, TORCH_TIMERS_MIN.lastIndex),
+            strobeHz = (p[kStrobeHz] ?: 8).coerceIn(1, 15),
+            strobeDuty = (p[kStrobeDuty] ?: 1).coerceIn(0, STROBE_DUTIES.lastIndex),
+            strobeSource = (p[kStrobeSource] ?: 0).coerceIn(0, 2),
+            strobeWarned = p[kStrobeWarned] ?: false,
         )
     }
 
@@ -82,4 +111,11 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
         it[kSosVibrate] = vibrate
     }
     suspend fun setCameraAsked() = store.edit { it[kCameraAsked] = true }
+    suspend fun setTorchAutoOff(index: Int) = store.edit { it[kTorchAutoOff] = index.coerceIn(0, TORCH_TIMERS_MIN.lastIndex) }
+    suspend fun setStrobe(hz: Int, duty: Int, source: Int) = store.edit {
+        it[kStrobeHz] = hz.coerceIn(1, 15)
+        it[kStrobeDuty] = duty.coerceIn(0, STROBE_DUTIES.lastIndex)
+        it[kStrobeSource] = source.coerceIn(0, 2)
+    }
+    suspend fun setStrobeWarned() = store.edit { it[kStrobeWarned] = true }
 }

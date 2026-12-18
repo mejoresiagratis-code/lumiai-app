@@ -50,6 +50,10 @@
         </service>
 
         <receiver
+            android:name=".autooff.AutoOffReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".widget.TorchWidget"
             android:exported="true"
             android:label="@string/torch">

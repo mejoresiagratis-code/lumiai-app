@@ -9,8 +9,14 @@ plugins {
 
 // versionCode monotono y comun a v1 y v2 (ADR-001): minutos desde 2026-01-01 + 1000.
 // Siempre sube, en cualquier rama o maquina; se puede fijar con -PversionCode=N.
+// Con configuration-cache, un System.currentTimeMillis() suelto se congela en la caché y builds
+// locales seguidas repiten (o bajan) el versionCode. Un ValueSource se recalcula en cada build e
+// invalida la caché cuando cambia el minuto.
+abstract class MinutesSince2026 : ValueSource<Int, ValueSourceParameters.None> {
+    override fun obtain(): Int = (((System.currentTimeMillis() / 1000L) - 1_767_225_600L) / 60L + 1000L).toInt()
+}
 val lumiVersionCode: Int = (project.findProperty("versionCode") as String?)?.toInt()
-    ?: (((System.currentTimeMillis() / 1000L) - 1_767_225_600L) / 60L + 1000L).toInt()
+    ?: providers.of(MinutesSince2026::class) {}.get()
 
 fun adUnit(prop: String, env: String): String =
     (project.findProperty(prop) as String?) ?: System.getenv(env) ?: ""

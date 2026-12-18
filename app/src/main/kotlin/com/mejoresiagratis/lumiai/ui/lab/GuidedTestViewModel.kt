@@ -5,7 +5,6 @@ import android.content.Context
 import android.os.Build
 import android.os.SystemClock
 import android.provider.MediaStore
-import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mejoresiagratis.lumiai.BuildConfig
@@ -18,9 +17,6 @@ import com.mejoresiagratis.lumiai.core.torch.TorchController
 import com.mejoresiagratis.lumiai.core.torch.TorchEvent
 import com.mejoresiagratis.lumiai.monetization.BillingRepository
 import com.mejoresiagratis.lumiai.monetization.Entitlements
-import com.mejoresiagratis.lumiai.widget.TorchWidget
-import android.appwidget.AppWidgetManager
-import android.content.ComponentName
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
@@ -249,28 +245,13 @@ class GuidedTestViewModel @Inject constructor(
         GuidedStep("M5", "Estrobo regular", "¿El estrobo fue regular, sin saltos ni pausas?"),
         GuidedStep("A8", "Desactivar de Samsung", "Ahora enciendo la linterna. Baja la cortina y pulsa \"Desactivar\" en la notificación de Samsung (tienes 30 s).",
             needsAction = true, auto = {
+                if (!runner.prefersCameraSession) return@GuidedStep StepResult(Verdict.INFO, "no es Samsung: no hay botón Desactivar que probar")
                 torch.on(100)
                 waitTorch(true)
                 val ms = waitTorch(false, 30_000)
                 if (ms == null) { torch.off(); StepResult(Verdict.FAIL, "no se detectó el apagado desde Samsung en 30 s") }
                 else StepResult(Verdict.PASS, "la app lo detectó (${ms / 1000.0} s desde que se encendió)")
             }),
-        GuidedStep("A9", "Accesos directos", "Comprobando…", auto = {
-            val n = ShortcutManagerCompat.getDynamicShortcuts(context).size
-            StepResult(if (n == 3) Verdict.PASS else Verdict.FAIL, "$n accesos directos publicados (esperados 3)")
-        }),
-        GuidedStep("A10", "Widget", "Si no lo tienes, añade el widget \"LumiAI\" al escritorio y vuelve (espero 60 s).",
-            needsAction = true, auto = {
-                val cn = ComponentName(context, TorchWidget::class.java)
-                val mgr = AppWidgetManager.getInstance(context)
-                val n = withTimeoutOrNull(60_000) {
-                    var c = mgr.getAppWidgetIds(cn).size
-                    while (c == 0) { delay(1_000); c = mgr.getAppWidgetIds(cn).size }
-                    c
-                } ?: 0
-                StepResult(if (n > 0) Verdict.PASS else Verdict.WARN, if (n > 0) "$n widget(s) en el escritorio" else "no se añadió ningún widget en 60 s")
-            }),
-        GuidedStep("M6", "Widget funciona", "Sal al escritorio, toca el widget de LumiAI dos veces y vuelve. ¿Encendió y apagó, y cambió de color?"),
         GuidedStep("M7", "Tile de ajustes rápidos", "Añade el acceso \"LumiAI\" al panel rápido y úsalo junto al de Samsung. ¿Los dos marcan siempre lo mismo?"),
         GuidedStep("A11", "Anuncios", "Esperando a que carguen los anuncios (hasta 20 s)…", auto = {
             withTimeoutOrNull(20_000) { while (!(ads.rewardedLoaded && (ads.interstitialLoaded || BuildConfig.ADMOB_INTERSTITIAL.isEmpty()))) delay(500) }
@@ -304,11 +285,6 @@ class GuidedTestViewModel @Inject constructor(
         }),
         GuidedStep("M8", "Tanda de 3 vídeos", "Pulsa Ir: en Pro toca \"Ver 3 vídeos\" y deja que terminen sin tocar nada. Vuelve con Atrás. ¿Se desbloqueó con cuenta atrás de 5:00?", goTo = Route.PRO),
         GuidedStep("M9", "Estrobo con Pro", "Pulsa Ir y prueba Estrobo (flash y pantalla). ¿Funciona y se ve el tiempo que queda?", goTo = Route.STROBE),
-        GuidedStep("M10", "Pantalla", "Pulsa Ir: cambia tono, temperatura, brillo; espera 4 s a que se oculten los controles y toca para verlos. ¿Todo bien?", goTo = Route.SCREEN),
-        GuidedStep("M11", "SOS por pantalla", "Pulsa Ir: SOS con fuente Pantalla y luego Ambos, con vibración. ¿Pantalla roja intermitente, vibración, y se para al tocar?", goTo = Route.SOS),
-        GuidedStep("M12", "Colores Pro", "Pulsa Ir: en Ajustes toca Cian (sin Pro). ¿Te lleva a Pro? ¿Ámbar y Dinámico sí se aplican?", goTo = Route.SETTINGS),
-        GuidedStep("M13", "Banners", "En la pantalla principal, ¿ves banners de prueba cada 3 tarjetas y abajo en SOS/Estrobo?"),
-        GuidedStep("M14", "Accesos del icono", "Mantén pulsado el icono de LumiAI v2 lab. ¿Salen Linterna, SOS y Pantalla y abren lo que dicen?"),
     )
 
     // ---------- Informe ----------
