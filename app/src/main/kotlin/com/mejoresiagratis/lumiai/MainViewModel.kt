@@ -59,6 +59,18 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch { repo.setScreen(kelvin, brightness, timer) }
     }
 
+    fun setTorchAutoOff(index: Int) {
+        viewModelScope.launch { repo.setTorchAutoOff(index) }
+    }
+
+    fun setStrobe(hz: Int, duty: Int, source: Int) {
+        viewModelScope.launch { repo.setStrobe(hz, duty, source) }
+    }
+
+    fun setStrobeWarned() {
+        viewModelScope.launch { repo.setStrobeWarned() }
+    }
+
     /** Ámbar y Dinámico son gratis; el resto de acentos, con Pro para siempre (plan §4). */
     fun setAccent(a: Accent): Boolean {
         if (a !in FREE_ACCENTS && !entitlement.value.lifetime) return false
