@@ -38,6 +38,11 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 3. Al final: **Descargar** (Descargas/LumiAI-prueba-*.md), **Compartir** o **Copiar**. Ese informe es lo que hay que analizar.
 - Guía manual equivalente: `docs/qa/prueba-1.0.md`. Spike Samsung: `docs/qa/spike-s26.md` (hecho, resultados en ADR-002).
 
+## Resultado en el S26 Ultra (18-dic-2026 22:29, lab 507721, 19 pasos)
+16 ✅ · 0 ❌ · 1 ⚠️ · 2 ℹ️. Linterna 13 ms, intensidad 5/5 niveles, SOS y estrobo por sesión de cámara con error medio 1-2 ms, sin parpadeo de Samsung, Desactivar detectado, tile OK, anuncios (UMP + intersticial + recompensado) cargan.
+- A12 ⚠️ esperado: el lab es `.v2dev` instalado a mano, Billing conecta pero `pro_lifetime` solo existirá para el paquete de Play. Se valida con el AAB en prueba cerrada.
+- M8/M9 no son fiables: se marcaron Sí 4 s después de que A13 dijera tanda=0 y no hay "recompensado mostrado" en el registro. Repetir de verdad.
+
 ## Siguiente paso
 1. **Propietario:** pasar la prueba guiada en el S26 y pegar el informe. Hacer `docs/play/CHECKLIST-1.0.md` (bloques banner+intersticial en AdMob y sus secretos, producto `pro_lifetime`, URL pública de `docs/legal/privacidad.md` → variable `LUMI_PRIVACY_URL`, subir AAB a prueba cerrada, 12 testers × 14 días si la cuenta es personal posterior a nov-2023).
 2. **Agente Android:** corregir lo que salga del informe (❌/⚠️). Después, roadmap 1.1 (Morse/Baliza) según `docs/PLAN.md` §6.
