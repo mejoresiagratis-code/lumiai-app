@@ -249,6 +249,7 @@ class GuidedTestViewModel @Inject constructor(
         GuidedStep("M5", "Estrobo regular", "¿El estrobo fue regular, sin saltos ni pausas?"),
         GuidedStep("A8", "Desactivar de Samsung", "Ahora enciendo la linterna. Baja la cortina y pulsa \"Desactivar\" en la notificación de Samsung (tienes 30 s).",
             needsAction = true, auto = {
+                if (!runner.prefersCameraSession) return@GuidedStep StepResult(Verdict.INFO, "no es Samsung: no hay botón Desactivar que probar")
                 torch.on(100)
                 waitTorch(true)
                 val ms = waitTorch(false, 30_000)
