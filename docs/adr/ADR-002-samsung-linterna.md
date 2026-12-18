@@ -25,3 +25,13 @@ Estado: **propuesto, pendiente de spike en S26 Ultra** · Fecha: 18-dic-2026
 | Cámara abierta por otra app | Error tipado y recuperación |
 
 Resultado: tabla en este ADR + vídeos en el issue del spike. Si (b) elimina el parpadeo sin coste grave, se adopta para patrones a partir de 1.1.
+
+## Resultados del spike — S26 Ultra, 18-dic-2026 (parcial, capturas del laboratorio)
+| # | Prueba | Resultado |
+|---|---|---|
+| — | Respuesta del sistema a la API de linterna | `TorchCallback` confirma cada encendido/apagado en ≤ 10 ms (mismo centisegundo en el registro). |
+| 6 | SOS vía API de linterna | Pulsos cortos de ~200 ms y pausas de ~200/600 ms, regulares. |
+| 7 | Estrobo 8 Hz vía API de linterna | Ciclo de ~70 ms estable durante toda la prueba; el LED sigue la frecuencia. |
+| 8/9 | SOS y estrobo vía sesión de cámara | La sesión abre en ~250 ms; el sistema marca la linterna como "no disponible (cámara en uso)" mientras dura; al cerrar vuelve a "apagada". Pendiente: confirmar si el LED parpadeó y si apareció el punto verde. |
+| — | Parpadeo de notificación | El propietario marcó "Parpadeo visto" tras las pruebas; pendiente confirmar en cuál. |
+| 1–5, 10, 11 | Segundo plano, Recientes, "Desactivar", tiles, intensidad, cámara ocupada | Pendiente. |
