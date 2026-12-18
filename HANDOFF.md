@@ -31,6 +31,7 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 - Workflow `.github/workflows/v2-build.yml` ("LumiAI v2 build"): push a `v2` → tests + lint + APK `lumiai-v2-lab-N` + AAB firmado `lumiai-v2-release-aab-N` (secretos de firma de v1, funcionan).
 - No se puede compilar en el contenedor de Claude (dl.google.com bloqueado): **toda verificación es por CI**. Mirar runs con `gh api repos/mejoresiagratis-code/lumiai-app/actions/runs?branch=v2`.
 - Último verde: run 50374524743 (prueba guiada).
+- **Build local (desde 18-dic-2026):** el PC Windows del propietario tiene Android Studio (JDK 25 en `C:\Program Files\Android\Android Studio\jbr`, SDK en `%LOCALAPPDATA%\Android\Sdk`, AVD `Medium_Phone_API_37.0`). Un agente que corra en ese PC compila y prueba sin esperar al CI: `JAVA_HOME=<jbr>` + `gradlew testDebugUnitTest :app:assembleDebug` (primera vez ~16 min) y `adb -s <serial> install -r app/build/outputs/apk/debug/app-debug.apk`. El S26 Ultra (SM-S948B) está autorizado por USB. El CI sigue siendo la referencia para el AAB firmado.
 
 ## Cómo prueba el propietario
 1. Instala `lumiai-v2-lab-N` (se llama "LumiAI v2 lab", id `com.mejoresiagratis.lumiai.v2dev`, convive con la app de Play).
