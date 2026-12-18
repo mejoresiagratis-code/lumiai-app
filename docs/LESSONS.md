@@ -1,0 +1,16 @@
+# Lecciones heredadas de LumiAI v1 (resumen)
+
+Fuente completa: rama `v1`, `docs/build-failures-memo.md`. Añade aquí las nuevas (máx. 5 líneas cada una).
+
+1. Strings: cada `R.string` en `values/` y `values-es/`; escapar apóstrofos en inglés (`\'`). Los tests leen recursos, nunca literales.
+2. `getString` fuera de Compose necesita un `Context` explícito; en Compose usar `stringResource`, nunca `LocalContext.current.getString`.
+3. Dependencias nuevas pueden traer metadata de un Kotlin más nuevo que el que soporta Hilt/KSP: subir toolchain de forma coordinada y con ADR.
+4. Tests Robolectric con `@Config(application = Application::class)`; nunca la Application real con Hilt.
+5. Estado de edición de un `TextField` local y síncrono; persistir al perder foco o con debounce.
+6. `runCatching` se traga la cancelación: en corrutinas, relanzar `CancellationException`.
+7. Servicios de micrófono: comprobar permiso ANTES de `startForeground`; `START_NOT_STICKY`.
+8. Un flujo con varios colectores no sirve para "primera emisión" (lección #48): usar estado explícito.
+9. Samsung: la notificación/tarjeta de linterna es del sistema; no duplicarla (ADR-002). Atenuar en vez de apagar difumina los patrones (revertido en v1).
+10. IDs de notificación centralizados para evitar colisiones.
+11. La importancia de un canal de notificación es inmutable: cambiarla exige un ID de canal nuevo.
+12. Verificar el tipo real (`Flow` vs `StateFlow`) antes de usar `.value`.

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="torch">Flashlight</string>
+    <string name="torch_on">On</string>
+    <string name="torch_off">Off</string>
+    <string name="torch_unavailable">Unavailable: the camera is in use</string>
+    <string name="torch_no_flash">This phone has no flash</string>
+    <string name="torch_error">The flashlight could not be changed</string>
+    <string name="intensity">Intensity</string>
+    <string name="intensity_value">%1$d%%</string>
+    <string name="intensity_not_supported">This phone does not support intensity</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="pro">Pro</string>
+    <string name="mode_screen">Screen</string>
+    <string name="mode_screen_desc">White, warm or color</string>
+    <string name="mode_sos">SOS</string>
+    <string name="mode_sos_desc">Always free</string>
+    <string name="mode_strobe">Strobe</string>
+    <string name="mode_strobe_desc">1–15 flashes per second</string>
+    <string name="mode_morse">Morse</string>
+    <string name="mode_morse_desc">Your message in light</string>
+    <string name="mode_beacon">Beacon</string>
+    <string name="mode_beacon_desc">A flash every few seconds</string>
+    <string name="mode_led">LED sign</string>
+    <string name="mode_led_desc">Scrolling text</string>
+    <string name="mode_music">Music</string>
+    <string name="mode_music_desc">Flashes to the beat</string>
+    <string name="mode_sound">Sound alert</string>
+    <string name="mode_sound_desc">Alerts with light</string>
+    <string name="ad_placeholder">Ad space</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="accent">Accent color</string>
+    <string name="accent_amber">Amber</string>
+    <string name="accent_cyan">Cyan</string>
+    <string name="accent_coral">Coral</string>
+    <string name="accent_lime">Lime</string>
+    <string name="accent_violet">Violet</string>
+    <string name="accent_dynamic">Dynamic</string>
+    <string name="lab">Samsung lab</string>
+    <string name="lab_desc">Flashlight test for the S26 (test builds only)</string>
+    <string name="tile_label">LumiAI</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="torch">Linterna</string>
+    <string name="torch_on">Encendida</string>
+    <string name="torch_off">Apagada</string>
+    <string name="torch_unavailable">No disponible: la cámara está en uso</string>
+    <string name="torch_no_flash">Este móvil no tiene flash</string>
+    <string name="torch_error">No se pudo cambiar la linterna</string>
+    <string name="intensity">Intensidad</string>
+    <string name="intensity_value">%1$d %%</string>
+    <string name="intensity_not_supported">Este móvil no permite ajustar la intensidad</string>
+    <string name="coming_soon">Próximamente</string>
+    <string name="pro">Pro</string>
+    <string name="mode_screen">Pantalla</string>
+    <string name="mode_screen_desc">Blanca, cálida o de color</string>
+    <string name="mode_sos">SOS</string>
+    <string name="mode_sos_desc">Siempre gratis</string>
+    <string name="mode_strobe">Estrobo</string>
+    <string name="mode_strobe_desc">1–15 destellos por segundo</string>
+    <string name="mode_morse">Morse</string>
+    <string name="mode_morse_desc">Tu mensaje en luz</string>
+    <string name="mode_beacon">Baliza</string>
+    <string name="mode_beacon_desc">Un destello cada pocos segundos</string>
+    <string name="mode_led">Letrero LED</string>
+    <string name="mode_led_desc">Texto que se desplaza</string>
+    <string name="mode_music">Música</string>
+    <string name="mode_music_desc">Destellos al ritmo</string>
+    <string name="mode_sound">Alerta sonora</string>
+    <string name="mode_sound_desc">Avisos con luz</string>
+    <string name="ad_placeholder">Espacio de anuncio</string>
+    <string name="settings">Ajustes</string>
+    <string name="back">Atrás</string>
+    <string name="theme">Tema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="accent">Color de acento</string>
+    <string name="accent_amber">Ámbar</string>
+    <string name="accent_cyan">Cian</string>
+    <string name="accent_coral">Coral</string>
+    <string name="accent_lime">Lima</string>
+    <string name="accent_violet">Violeta</string>
+    <string name="accent_dynamic">Dinámico</string>
+    <string name="lab">Laboratorio Samsung</string>
+    <string name="lab_desc">Prueba de linterna para el S26 (solo builds de prueba)</string>
+    <string name="tile_label">LumiAI</string>
+</resources>
