@@ -41,7 +41,7 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 ## Resultado en el S26 Ultra (18-dic-2026 22:29, lab 507721, 19 pasos)
 16 ✅ · 0 ❌ · 1 ⚠️ · 2 ℹ️. Linterna 13 ms, intensidad 5/5 niveles, SOS y estrobo por sesión de cámara con error medio 1-2 ms, sin parpadeo de Samsung, Desactivar detectado, tile OK, anuncios (UMP + intersticial + recompensado) cargan.
 - A12 ⚠️ esperado: el lab es `.v2dev` instalado a mano, Billing conecta pero `pro_lifetime` solo existirá para el paquete de Play. Se valida con el AAB en prueba cerrada.
-- M8/M9 no son fiables: se marcaron Sí 4 s después de que A13 dijera tanda=0 y no hay "recompensado mostrado" en el registro. Repetir de verdad.
+- M8/M9 ✅ verificados en la 2.ª pasada (22:33): tanda de 3 recompensados en 37 s → "5 min de Pro", estrobo Pro por sesión de cámara. Con Pro temporal se siguió mostrando intersticial, como está decidido.
 
 ## Siguiente paso
 1. **Propietario:** pasar la prueba guiada en el S26 y pegar el informe. Hacer `docs/play/CHECKLIST-1.0.md` (bloques banner+intersticial en AdMob y sus secretos, producto `pro_lifetime`, URL pública de `docs/legal/privacidad.md` → variable `LUMI_PRIVACY_URL`, subir AAB a prueba cerrada, 12 testers × 14 días si la cuenta es personal posterior a nov-2023).
