@@ -35,6 +35,10 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch { repo.setLevel(level) }
     }
 
+    fun setScreen(kelvin: Int, brightness: Float, timer: Int) {
+        viewModelScope.launch { repo.setScreen(kelvin, brightness, timer) }
+    }
+
     fun setAccent(a: Accent) { viewModelScope.launch { repo.setAccent(a) } }
     fun setThemeMode(m: ThemeMode) { viewModelScope.launch { repo.setThemeMode(m) } }
 }

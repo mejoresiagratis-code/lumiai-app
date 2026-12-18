@@ -16,11 +16,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mejoresiagratis.lumiai.core.designsystem.LumiTheme
 import com.mejoresiagratis.lumiai.ui.home.HomeScreen
 import com.mejoresiagratis.lumiai.ui.lab.LabScreen
+import com.mejoresiagratis.lumiai.ui.screen.ScreenLightScreen
+import com.mejoresiagratis.lumiai.ui.sos.SosScreen
 import com.mejoresiagratis.lumiai.ui.settings.SettingsScreen
 import dagger.hilt.android.AndroidEntryPoint
 
-/** Rutas del esqueleto. Navigation 3 llegará con los modos (ADR-003 pendiente). */
-enum class Route { HOME, SETTINGS, LAB }
+/** Rutas de la app. Con pocas vistas basta este enum; Navigation 3 si crece (ADR-003 pendiente). */
+enum class Route { HOME, SETTINGS, LAB, SCREEN, SOS }
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -42,6 +44,8 @@ class MainActivity : ComponentActivity() {
                         Route.HOME -> HomeScreen(vm, onOpen = { route = it })
                         Route.SETTINGS -> SettingsScreen(vm, onBack = { route = Route.HOME })
                         Route.LAB -> LabScreen(onBack = { route = Route.HOME })
+                        Route.SCREEN -> ScreenLightScreen(vm, onBack = { route = Route.HOME })
+                        Route.SOS -> SosScreen(vm, onBack = { route = Route.HOME })
                     }
                 }
             }

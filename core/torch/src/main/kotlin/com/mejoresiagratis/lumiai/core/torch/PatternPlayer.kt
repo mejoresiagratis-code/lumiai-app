@@ -7,10 +7,16 @@ import kotlinx.coroutines.delay
  * Se cancela cancelando la corrutina; [sink] se llama siempre con false al terminar.
  */
 object PatternPlayer {
-    suspend fun play(pattern: FlashPattern, repeat: Boolean, sink: suspend (Boolean) -> Unit) {
+    suspend fun play(
+        pattern: FlashPattern,
+        repeat: Boolean,
+        onStep: (FlashPattern.Step) -> Unit = {},
+        sink: suspend (Boolean) -> Unit,
+    ) {
         try {
             do {
                 for (step in pattern.steps) {
+                    onStep(step)
                     sink(step.on)
                     delay(step.ms)
                 }

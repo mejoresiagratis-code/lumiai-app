@@ -48,11 +48,18 @@ import com.mejoresiagratis.lumiai.core.designsystem.WavySlider
 import com.mejoresiagratis.lumiai.core.torch.TorchFailure
 import kotlin.math.roundToInt
 
-private data class ModeCard(val lobes: Int, @StringRes val title: Int, @StringRes val desc: Int, val pro: Boolean)
+private data class ModeCard(
+    val lobes: Int,
+    @StringRes val title: Int,
+    @StringRes val desc: Int,
+    val pro: Boolean,
+    /** null = aún no disponible (llega en una actualización, docs/PLAN.md §6). */
+    val route: Route? = null,
+)
 
 private val modes = listOf(
-    ModeCard(4, R.string.mode_screen, R.string.mode_screen_desc, false),
-    ModeCard(3, R.string.mode_sos, R.string.mode_sos_desc, false),
+    ModeCard(4, R.string.mode_screen, R.string.mode_screen_desc, false, Route.SCREEN),
+    ModeCard(3, R.string.mode_sos, R.string.mode_sos_desc, false, Route.SOS),
     ModeCard(12, R.string.mode_strobe, R.string.mode_strobe_desc, true),
     ModeCard(6, R.string.mode_morse, R.string.mode_morse_desc, true),
     ModeCard(5, R.string.mode_beacon, R.string.mode_beacon_desc, true),
@@ -157,7 +164,7 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Route) -> Unit) {
             }
             items(rows) { row ->
                 when (row) {
-                    is HomeItem.Mode -> ModeRow(row.card)
+                    is HomeItem.Mode -> ModeRow(row.card, onOpen)
                     is HomeItem.Ad -> AdSlot()
                 }
             }
@@ -171,9 +178,16 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Route) -> Unit) {
 private fun pct(f: Float) = (f * 100).roundToInt().coerceIn(1, 100)
 
 @Composable
-private fun ModeRow(card: ModeCard) {
+private fun ModeRow(card: ModeCard, onOpen: (Route) -> Unit) {
     val cs = MaterialTheme.colorScheme
-    Surface(color = cs.surfaceContainer, shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
+    val route = card.route
+    Surface(
+        color = cs.surfaceContainer,
+        shape = RoundedCornerShape(24.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (route != null) Modifier.clickable { onOpen(route) } else Modifier),
+    ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             ExpressiveBlob(lobes = card.lobes, color = cs.primary, size = 40.dp, active = false)
             Spacer(Modifier.width(12.dp))
@@ -190,7 +204,11 @@ private fun ModeRow(card: ModeCard) {
                 }
                 Text(stringResource(card.desc), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             }
-            Text(stringResource(R.string.coming_soon), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+            if (route == null) {
+                Text(stringResource(R.string.coming_soon), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
+            } else {
+                Text("›", style = MaterialTheme.typography.headlineSmall, color = cs.primary)
+            }
         }
     }
 }
