@@ -76,4 +76,6 @@
     <string name="screen_timer_never">Never</string>
     <string name="minutes_short">%1$d min</string>
     <string name="screen_tap_hint">Tap to show settings</string>
+    <string name="widget_desc">Turn the flashlight on and off with one tap</string>
+    <string name="shortcut_torch">Flashlight</string>
 </resources>

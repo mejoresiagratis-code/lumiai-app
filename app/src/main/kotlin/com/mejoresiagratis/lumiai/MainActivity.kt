@@ -1,5 +1,6 @@
 package com.mejoresiagratis.lumiai
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -7,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -28,15 +30,34 @@ enum class Route { HOME, SETTINGS, LAB, SCREEN, SOS }
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
 
+    /** Ruta pedida por un acceso directo del icono (se consume una vez). */
+    private var shortcutRoute by mutableStateOf<Route?>(null)
+
+    private fun handleShortcut(intent: Intent?) {
+        when (intent?.getStringExtra(EXTRA_SHORTCUT)) {
+            SHORTCUT_TORCH -> { vm.toggleTorch(); shortcutRoute = Route.HOME }
+            SHORTCUT_SOS -> shortcutRoute = Route.SOS
+            SHORTCUT_SCREEN -> shortcutRoute = Route.SCREEN
+        }
+        intent?.removeExtra(EXTRA_SHORTCUT)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleShortcut(intent)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         splash.setKeepOnScreenCondition { vm.settings.value == null }
         enableEdgeToEdge()
+        if (savedInstanceState == null) handleShortcut(intent)
         setContent {
             val settings by vm.settings.collectAsStateWithLifecycle()
             val s = settings ?: return@setContent
             var route by rememberSaveable { mutableStateOf(Route.HOME) }
+            LaunchedEffect(shortcutRoute) { shortcutRoute?.let { route = it; shortcutRoute = null } }
             BackHandler(enabled = route != Route.HOME) { route = Route.HOME }
             LumiTheme(accent = s.accent, themeMode = s.themeMode) {
                 AnimatedContent(targetState = route, label = "route") { r ->
@@ -50,5 +71,12 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    companion object {
+        const val EXTRA_SHORTCUT = "com.mejoresiagratis.lumiai.extra.SHORTCUT"
+        const val SHORTCUT_TORCH = "torch"
+        const val SHORTCUT_SOS = "sos"
+        const val SHORTCUT_SCREEN = "screen"
     }
 }
