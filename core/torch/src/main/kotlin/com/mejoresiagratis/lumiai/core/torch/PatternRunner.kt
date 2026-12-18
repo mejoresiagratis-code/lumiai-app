@@ -46,11 +46,17 @@ class PatternRunner @Inject constructor(
         stop()
         job = scope.launch {
             _running.value = true
+            val camera = prefersCameraSession && hasCameraPermission()
+            torch.note(
+                "▶ Patrón ${pattern.steps.size} pasos/${pattern.totalMs} ms vía " +
+                    (if (camera) "sesión de cámara" else "API de linterna") +
+                    (if (prefersCameraSession && !camera) " (Samsung sin permiso de cámara)" else "")
+            )
             try {
-                if (prefersCameraSession && hasCameraPermission()) playWithCamera(pattern, level, onStep)
-                else playWithTorch(pattern, level, onStep)
+                if (camera) playWithCamera(pattern, level, onStep) else playWithTorch(pattern, level, onStep)
             } finally {
                 _running.value = false
+                torch.note("■ Patrón parado")
             }
         }
     }
@@ -81,7 +87,10 @@ class PatternRunner @Inject constructor(
         }
         if (!opened) return playWithTorch(pattern, level, onStep)
         try {
-            PatternPlayer.play(pattern, repeat = true, onStep = onStep) { on -> cam.set(on) }
+            PatternPlayer.play(pattern, repeat = true, onStep = onStep) { on ->
+                cam.set(on)
+                torch.note(if (on) "Cámara: flash encendido" else "Cámara: flash apagado")
+            }
         } finally {
             cam.close()
         }
