@@ -115,6 +115,15 @@ class AdsManager @Inject constructor(
         }
     }
 
+    /** Foto del estado de anuncios para la prueba guiada del laboratorio. */
+    fun diagnostics(): String =
+        "consentimiento=${consent.consentStatus} puedePedir=${consent.canRequestAds()} admob=${_ready.value} " +
+            "intersticialCargado=${interstitial != null} recompensadoCargado=${rewarded != null} " +
+            "bannerId=${BuildConfig.ADMOB_BANNER.isNotEmpty()} intersticialId=${BuildConfig.ADMOB_INTERSTITIAL.isNotEmpty()}"
+
+    val rewardedLoaded: Boolean get() = rewarded != null
+    val interstitialLoaded: Boolean get() = interstitial != null
+
     private fun canRequest() = _ready.value && consent.canRequestAds() && entitlements.state.value.showAds
 
     // ---------- Intersticial ----------

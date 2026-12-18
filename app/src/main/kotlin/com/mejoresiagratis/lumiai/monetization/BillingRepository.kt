@@ -68,6 +68,10 @@ class BillingRepository @Inject constructor(
 
     private var details: ProductDetails? = null
 
+    private val _setupCode = MutableStateFlow<Int?>(null)
+    /** Código de conexión con Play (0 = OK); null mientras conecta. Para el laboratorio. */
+    val setupCode: StateFlow<Int?> = _setupCode.asStateFlow()
+
     private val _purchaseEvents = MutableStateFlow<PurchaseResult?>(null)
     val purchaseEvents: StateFlow<PurchaseResult?> = _purchaseEvents.asStateFlow()
 
@@ -81,6 +85,7 @@ class BillingRepository @Inject constructor(
         client.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {
                 note("conexión ${result.responseCode} ${result.debugMessage}")
+                _setupCode.value = result.responseCode
                 if (result.responseCode == BillingClient.BillingResponseCode.OK) refresh()
             }
 
