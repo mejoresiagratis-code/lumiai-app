@@ -17,6 +17,9 @@
 - Patrones: sesión de cámara solo en Samsung (ADR-002 aceptado).
 - Pendiente del propietario: `docs/play/CHECKLIST-1.0.md` (bloques AdMob, producto en Play, URL de privacidad, prueba cerrada). Prueba manual: `docs/qa/prueba-1.0.md`.
 
+## Pack gráfico (18-dic-2026)
+- Icono adaptativo nuevo (orbe con lente, monocromo), splash, tile/widget con glifo de linterna, glifos de modos e imágenes de Play (icono 512, gráfico destacado, 8 capturas ES) en `docs/play/assets/` (ver su README). Generador: `tools/brand/`.
+
 ## Siguiente paso
 1. Propietario: arrancar la prueba cerrada con la build actual; confirmar tipo de cuenta y dominio para privacidad/app-ads.txt.
 2. QA Samsung: ejecutar la prueba de `docs/qa/spike-s26.md` con el APK de laboratorio y anotar resultados en ADR-002.
