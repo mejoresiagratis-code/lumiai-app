@@ -7,10 +7,18 @@ Todo se genera con `python3 tools/brand/build_assets.py && node tools/brand/rend
 | Archivo | Uso en Play Console | Especificación |
 |---|---|---|
 | `icon-512.png` | Icono de la app | 512×512, PNG 32 bits, sin esquinas (Play aplica la máscara) |
-| `feature-graphic.png` | Gráfico destacado | 1024×500, PNG 24 bits sin alfa |
-| `screenshots/screenshot-01…08.png` | Capturas de teléfono (en este orden) | 1080×1920 (9:16), PNG 24 bits sin alfa |
+| `<idioma>/feature-graphic.png` | Gráfico destacado (uno por idioma de la ficha) | 1024×500, PNG 24 bits sin alfa |
+| `<idioma>/screenshots/screenshot-01…08.png` | Capturas de teléfono (en este orden) | 1080×1920 (9:16), PNG 24 bits sin alfa |
 
-Textos de las capturas (sin "gratis", "n.º 1", "mejor" ni precios de oferta, como pide Play):
+Idiomas generados: `es/` (español) y `en/` (inglés). El icono es el mismo para todos.
+
+## Añadir otro idioma (p. ej. francés)
+1. Traduce la app: `app/src/main/res/values-fr/strings.xml` (de ahí salen los textos de la interfaz de las capturas; lo que falte sale en inglés).
+2. Copia `tools/brand/i18n/en.json` a `fr.json`, pon `"android_qualifier": "fr"` y traduce el lema, el precio y los títulos de las 8 capturas.
+3. `python3 tools/brand/build_assets.py fr && node tools/brand/render.js` → `docs/play/assets/fr/`.
+4. En Play Console, añade la traducción de la ficha y sube las imágenes de `fr/`.
+
+Textos de las capturas en español, en `tools/brand/i18n/es.json` (sin "gratis", "n.º 1", "mejor" ni precios de oferta, como pide Play):
 1. Luz al instante · 2. Luz de pantalla a tu gusto · 3. SOS cuando más lo necesitas · 4. Estrobo de 1 a 15 destellos ·
 5. Siempre a mano · 6. Tu color, tu estilo · 7. Pro con un único pago · 8. Claro, oscuro o automático.
 
