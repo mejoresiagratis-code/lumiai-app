@@ -11,7 +11,7 @@ Entregable visual (5 propuestas de interfaz + plan): ver artefacto publicado y `
 4. **Freemium sin login**: **Pro para siempre 2,99 €** (`INAPP`), que quita todos los anuncios; o **modos Pro 5 minutos** con **una tanda de 3 anuncios recompensados seguidos en un solo toque** (los anuncios siguen). Banner cada 3 tarjetas y en las vistas de modo + intersticial con límite de frecuencia. UMP para consentimiento.
 5. **Interfaz decidida**: principal en una columna (linterna fija arriba, una tarjeta por modo, banner cada 3 tarjetas) y una vista por modo con el estilo del orbe. Especificación en [MODOS.md](MODOS.md).
 6. **Material 3 Expressive** real (Compose Material3 1.5 estable: `MaterialExpressiveTheme`, ButtonGroup, FloatingToolbar, formas y movimiento expresivo).
-7. **Roadmap por actualizaciones** cada 2–3 semanas añadiendo un tipo de luz por versión (Estrobo → Morse → Baliza → Lámpara de color → Letrero LED → Música → Alerta sonora).
+7. **Roadmap por actualizaciones** cada 2–3 semanas añadiendo un tipo de luz por versión (Estrobo → Morse → Baliza → Color en Pantalla → Letrero LED → Música → Alerta sonora).
 8. **Equipo por departamentos** con memoria en el repo (`AGENTS.md`, `HANDOFF.md`, ADRs) para que Claude, ChatGPT/Codex o Grok continúen igual.
 
 ## 1. Auditoría del repo original (qué NO repetir)
