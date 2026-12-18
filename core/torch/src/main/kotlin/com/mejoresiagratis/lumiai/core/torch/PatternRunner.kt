@@ -41,6 +41,9 @@ class PatternRunner @Inject constructor(
     fun hasCameraPermission(): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
 
+    /** Nota en el registro del laboratorio (vibración, diagnóstico). */
+    fun note(text: String) = torch.note(text)
+
     /** Arranca [pattern] en bucle. [onStep] se llama en cada paso (para pantalla y vibración). */
     fun start(pattern: FlashPattern, level: Int, onStep: (FlashPattern.Step) -> Unit = {}) {
         stop()

@@ -207,7 +207,7 @@ class GuidedTestViewModel @Inject constructor(
             val ms = waitTorch(false)
             if (ms == null) StepResult(Verdict.FAIL, "el sistema no confirmó el apagado") else StepResult(Verdict.PASS, "confirmado en $ms ms")
         }),
-        GuidedStep("A4", "Intensidad", "Mira el LED: va a subir de intensidad escalón a escalón…", auto = {
+        GuidedStep("A4", "Intensidad", "Apunta el LED a una pared blanca a 1 m (no lo mires directo): cada nivel dura 1,5 s y al final alterna mínimo ↔ máximo 3 veces…", auto = {
             val max = torch.state.value.maxLevel
             if (max <= 1 || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
                 StepResult(Verdict.INFO, "este móvil no permite intensidad")
@@ -216,18 +216,21 @@ class GuidedTestViewModel @Inject constructor(
                 torch.on(1)
                 waitTorch(true)
                 for (lvl in 1..max) {
-                    val logical = LevelScale.toLogical(lvl, max)
-                    torch.setLevel(logical)
+                    torch.setLevel(LevelScale.toLogical(lvl, max))
                     val got = withTimeoutOrNull(1200) { torch.state.first { it.level == lvl } } != null
                     if (got) ok += lvl
-                    delay(700)
+                    delay(1_500)
+                }
+                repeat(3) {
+                    torch.setLevel(LevelScale.toLogical(1, max)); delay(1_000)
+                    torch.setLevel(100); delay(1_000)
                 }
                 torch.off()
                 waitTorch(false)
                 StepResult(if (ok.size == max) Verdict.PASS else Verdict.WARN, "niveles confirmados ${ok.joinToString()} de $max")
             }
         }),
-        GuidedStep("M2", "Intensidad visible", "¿Has visto el LED subir en escalones distintos sin apagarse entre medias?"),
+        GuidedStep("M2", "Intensidad visible", "En la pared, ¿se notó la diferencia entre mínimo y máximo al alternar? (Entre niveles seguidos la diferencia puede ser pequeña: es el hardware.)"),
         GuidedStep("A5", "Permiso de cámara", "Comprobando…", auto = {
             when {
                 !runner.prefersCameraSession -> StepResult(Verdict.INFO, "no es Samsung: patrones por API de linterna")
@@ -256,10 +259,17 @@ class GuidedTestViewModel @Inject constructor(
             val n = ShortcutManagerCompat.getDynamicShortcuts(context).size
             StepResult(if (n == 3) Verdict.PASS else Verdict.FAIL, "$n accesos directos publicados (esperados 3)")
         }),
-        GuidedStep("A10", "Widget", "Comprobando…", auto = {
-            val n = AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, TorchWidget::class.java)).size
-            StepResult(if (n > 0) Verdict.PASS else Verdict.WARN, if (n > 0) "$n widget(s) en el escritorio" else "no hay widget en el escritorio: añádelo para el paso siguiente")
-        }),
+        GuidedStep("A10", "Widget", "Si no lo tienes, añade el widget \"LumiAI\" al escritorio y vuelve (espero 60 s).",
+            needsAction = true, auto = {
+                val cn = ComponentName(context, TorchWidget::class.java)
+                val mgr = AppWidgetManager.getInstance(context)
+                val n = withTimeoutOrNull(60_000) {
+                    var c = mgr.getAppWidgetIds(cn).size
+                    while (c == 0) { delay(1_000); c = mgr.getAppWidgetIds(cn).size }
+                    c
+                } ?: 0
+                StepResult(if (n > 0) Verdict.PASS else Verdict.WARN, if (n > 0) "$n widget(s) en el escritorio" else "no se añadió ningún widget en 60 s")
+            }),
         GuidedStep("M6", "Widget funciona", "Sal al escritorio, toca el widget de LumiAI dos veces y vuelve. ¿Encendió y apagó, y cambió de color?"),
         GuidedStep("M7", "Tile de ajustes rápidos", "Añade el acceso \"LumiAI\" al panel rápido y úsalo junto al de Samsung. ¿Los dos marcan siempre lo mismo?"),
         GuidedStep("A11", "Anuncios", "Esperando a que carguen los anuncios (hasta 20 s)…", auto = {
@@ -278,10 +288,14 @@ class GuidedTestViewModel @Inject constructor(
             val code = billing.setupCode.value
             val price = billing.price.value
             val owned = billing.owned.value
+            val installer = runCatching {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName
+                else @Suppress("DEPRECATION") context.packageManager.getInstallerPackageName(context.packageName)
+            }.getOrNull() ?: "desconocido"
             StepResult(
                 when { code != 0 -> Verdict.FAIL; price == null -> Verdict.WARN; else -> Verdict.PASS },
                 "conexión=$code · pro_lifetime " + (price?.let { "encontrado a $it" } ?: "NO encontrado (¿creado en Play Console y app instalada desde Play/tester?)") +
-                    " · comprado=$owned",
+                    " · comprado=$owned · instalada desde=$installer",
             )
         }),
         GuidedStep("A13", "Estado Pro", "Leyendo…", auto = {
