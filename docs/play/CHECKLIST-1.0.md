@@ -7,15 +7,16 @@ Estado del código: rama `v2`, CI "LumiAI v2 build". Cada push genera el APK de 
 - [ ] Guardar sus IDs en GitHub → Settings → Secrets and variables → Actions → *Secrets*: `LUMI_ADMOB_BANNER`, `LUMI_ADMOB_INTERSTITIAL`. Sin ellos, la release solo muestra vídeos recompensados.
 - [ ] El bloque **Recompensado** ya existe (`…/3592393086`, el de v1).
 - [ ] Mensaje de consentimiento GDPR en *Privacidad y mensajes* (UMP) publicado.
-- [ ] `app-ads.txt` en la raíz del dominio del desarrollador con: `google.com, pub-4452549520942931, DIRECT, f08c47fec0942fa0`
+- [x] (18-dic) `app-ads.txt` en la raíz del dominio del desarrollador con: `google.com, pub-4452549520942931, DIRECT, f08c47fec0942fa0`
 
 ## 2. Play Console
-- [ ] Producto integrado **`pro_lifetime`**, tipo único (no consumible), **2,99 €**, activo.
+- [x] (18-dic, base 2,49 € sin IVA = 2,99 € final en ES) Producto integrado **`pro_lifetime`**, tipo único (no consumible), **2,99 €**, activo.
 - [ ] Cuentas de prueba de licencias para probar la compra sin cobro.
-- [ ] Política de privacidad: publicar `docs/legal/privacidad.md` en una URL pública y ponerla en la ficha y en la variable de GitHub `LUMI_PRIVACY_URL` (Actions → *Variables*) para que salga en Ajustes.
-- [ ] Seguridad de los datos: ver `data-safety.md`.
+- [~] (18-dic) Política v2 publicada en https://mejoresiagratis.com/lumiai/privacy-policy.html (y -es.html), ya puesta en Play. Falta la variable de GitHub `LUMI_PRIVACY_URL`. Política de privacidad: publicar `docs/legal/privacidad.md` en una URL pública y ponerla en la ficha y en la variable de GitHub `LUMI_PRIVACY_URL` (Actions → *Variables*) para que salga en Ajustes.
+- [ ] Seguridad de los datos: ver `data-safety.md`. Hacerlo al subir el AAB v2 (la de Play aún describe v1: cuentas, Crashlytics).
 - [ ] "Contiene anuncios": **Sí**. ID de publicidad: **Sí, para publicidad** (el SDK de anuncios añade el permiso `AD_ID`).
-- [ ] Clasificación de contenido (IARC) y público objetivo **13+**.
+- [ ] Clasificación de contenido (IARC) y público objetivo **13+** (Play aún lo tiene con menores; cambiar al subir v2).
+- [x] (18-dic) Estado de comerciante a nivel de app: sí, sin URL de términos.
 - [ ] Acceso a la app: sin restricciones (no hay login).
 - [ ] Permiso de cámara: no es "sensible" en Play, pero se explica en la ficha y en la política (solo Samsung, solo flash).
 - [ ] Ficha ES/EN: `listing.md`. Capturas desde el APK de prueba.
