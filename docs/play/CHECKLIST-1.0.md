@@ -5,8 +5,8 @@ Estado del código: rama `v2`, CI "LumiAI v2 build". Cada push genera el APK de 
 ## 1. AdMob (cuenta de LumiAI, app `ca-app-pub-4452549520942931~7390634923`)
 - [x] (18-dic, "Banner v2" y "Intersticial v2") Crear bloque **Banner** (adaptativo) y bloque **Intersticial**.
 - [ ] Guardar sus IDs en GitHub → Settings → Secrets and variables → Actions → *Secrets*: `LUMI_ADMOB_BANNER`, `LUMI_ADMOB_INTERSTITIAL`. Sin ellos, la release solo muestra vídeos recompensados.
-- [ ] El bloque **Recompensado** ya existe (`…/3592393086`, el de v1).
-- [ ] Mensaje de consentimiento GDPR en *Privacidad y mensajes* (UMP) publicado.
+- [x] El bloque **Recompensado** ya existe (`…/3592393086`, el de v1).
+- [x] (18-dic, inglés + español, con botón "No consentir") Mensaje de consentimiento GDPR en *Privacidad y mensajes* (UMP) publicado.
 - [x] (18-dic) `app-ads.txt` en la raíz del dominio del desarrollador con: `google.com, pub-4452549520942931, DIRECT, f08c47fec0942fa0`
 
 ## 2. Play Console
