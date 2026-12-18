@@ -12,6 +12,11 @@
 - APK de laboratorio: artefacto `lumiai-v2-lab-N` de cada run (id `com.mejoresiagratis.lumiai.v2dev`, convive con la app de Play).
 - Rama `v1` = main congelado (b999318). El tag `v1-final` no se pudo subir desde el entorno de Claude.
 
+## 1.0 (18-dic-2026)
+- Hecho en `v2`: Pantalla (Blanca), SOS, Estrobo (primer modo Pro), widget, accesos directos, tile; Pro para siempre `pro_lifetime` (Billing 9); tanda de 3 recompensados → 5 min de Pro; AdMob con UMP, banners e intersticial; acentos Pro; AAB firmado en CI.
+- Patrones: sesión de cámara solo en Samsung (ADR-002 aceptado).
+- Pendiente del propietario: `docs/play/CHECKLIST-1.0.md` (bloques AdMob, producto en Play, URL de privacidad, prueba cerrada). Prueba manual: `docs/qa/prueba-1.0.md`.
+
 ## Siguiente paso
 1. Propietario: arrancar la prueba cerrada con la build actual; confirmar tipo de cuenta y dominio para privacidad/app-ads.txt.
 2. QA Samsung: ejecutar la prueba de `docs/qa/spike-s26.md` con el APK de laboratorio y anotar resultados en ADR-002.
