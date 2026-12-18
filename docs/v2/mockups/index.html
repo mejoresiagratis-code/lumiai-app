@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LumiAI v2 plan</title>
+<meta name="claude:search" content="Plan maestro para rehacer desde cero una app Android de linterna con Material 3 Expressive. Muestra el diseño elegido con la vista de cada modo y cinco propuestas de interfaz como maquetas de móvil, la auditoría de la app anterior, la estrategia para Samsung One UI, monetización freemium con anuncios y pago único, requisitos de Google Play, roadmap y equipo por departamentos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1440;--bg2:#111c55;--ink:#eef1ff;--mute:#b4bce6;--beam:#ffe9a8;--acc:#ff6b6b;--line:#2a3680;--card:#16225f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Roboto Flex",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;font-weight:750;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 12px}
+a{color:var(--beam)}
+.lead{font-size:18px;color:var(--mute)}
+.nav{position:sticky;top:0;z-index:5;background:#0a1136ee;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:14px}
+.nav a:hover,.nav a:focus-visible{background:var(--card);outline:2px solid var(--beam)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:22px 0 0}
+.dec div{background:var(--card);border-radius:22px;padding:16px 18px}
+.dec b{display:block;color:var(--beam);font-size:15px;margin-bottom:4px}
+.light{background:#fbf7ec;color:#141a3a}
+.light .lead{color:#4a5275}
+.light a{color:#3346c8}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 22px}
+.opt{flex:none;width:300px;scroll-snap-align:start}
+.opt .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#ffe9a8;color:#3a2a00;margin-bottom:8px}
+.opt .tag.rec{background:var(--acc);color:#fff}
+.opt p{font-size:15px;color:#4a5275;margin:6px 0}
+.opt ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:#2b3256}
+.ctrl{display:flex;gap:10px;margin-bottom:6px}
+button{font:inherit;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#141a3a;color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* phone */
+.ph{width:280px;height:580px;border-radius:40px;background:#000;padding:10px;box-shadow:0 18px 40px #0004;margin-bottom:14px}
+.sc{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.sb{display:flex;justify-content:space-between;padding:10px 18px 4px;font-size:12px;font-weight:600}
+.ad{margin:8px 10px;border:1px dashed currentColor;border-radius:10px;padding:8px;text-align:center;font-size:12px;opacity:.75}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:999px;font-weight:600;font-size:12.5px;white-space:nowrap}
+.lock{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:#ff6b6b;color:#fff}
+/* p1 */
+.s1{background:#17130a;color:#fff3d1}
+.s1 .orb{width:190px;height:190px;margin:34px auto 18px;display:grid;place-items:center;filter:drop-shadow(0 0 40px #ffd25e99)}
+.s1 .wav{margin:4px 26px 0;height:28px}
+.s1 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:18px 14px 0}.s1 .chip{flex:none}
+.s1 .chip{background:#2c2514;color:#ffe9a8}.s1 .chip.on{background:#ffd25e;color:#2a1d00}
+/* p2 */
+.s2{background:#eef0f7;color:#1a1d2e}
+.s2 .top{padding:8px 18px;font-weight:800;font-size:18px}
+.s2 .dial{margin:6px auto 0;width:210px;height:210px}
+.s2 .grp{display:flex;margin:14px 16px 0;gap:3px}
+.s2 .grp span{flex:1;text-align:center;padding:11px 0;background:#d9ddef;font-weight:700;font-size:12.5px}
+.s2 .grp span:first-child{border-radius:999px 8px 8px 999px;background:#3346c8;color:#fff}
+.s2 .grp span:last-child{border-radius:8px 999px 999px 8px}
+.s2 .pw{margin:16px auto 0;width:150px;height:58px;border-radius:20px;background:#1a1d2e;color:#ffe9a8;display:grid;place-items:center;font-weight:800;font-size:16px}
+.s2 .row{display:flex;justify-content:space-between;margin:14px 22px 0;font-size:12px;color:#5a6185}
+/* p3 */
+.s3{background:#fff8ee;color:#22180a}
+.s3 .top{display:flex;justify-content:space-between;align-items:center;padding:6px 16px;font-weight:800;font-size:19px}
+.s3 .hero{margin:6px 12px;border-radius:28px;background:#ffd25e;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.s3 .hero b{font-size:20px;display:block}
+.s3 .tg{width:64px;height:36px;border-radius:999px;background:#2a1d00;position:relative}
+.s3 .tg::after{content:"";position:absolute;right:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#ffd25e}
+.s3 .bar{height:6px;border-radius:9px;background:#2a1d0033;margin-top:10px;overflow:hidden}.s3 .bar i{display:block;height:100%;width:72%;background:#2a1d00}
+.s3 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 12px}
+.s3 .t{border-radius:22px;padding:12px;background:#f4e7cf;min-height:72px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700}
+.s3 .t:nth-child(2){border-radius:22px 22px 22px 6px}.s3 .t:nth-child(3){border-radius:6px 22px 22px 22px}
+.s3 .t small{font-weight:500;color:#6b5a3a}
+.s3 .fab{position:absolute;right:14px;bottom:62px;background:#ff6b6b;color:#fff;border-radius:18px;padding:12px 14px;font-weight:800}
+/* p4 */
+.s4{background:#101418;color:#e8eef3}
+.s4 .pill{margin:18px auto 0;width:118px;height:330px;border-radius:52px;background:#2a3138;position:relative;overflow:hidden}
+.s4 .pill i{position:absolute;left:0;right:0;bottom:0;height:64%;background:#fff1c1}
+.s4 .pill b{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#2a1d00;font-size:22px}
+.s4 .hint{text-align:center;color:#9aa6b1;font-size:12px;margin-top:8px}
+.s4 .tb{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;display:flex;gap:4px;background:#2a3138;border-radius:999px;padding:6px}
+.s4 .tb span{padding:9px 11px;border-radius:999px;font-weight:700;font-size:12px}.s4 .tb span.on{background:#fff1c1;color:#2a1d00}
+/* p5 */
+.s5{background:linear-gradient(180deg,#fff4d8,#ffc98a);color:#3a2200}
+.s5 .big{flex:1;display:grid;place-items:center;text-align:center;font-weight:800;font-size:15px;opacity:.7}
+.s5 .dots{display:flex;justify-content:center;gap:10px;margin-bottom:12px}
+.s5 .dots i{width:28px;height:28px;border-radius:50%;border:3px solid #fff}
+.s5 .tb{margin:0 12px 14px;display:flex;justify-content:space-around;background:#3a2200;color:#ffe9a8;border-radius:24px;padding:12px 6px;font-weight:700;font-size:12px}
+/* sections */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{background:var(--card);border-radius:18px;padding:14px 16px}
+.steps li b{color:var(--beam)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid #d9d2bf;vertical-align:top}
+th{font-size:13.5px;color:#4a5275}
+.road{display:grid;gap:8px}
+.road div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
+.road span{display:block;background:var(--beam);color:#2a1d00;border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600}
+.road span.mic{background:var(--acc);color:#fff}
+.chk{columns:2 300px;padding-left:20px}
+.chk li{break-inside:avoid;margin-bottom:6px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.team div{background:#fff;border-radius:20px;padding:14px 16px;color:#141a3a}
+.team b{display:block}
+.team small{color:#4a5275;font-size:14px}
+.sheet{width:280px;border-radius:28px;background:#fff8ee;color:#22180a;padding:18px;box-shadow:0 14px 34px #0005}
+.sheet h3{font-size:20px}
+.prog{display:flex;gap:6px;margin:12px 0}.prog i{flex:1;height:8px;border-radius:9px;background:#e5d6b8}.prog i.d{background:#ff6b6b}
+.sheet .b1,.sheet .b2{display:block;text-align:center;border-radius:999px;padding:12px;font-weight:800;margin-top:8px}
+.sheet .b1{background:#2a1d00;color:#ffe9a8}.sheet .b2{background:#ffd25e}
+.src li{margin-bottom:4px;font-size:14.5px}
+code{background:#ffffff1a;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.light code{background:#141a3a14}
+@media(prefers-reduced-motion:no-preference){.s1 .orb path{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}}
+.dz{background:#17130a;color:#fff3d1}.dz .lead{color:#c9b98a}.dz button{background:#ffd25e;color:#2a1d00}
+.dz .opt h3{color:#fff3d1}.dz .opt p{color:#c9b98a}
+.thm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.thm span{font-size:14px;color:#c9b98a;margin-right:4px}
+.thm button{background:#2c2514;color:#fff3d1;display:inline-flex;align-items:center;gap:8px;padding:0 14px}
+.thm button i{width:16px;height:16px;border-radius:50%}
+.thm button[aria-pressed=true]{outline:2px solid #fff3d1}
+#rail2{--bg:#17130a;--s1:#231d10;--s2:#2c2514;--tr:#4a3f22;--a:#ffd25e;--ai:#2a1d00;--tx:#fff3d1;--mu:#c9b98a}
+#rail2[data-t=cian]{--bg:#0a1517;--s1:#12221f;--s2:#18302c;--tr:#2a4a45;--a:#6fe3d4;--ai:#00201c;--tx:#e6fffb;--mu:#9cc5bf}
+#rail2[data-t=coral]{--bg:#1a0f0e;--s1:#2a1816;--s2:#36201d;--tr:#5a3530;--a:#ffb4a6;--ai:#3a0905;--tx:#ffece8;--mu:#d4a9a2}
+#rail2[data-t=lima]{--bg:#11150a;--s1:#1c2312;--s2:#252e18;--tr:#3f4c28;--a:#c5ec6b;--ai:#1c2600;--tx:#f3fbe0;--mu:#b4c497}
+#rail2[data-t=violeta]{--bg:#14111c;--s1:#1f1a2b;--s2:#292338;--tr:#463d5e;--a:#cfbcff;--ai:#21005d;--tx:#f1ebff;--mu:#b3a8cc}
+#rail2[data-t=dinamico]{--bg:#0f131c;--s1:#192030;--s2:#212a3d;--tr:#3a4766;--a:#aec6ff;--ai:#002e69;--tx:#e8eeff;--mu:#a9b3cc}
+.m{background:var(--bg);color:var(--tx);font-size:12.5px}
+.ph.tall{height:700px}
+.m .ab{display:flex;align-items:center;gap:8px;padding:6px 14px 4px;font-weight:800;font-size:17px}
+.m .ab .sp{flex:1}.m .bk{font-size:18px;width:28px}
+.m .pro{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--a);color:var(--ai)}
+.m .tmr{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:#ff6b6b;color:#fff}
+.m .orbw{display:grid;place-items:center;margin:4px 0 2px}
+.m .orbw svg{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--glow,var(--a)) 55%,transparent))}
+.m .sec{margin:8px 14px 0;background:var(--s1);border-radius:20px;padding:10px 12px}
+.m .lb{display:flex;justify-content:space-between;color:var(--mu);font-size:11.5px;margin-bottom:5px}
+.m .lb b{color:var(--tx)}
+.m .wv{display:block;width:100%;height:22px}
+.m .bg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px}
+.m .bg span{text-align:center;padding:8px 2px;background:var(--s2);font-weight:700;font-size:11px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .bg span:first-child{border-radius:999px 8px 8px 999px}.m .bg span:last-child{border-radius:8px 999px 999px 8px}
+.m .bg span.on{background:var(--a);color:var(--ai);border-radius:999px}
+.m .tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:6px 14px 0}
+.m .tabs span{text-align:center;padding:9px 0;background:var(--s2);font-weight:800;border-radius:999px 8px 8px 999px}
+.m .tabs span:last-child{border-radius:8px 999px 999px 8px}.m .tabs span.on{background:var(--a);color:var(--ai);border-radius:999px}
+.m .sws{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;justify-items:center}
+.m .sws i{width:26px;height:26px;border-radius:50%;display:block}
+.m .sws i.on{outline:3px solid var(--a);outline-offset:2px}
+.m .tg{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+.m .sw{width:38px;height:22px;border-radius:999px;background:var(--tr);position:relative;flex:none}
+.m .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--mu)}
+.m .sw.on{background:var(--a)}.m .sw.on::after{left:19px;background:var(--ai)}
+.m .ad{color:var(--mu);margin:8px 14px}
+.m .fill{flex:1}
+.m .card{display:flex;align-items:center;gap:10px;margin:6px 12px;background:var(--s1);border-radius:22px;padding:9px 12px}
+.m .card b{display:block;font-size:13.5px}.m .card small{color:var(--mu);font-size:11px}
+.m .card .tx{flex:1}.m .card .ar{color:var(--mu);font-size:16px}
+.m .nw{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:#8fd3ff;color:#062033}
+.m .hero{margin:4px 12px 6px;background:var(--a);color:var(--ai);border-radius:28px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.m .hero b{font-size:17px;display:block}.m .hero .tx{flex:1}
+.m .fld{background:var(--s2);border-radius:12px;padding:9px 10px;font-weight:700;font-size:14px;letter-spacing:.04em}
+.m .warn{font-size:11px;color:#ffb3a8;margin-top:6px}
+.m .sheet2{position:absolute;left:0;right:0;bottom:0;background:var(--s1);border-radius:28px 28px 0 0;padding:16px 16px 18px;box-shadow:0 -10px 30px #0008}
+.m .scrim{position:absolute;inset:0;background:#0009}
+.m .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:6px 0}.m .seg i{height:7px;border-radius:9px;background:var(--tr)}.m .seg i.d{background:var(--a)}
+.m .bt{display:block;text-align:center;border-radius:999px;padding:11px;font-weight:800;margin-top:8px;font-size:12.5px}
+.m .bt.a{background:var(--a);color:var(--ai)}.m .bt.b{background:var(--s2);color:var(--tx)}
+.m .meter{display:flex;align-items:flex-end;gap:3px;height:46px}.m .meter i{flex:1;background:var(--a);border-radius:3px}
+.m .led{background:#000;border-radius:12px;padding:10px 8px;font:800 22px/1 monospace;color:#ff4d4d;white-space:nowrap;overflow:hidden;letter-spacing:.08em}
+.m .lst div{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--s2)}
+.m .vid{margin:10px 14px;height:300px;border-radius:18px;background:#000;display:grid;place-items:center;color:#777;font-size:12px}
+.m .pv{margin:6px 14px 0;height:70px;border-radius:18px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Secciones"><a href="#elegido">Diseño elegido</a><a href="#ui">5 propuestas</a><a href="#samsung">Samsung</a><a href="#auditoria">Auditoría</a><a href="#monet">Monetización</a><a href="#play">Google Play</a><a href="#roadmap">Roadmap</a><a href="#equipo">Equipo</a><a href="#repo">Repo</a><a href="#fuentes">Fuentes</a></nav>
+
+<header class="band"><div class="wrap">
+<h1>LumiAI v2: una linterna nueva, mínima para Play y lista para crecer</h1>
+<p class="lead">Plan para rehacer la app desde cero con Material 3 Expressive. Publicamos una 1.0 sin micrófono, sin cuentas y sin servicio en primer plano, y añadimos un tipo de luz en cada actualización.</p>
+<div class="dec">
+<div><b>Mismo repo, ramas v1 y v2</b>Mismo repo público, Firebase y paquete. La app actual vive en v1 y la nueva en v2; cada una avanza o vuelve atrás por su lado.</div>
+<div><b>Samsung: una sola notificación</b>Linterna continua sin notificación propia; Samsung muestra la suya y la Now Bar. Se valida con un spike en el S26 Ultra.</div>
+<div><b>Gratis + Pro sin login</b>Pro para siempre por 2,99 € y sin anuncios, o modos Pro 5 minutos con 3 vídeos seguidos en un toque.</div>
+<div><b>Diseño decidido</b>Hub en una columna con banner cada 3 tarjetas, y una vista por modo con el estilo del orbe.</div>
+</div>
+</div></header>
+<section class="band dz" id="elegido"><div class="wrap">
+<h2>Diseño elegido: hub en una columna con el estilo del orbe</h2>
+<p class="lead">La linterna queda fija arriba. Debajo va una tarjeta por modo, una por fila, con un banner cada tres tarjetas. Al tocar una tarjeta se abre su vista, con su forma expresiva propia y sus opciones. Pantalla y Lámpara de color son ahora un solo modo con dos pestañas. Las opciones van en una línea, en grupos de botones conectados. Los modos Pro llevan candado; con Pro temporal activo se ve la cuenta atrás.</p>
+<div class="thm" role="group" aria-label="Color del tema"><span>Probar color del tema:</span><button data-t="ambar" aria-pressed="true"><i style="background:#ffd25e"></i>Ámbar</button><button data-t="cian" aria-pressed="false"><i style="background:#6fe3d4"></i>Cian</button><button data-t="coral" aria-pressed="false"><i style="background:#ffb4a6"></i>Coral</button><button data-t="lima" aria-pressed="false"><i style="background:#c5ec6b"></i>Lima</button><button data-t="violeta" aria-pressed="false"><i style="background:#cfbcff"></i>Violeta</button><button data-t="dinamico" aria-pressed="false"><i style="background:#aec6ff"></i>Dinámico</button></div>
+<div class="ctrl"><button id="prev2" aria-label="Anterior">Anterior</button><button id="next2" aria-label="Siguiente">Siguiente</button></div>
+<div class="rail" id="rail2"></div>
+<p style="font-size:14px;color:#c9b98a">Ejemplo con valores de muestra. Música y Alerta sonora llegan en las versiones 1.6 y 1.7.</p>
+</div></section>
+
+<section class="band light" id="ui"><div class="wrap">
+<h2>Las cinco propuestas iniciales</h2>
+<p class="lead">Todas usan M3 Expressive (formas que cambian, movimiento con muelle, grupos de botones, barra flotante) y dejan sitio para banner. Elegida: la 3 en una sola columna, con el estilo visual de la 1.</p>
+<div class="ctrl"><button id="prev" aria-label="Anterior">Anterior</button><button id="next" aria-label="Siguiente">Siguiente</button></div>
+<div class="rail" id="rail">
+
+<article class="opt"><div class="ph"><div class="sc s1">
+<div class="sb"><span>21:47</span><span>94%</span></div>
+<div class="orb"><svg viewBox="0 0 200 200" width="190" height="190" aria-hidden="true"><path fill="#ffd25e" d="M100 6c14 0 18 14 31 18s26-6 35 5-1 24 3 37 18 20 18 34-14 18-18 31 6 26-5 35-24-1-37 3-20 18-34 18-18-14-31-18-26 6-35-5 1-24-3-37S6 114 6 100s14-18 18-31-6-26 5-35 24 1 37-3S86 6 100 6z"/><text x="100" y="107" text-anchor="middle" font-size="20" font-weight="800" fill="#2a1d00">Encendida</text></svg></div>
+<svg class="wav" viewBox="0 0 228 28" aria-hidden="true"><path d="M0 14q7-10 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0 14 0" fill="none" stroke="#ffd25e" stroke-width="5" stroke-linecap="round"/><path d="M160 14h68" stroke="#4a3f22" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="14" r="9" fill="#fff3d1"/></svg>
+<div style="text-align:center;color:#c9b98a;font-size:12px">Intensidad 70%</div>
+<div class="chips"><span class="chip on">Linterna</span><span class="chip">Pantalla</span><span class="chip">SOS</span><span class="chip">Estrobo <span class="lock">Pro</span></span></div>
+<div style="flex:1"></div><div class="ad">Banner adaptativo · anuncio</div>
+</div></div>
+<span class="tag">1 · Orbe</span><h3>Un botón enorme que cambia de forma</h3><p>La forma "galleta" gira y se transforma en círculo al apagar. Intensidad con el deslizador ondulado de M3 Expressive.</p><ul><li>Muy reconocible, ideal para la ficha</li><li>Los modos se esconden en chips: escala peor con 8 modos</li></ul></article>
+
+<article class="opt"><div class="ph"><div class="sc s2">
+<div class="sb"><span>21:47</span><span>94%</span></div>
+<div class="top">LumiAI</div>
+<svg class="dial" viewBox="0 0 210 210" aria-hidden="true"><circle cx="105" cy="105" r="84" fill="none" stroke="#d9ddef" stroke-width="22"/><circle cx="105" cy="105" r="84" fill="none" stroke="#3346c8" stroke-width="22" stroke-linecap="round" stroke-dasharray="370 528" transform="rotate(135 105 105)"/><circle cx="105" cy="105" r="58" fill="#fff"/><text x="105" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#1a1d2e">70%</text><text x="105" y="134" text-anchor="middle" font-size="11" fill="#5a6185">gira para ajustar</text></svg>
+<div class="grp"><span>LED</span><span>Pantalla</span><span>SOS</span></div>
+<div class="pw">Apagar</div>
+<div class="row"><span>Temporizador · 10 min <span class="lock">Pro</span></span><span>Estrobo <span class="lock">Pro</span></span></div>
+<div style="flex:1"></div><div class="ad">Banner adaptativo · anuncio</div>
+</div></div>
+<span class="tag">2 · Dial</span><h3>Instrumento de precisión</h3><p>Un dial circular para la intensidad y un ButtonGroup conectado para elegir fuente de luz. Claro y técnico.</p><ul><li>Saca partido a la intensidad real de Samsung (API 33+)</li><li>En móviles sin intensidad el dial pierde sentido</li></ul></article>
+
+<article class="opt"><div class="ph"><div class="sc s3">
+<div class="sb"><span>21:47</span><span>94%</span></div>
+<div class="top"><span>LumiAI</span><span class="chip" style="background:#ffd25e">Pro</span></div>
+<div class="hero"><div><small>Linterna</small><b>Encendida</b><div class="bar"><i></i></div></div><div class="tg" role="img" aria-label="Interruptor encendido"></div></div>
+<div class="grid">
+<div class="t">Pantalla<small>Blanca y cálida</small></div>
+<div class="t">SOS<small>Siempre gratis</small></div>
+<div class="t">Estrobo <small><span class="lock">Pro</span> 1–15 Hz</small></div>
+<div class="t">Morse <small><span class="lock">Pro</span> Próximamente</small></div>
+</div>
+<div class="ad">Banner adaptativo · anuncio</div>
+<div class="fab">3 anuncios = Pro 2 h</div>
+</div></div>
+<span class="tag rec">3 · Hub de tarjetas · recomendada</span><h3>Una tarjeta por tipo de luz</h3><p>La linterna arriba, siempre a un toque. Cada actualización añade una tarjeta con la etiqueta "Nuevo": el roadmap se ve dentro de la app.</p><ul><li>Escala de 3 a 10 modos sin rediseñar</li><li>El banner entra natural entre tarjetas</li></ul></article>
+
+<article class="opt"><div class="ph"><div class="sc s4">
+<div class="sb"><span>21:47</span><span>94%</span></div>
+<div class="ad" style="margin-top:4px">Banner · anuncio</div>
+<div class="pill"><i></i><b>64%</b></div>
+<div class="hint">Desliza para intensidad · toca para apagar</div>
+<div class="tb"><span class="on">LED</span><span>Pantalla</span><span>SOS</span><span>Más</span></div>
+</div></div>
+<span class="tag">4 · Barra vertical</span><h3>Como el brillo de One UI</h3><p>Una pastilla gigante que se arrastra con el pulgar, con barra de herramientas flotante. Se siente nativa en Samsung.</p><ul><li>Uso con una mano, muy rápido</li><li>Menos espacio para mostrar modos Pro</li></ul></article>
+
+<article class="opt"><div class="ph"><div class="sc s5">
+<div class="sb"><span>21:47</span><span>94%</span></div>
+<div class="big">La pantalla entera es la luz<br>2700 K · 85%</div>
+<div class="dots"><i style="background:#fff"></i><i style="background:#ffd9a0"></i><i style="background:#ff9f7a"></i><i style="background:#9fd0ff"></i><i style="background:#d8a8ff"></i></div>
+<div class="tb"><span>LED</span><span>Color</span><span>Timer</span><span>Ajustes</span></div>
+</div></div>
+<span class="tag">5 · Lámpara</span><h3>Luz de pantalla primero</h3><p>Abre directamente en luz de pantalla con temperatura de color; el LED es un botón más. Pensada para leer o ambiente.</p><ul><li>Distinta a toda la competencia</li><li>Sin sitio para banner mientras alumbra</li></ul></article>
+
+</div>
+</div></section>
+
+<section class="band" id="samsung"><div class="wrap two">
+<div>
+<h2>Samsung: dejar de pelear con la notificación del sistema</h2>
+<p>One UI muestra su propia notificación "Linterna encendida · Desactivar" y, desde One UI 8.5, una tarjeta en la Now Bar. Ninguna app puede ocultarlas. La app original añadía además la suya porque usaba un servicio en primer plano incluso para la luz continua: por eso había dos, y por eso parpadeaba en SOS.</p>
+<p>La competencia no lo "arregla": simplemente no añade una segunda. Eso haremos, y lo mediremos primero.</p>
+</div>
+<ol class="steps">
+<li><b>Un solo dueño del LED.</b> <code>core:torch</code> escucha <code>TorchCallback</code>, así el botón de Samsung, su tile y otras apps actualizan nuestra UI, tile y widget.</li>
+<li><b>Continuo sin notificación propia.</b> Sin servicio en primer plano; Samsung es el control de apagado en segundo plano.</li>
+<li><b>Patrones con la app visible en 1.0.</b> SOS y estrobo mantienen la pantalla encendida.</li>
+<li><b>Spike de una semana en el S26 Ultra.</b> Comparamos patrones por API de linterna frente a sesión de cámara (<code>FLASH_MODE_TORCH</code>), que podría evitar el parpadeo a cambio del punto verde de cámara.</li>
+</ol>
+</div></section>
+
+<section class="band light" id="auditoria"><div class="wrap">
+<h2>Lo que no repetimos de la app original</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Problema</th><th>Dónde se ve</th><th>En v2</th></tr></thead><tbody>
+<tr><td>Dos notificaciones y parpadeo en Samsung</td><td>Servicio en primer plano también para luz continua; experimento revertido</td><td>Sin notificación propia en continuo</td></tr>
+<tr><td>Login obligatorio para desbloquear</td><td>Firebase Auth; borrado de cuenta aparcado (plan Spark)</td><td>Sin cuentas: Play no exige borrado y la ficha de datos es mínima</td></tr>
+<tr><td>Cuatro niveles de acceso cambiantes</td><td>BASIC, PRO, ADVANCED, AI y suscripción</td><td>Gratis o Pro, con una sola matriz testeada</td></tr>
+<tr><td>Permisos sensibles desde el inicio</td><td>Micrófono, pantalla completa, servicio especial</td><td>1.0 solo con internet; micrófono en 1.6</td></tr>
+<tr><td>Pantallas de más de 1.000 líneas</td><td>Ajustes 1.501, Hub 1.036</td><td>Módulos por función, pantallas pequeñas</td></tr>
+<tr><td>Solo vertical</td><td>Apaisado hecho y revertido</td><td>Adaptativo: Android 16 ignora el bloqueo en tablets</td></tr>
+<tr><td>Parches de toolchain y librerías viejas</td><td>Flag de metadatos, Haze rechazado por Play</td><td>Dependencias al día con bot y ADR</td></tr>
+<tr><td>Repo público con material sensible</td><td>google-services, keystore, IDs AdMob, SHA-1</td><td>Repo privado, secretos solo en CI</td></tr>
+<tr><td>Agentes sin poder compilar</td><td>Memo de 1.760 líneas de fallos de CI</td><td>Entorno con SDK y emulador; screenshot tests</td></tr>
+<tr><td>Sin tile, widget ni atajos</td><td>No existen</td><td>Los tres en la 1.0</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="monet"><div class="wrap two">
+<div>
+<h2>Gratis útil, Pro por pago único o por anuncios</h2>
+<p><b>Gratis:</b> linterna con intensidad, luz de pantalla, SOS, tile y widget, con banner.</p>
+<p><b>Pro temporal:</b> un toque reproduce 3 recompensados seguidos y desbloquea los modos Pro durante 5 minutos. Los banners e intersticiales siguen. Se avisa del número antes de empezar y se ve el progreso, como exige AdMob para anuncios en lote. Cada vídeo se precarga mientras se ve el anterior. Al acabar, los modos vuelven a bloquearse.</p>
+<p><b>Pro para siempre:</b> 2,99 €, pago único no consumible, restaurable con la misma cuenta de Google. Quita banners, intersticiales y cualquier anuncio para siempre.</p>
+<p><b>Intersticial:</b> solo en pausas naturales, como mucho uno cada 3 minutos, nunca al abrir ni en SOS. Puede tener botón de saltar; lo que no se puede saltar es el recompensado.</p>
+<p><b>Consentimiento:</b> UMP antes de cargar anuncios y "Opciones de privacidad" en Ajustes.</p>
+</div>
+<div class="sheet" role="img" aria-label="Maqueta de la hoja de desbloqueo">
+<h3>Desbloquea Pro</h3><p style="font-size:14px;color:#6b5a3a">Estrobo, Morse, colores y temporizador.</p>
+<div class="prog"><i class="d"></i><i class="d"></i><i></i></div>
+<div style="font-size:13px">Un toque: 3 vídeos seguidos</div>
+<span class="b1">Ver 3 vídeos · Pro 5 min</span>
+<span class="b2">Pro para siempre · 2,99 € · sin anuncios</span>
+</div>
+</div></section>
+
+<section class="band light" id="play"><div class="wrap">
+<h2>Lista para que Google la acepte en pruebas</h2>
+<ul class="chk">
+<li>Target API 36: obligatorio para apps nuevas y actualizaciones desde el 31 de agosto de 2026.</li>
+<li>Compatibilidad con páginas de memoria de 16 KB.</li>
+<li>Diseño adaptativo para tablets y plegables.</li>
+<li>Política de privacidad pública, enlazada en ficha y app.</li>
+<li>Seguridad de los datos: AdMob, Crashlytics y Analytics declarados.</li>
+<li>Declaraciones de anuncios y de ID de publicidad.</li>
+<li>Clasificación IARC y público de 13 años en adelante, fuera de Familias.</li>
+<li>Sin login: nada que declarar en acceso a la app ni borrado de cuenta.</li>
+<li>Sin servicio en primer plano en 1.0: sin declaración ni vídeo.</li>
+<li>Producto de Billing y cuentas de licencia de prueba.</li>
+<li>app-ads.txt en el dominio del desarrollador.</li>
+<li>Prueba cerrada: 12 testers activos 14 días seguidos si la cuenta personal es de después de noviembre de 2023. Reclutamos 15–20.</li>
+</ul>
+</div></section>
+
+<section class="band" id="roadmap"><div class="wrap">
+<h2>Un tipo de luz por actualización</h2>
+<p class="lead">Cada 2–3 semanas, con novedades, capturas nuevas y experimento de ficha. En rojo, las que traen permisos nuevos.</p>
+<div class="road">
+<div><b>S0</b><span style="width:30%">Spike Samsung, esqueleto y CI · 1 semana</span></div>
+<div><b>1.0</b><span style="width:70%">Linterna, intensidad, pantalla, SOS, tile, widget, anuncios, Pro · 3–4 semanas + 14 días de prueba</span></div>
+<div><b>1.1</b><span style="width:40%">Estrobo y temporizador</span></div>
+<div><b>1.2</b><span style="width:40%">Morse por texto</span></div>
+<div><b>1.3</b><span class="mic" style="width:45%">Baliza en segundo plano</span></div>
+<div><b>1.4</b><span style="width:40%">Pestaña Color en Pantalla</span></div>
+<div><b>1.5</b><span style="width:40%">Letrero LED</span></div>
+<div><b>1.6</b><span class="mic" style="width:55%">Música · micrófono</span></div>
+<div><b>1.7</b><span class="mic" style="width:65%">Alerta sonora en el dispositivo</span></div>
+</div>
+</div></section>
+
+<section class="band light" id="equipo"><div class="wrap">
+<h2>Un equipo por departamentos que cualquier IA puede continuar</h2>
+<p class="lead">Cada departamento es un rol con su fichero en <code>docs/team/</code> y su etiqueta de issues. La memoria compartida vive en el repo, no en una herramienta: <code>AGENTS.md</code> (reglas), <code>HANDOFF.md</code> (estado vivo), <code>docs/adr/</code> (decisiones) y <code>docs/LESSONS.md</code>. Claude, Codex/ChatGPT y Grok empiezan leyendo lo mismo y terminan actualizando <code>HANDOFF.md</code>.</p>
+<div class="team">
+<div><b>Producto y coordinación</b><small>Roadmap, prioridades, HANDOFF y criterios de aceptación</small></div>
+<div><b>Diseño M3 Expressive</b><small>Maquetas, tokens y accesibilidad (Figma)</small></div>
+<div><b>Android</b><small>Kotlin/Compose, módulos, CI y rendimiento</small></div>
+<div><b>Monetización</b><small>AdMob, UMP, Billing y Remote Config</small></div>
+<div><b>QA Samsung</b><small>Matriz S26 Ultra + Pixel, vídeos de evidencia</small></div>
+<div><b>Compliance Play</b><small>Datos, privacidad, declaraciones y prueba cerrada</small></div>
+<div><b>Marketing y ASO</b><small>Ficha, keywords, capturas, reseñas y testers</small></div>
+</div>
+<h3 style="margin-top:24px">Conectores y herramientas</h3>
+<p>Ya conectados y útiles: GitHub, Figma (sistema de diseño), Google Drive/Docs, Gmail y Calendar (reclutar testers), Canva (gráficos de ficha) y WordPress (política de privacidad y app-ads.txt en tu web). Conviene añadir: Firebase MCP oficial (Crashlytics y Remote Config), una cuenta de servicio de Google Play Developer API en CI para subir a pista interna, y Dependabot o Renovate.</p>
+</div></section>
+
+<section class="band" id="repo"><div class="wrap">
+<h2>Mismo repo y paquete, con v1 y v2 independientes</h2>
+<ol class="steps">
+<li><b>Repo:</b> el mismo, público. Claves de firma e IDs sensibles solo en los secretos de GitHub, nunca en ficheros nuevos.</li>
+<li><b>Ramas:</b> la app actual en <code>v1</code> con etiqueta de su última versión; la nueva en <code>v2</code>. <code>main</code> pasa a v2 solo cuando la apruebes.</li>
+<li><b>Paquete y Firebase:</b> <code>com.mejoresiagratis.lumiai</code> y el mismo <code>google-services.json</code>. Conserva ficha y testers.</li>
+<li><b>Volver atrás:</b> el número de versión lo da un contador del CI que solo sube, sea cual sea la rama. Para volver a v1 se recompila con el siguiente número y Play lo trata como actualización.</li>
+<li><b>Prueba cerrada:</b> puede empezar ya con la build actual; los 14 días corren mientras se construye la v2.</li>
+</ol>
+</div></section>
+
+<footer class="band light" id="fuentes"><div class="wrap">
+<h2>Fuentes</h2>
+<ul class="src">
+<li><a href="https://developer.android.com/google/play/requirements/target-sdk">Requisito de API objetivo de Google Play</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/14151465">Requisitos de prueba para cuentas personales nuevas</a></li>
+<li><a href="https://support.google.com/admob/answer/7313578">Política de anuncios recompensados de AdMob</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/16965181">Servicios en primer plano y pantalla completa</a></li>
+<li><a href="https://developer.android.com/jetpack/androidx/releases/compose-material3">Versiones de Compose Material 3</a></li>
+<li><a href="https://www.digitaltrends.com/phones/samsungs-one-ui-8-5-makes-controlling-your-flashflight-easier/">Linterna en la Now Bar de One UI 8.5</a></li>
+<li><a href="https://www.androidauthority.com/finest-android-flashlight-apps-with-no-extra-permissions-568939/">Linternas Android con pocos permisos</a></li>
+</ul>
+</div></footer>
+<script>
+{const r=document.getElementById('rail');const go=d=>{const w=r.querySelector('.opt').offsetWidth+22;r.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));document.getElementById('next').addEventListener('click',()=>go(1));
+r.tabIndex=0;r.setAttribute('aria-label','Propuestas de interfaz');r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});}
+</script>
+<script>
+{const shape=(n,d,r=46)=>{let p='';for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,rr=r*(1-d+d*Math.cos(n*a));p+=(i?'L':'M')+(50+rr*Math.cos(a)).toFixed(1)+' '+(50+rr*Math.sin(a)).toFixed(1)}return p+'Z'};
+const orb=(n,d,lbl,sz=150,fill='var(--a)',ink='var(--ai)')=>`<div class="orbw" style="--glow:${fill}"><svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true"><path d="${shape(n,d)}" fill="${fill}"/><text x="50" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="${ink}">${lbl}</text></svg></div>`;
+const ico=(n,d,f='var(--a)')=>`<svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><path d="${shape(n,d)}" fill="${f}"/></svg>`;
+const wv=(pct,c='var(--a)',t='var(--tr)')=>{const x=pct*2.28;let p='M0 11';for(let i=0;i<x;i+=7)p+=`q3.5 ${(i/7)%2?7:-7} 7 0`;return `<svg class="wv" viewBox="0 0 228 22" preserveAspectRatio="none"><path d="${p}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M${x+8} 11H228" stroke="${t}" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="11" r="7" fill="var(--tx)"/></svg>`};
+const sl=(l,v,p)=>`<div class="lb"><span>${l}</span><b>${v}</b></div>${wv(p)}`;
+const bg=(a,on=0)=>`<div class="bg">${a.map((x,i)=>`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div>`;
+const tg=(l,on)=>`<div class="tg"><span>${l}</span><span class="sw${on?' on':''}"></span></div>`;
+const sec=(...a)=>`<div class="sec">${a.join('')}</div>`;
+const lbl=(t,r='')=>`<div class="lb"><span>${t}</span>${r}</div>`;
+const sws=(a,on)=>`<div class="sws">${a.map((c,i)=>`<i class="${i===on?'on':''}" style="background:${c}"></i>`).join('')}</div>`;
+const sb=`<div class="sb"><span>21:47</span><span>94%</span></div>`;
+const ab=(t,x='')=>`<div class="ab"><span class="bk">←</span><span>${t}</span><span class="sp"></span>${x}</div>`;
+const ad=`<div class="ad">Banner adaptativo · anuncio</div>`;
+const P='<span class="lock">Pro</span>';
+const card=(n,d,t,s,x='')=>`<div class="card">${ico(n,d)}<div class="tx"><b>${t} ${x}</b><small>${s}</small></div><span class="ar">›</span></div>`;
+const cols=['#ffffff','#ffd9a0','#ff9f7a','#ff6b6b','#d8a8ff','#9fd0ff','#a6f0c6'];
+const S=[
+{t:'Principal',d:'La linterna siempre arriba con su interruptor e intensidad. Debajo, un modo por fila; cada 3 tarjetas, un banner.',h:sb+`<div class="ab"><span>LumiAI</span><span class="sp"></span><span class="tmr">Pro 4:12</span><span class="bk" style="text-align:right">⚙</span></div>
+<div class="hero">${ico(9,.12,'var(--ai)')}<div class="tx"><small>Linterna</small><b>Encendida · 70%</b>${wv(70,'var(--ai)','color-mix(in srgb,var(--ai) 30%,transparent)')}</div></div>
+${card(4,.18,'Pantalla','Blanca, cálida o de color')}${card(3,.2,'SOS','Siempre gratis')}${card(12,.1,'Estrobo','1–15 destellos por segundo',P)}${ad}
+${card(6,.14,'Morse','Tu mensaje en luz',P)}${card(5,.22,'Baliza','Destello cada pocos segundos',P)}${card(2,.12,'Letrero LED','Texto que se desplaza',P+' <span class="nw">Nuevo</span>')}${ad}
+${card(10,.08,'Música','Destellos al ritmo',P)}${card(7,.12,'Alerta sonora','Avisos con luz',P)}`},
+{t:'Linterna',d:'Forma de galleta, intensidad real del LED y apagado automático. Recuerda el último nivel.',h:sb+ab('Linterna')+orb(9,.12,'Encendida',150)+sec(sl('Intensidad','70%',70))+sec(lbl('Apagado automático'),bg(['Nunca','5 min','15 min','30 min'],0))+sec(tg('Encender al abrir la app',true),tg('Vibrar al encender',false))+sec(lbl('Accesos rápidos'),'<small style="color:var(--mu)">Ajustes rápidos y widget añadidos</small>')+'<div class="fill"></div>'+ad},
+{t:'Pantalla · Blanca',d:'Pantalla y Lámpara de color fusionadas en un modo con dos pestañas. Blanca es gratis: temperatura, brillo y preajustes.',h:sb+ab('Pantalla')+`<div class="tabs"><span class="on">Blanca</span><span>Color ${P}</span></div>`+`<div class="pv" style="background:#ffe7c2"></div>`+orb(4,.18,'Iniciar',110)+sec(sl('Temperatura','3200 K',35))+sec(sl('Brillo','90%',90))+sec(lbl('Preajuste'),bg(['Neutra','Cálida','Nocturna'],1))+sec(tg('Forzar brillo máximo',true),'<div style="height:6px"></div>',lbl('Apagado automático'),bg(['Nunca','10 min','30 min'],0))+'<div class="fill"></div>'+ad},
+{t:'Pantalla · Color',d:'La antigua Lámpara de color, ahora pestaña Pro del mismo modo: color, efecto, velocidad y brillo, con vista previa en vivo.',h:sb+ab('Pantalla','<span class="tmr">Pro 4:12</span>')+`<div class="tabs"><span>Blanca</span><span class="on">Color</span></div>`+`<div class="pv" style="background:linear-gradient(90deg,#ff9f7a,#d8a8ff)"></div>`+orb(8,.16,'Iniciar',110,'#ff9f7a','#3a1200')+sec(lbl('Color'),sws(cols,2))+sec(lbl('Efecto'),bg(['Fija','Respirar','Arcoíris','Vela'],1))+sec(sl('Velocidad del efecto','Lenta',25))+sec(sl('Brillo','60%',60))+'<div class="fill"></div>'+ad},
+{t:'SOS',d:'Gratis siempre. Patrón internacional por LED, pantalla o ambos. Sin anuncios intersticiales.',h:sb+ab('SOS')+orb(3,.2,'SOS',150,'#ff6b6b','#fff')+'<div style="text-align:center;color:#ff6b6b;letter-spacing:.1em">··· — — — ···</div>'+sec(lbl('Fuente de luz'),bg(['LED','Pantalla','Ambos'],2))+sec(sl('Velocidad','Normal',50))+sec(tg('Pantalla roja intermitente',true),tg('Vibración',true))+'<div class="fill"></div>'+ad},
+{t:'Estrobo',d:'Frecuencia y duración del destello ajustables, con aviso de fotosensibilidad la primera vez.',h:sb+ab('Estrobo','<span class="tmr">Pro 4:12</span>')+orb(12,.1,'Iniciar',140)+sec(sl('Frecuencia','8 Hz',53))+sec(sl('Duración del destello','40%',40))+sec(lbl('Preajuste'),bg(['Fiesta','Señal','Lento','Propio'],0))+sec(lbl('Fuente'),bg(['LED','Pantalla','Ambos'],0),'<div class="warn">Puede afectar a personas fotosensibles</div>')+'<div class="fill"></div>'+ad},
+{t:'Morse',d:'Escribe un texto y LumiAI lo emite en luz, con vista previa de puntos y rayas.',h:sb+ab('Morse','<span class="pro">Pro</span>')+orb(6,.14,'Emitir',120)+sec(lbl('Mensaje'),'<div class="fld">HOLA MUNDO</div><div style="margin-top:8px;letter-spacing:.08em;color:var(--a)">···· ——— ·—·· ·—</div>')+sec(sl('Velocidad','12 ppm',45))+sec(tg('Repetir',true),'<div style="height:6px"></div>',lbl('Fuente'),bg(['LED','Pantalla','Ambos'],0))+'<div class="fill"></div>'+ad},
+{t:'Baliza',d:'Un destello cada pocos segundos para señalizar. En 1.3 funcionará también con la pantalla bloqueada.',h:sb+ab('Baliza','<span class="pro">Pro</span>')+orb(5,.22,'Iniciar',140)+sec(sl('Intervalo','3 s',30))+sec(sl('Duración del destello','0,2 s',20))+sec(lbl('Apagado automático'),bg(['15 min','30 min','1 h','Nunca'],1))+sec(tg('Doble destello',false))+'<div class="fill"></div>'+ad},
+{t:'Letrero LED',d:'Texto grande que se desplaza en horizontal, ideal para conciertos o recoger a alguien.',h:sb+ab('Letrero LED','<span class="pro">Pro</span>')+'<div style="margin:6px 14px"><div class="led">BIENVENIDA ANA ✦ BIENV</div></div>'+sec(lbl('Texto'),'<div class="fld">BIENVENIDA ANA</div>')+sec(lbl('Color del texto'),sws(['#ff4d4d','#ffb020','#4dff88','#4db8ff','#ffffff'],0))+sec(sl('Tamaño','Grande',75))+sec(sl('Velocidad','Media',50))+sec(lbl('Movimiento'),bg(['← Izquierda','Derecha →','Parpadeo'],0))+'<div class="fill"></div><div class="bt a" style="margin:8px 14px">Mostrar a pantalla completa</div>'},
+{t:'Música',d:'Versión 1.6. El flash late al ritmo de lo que suena. Pide permiso de micrófono solo al entrar aquí.',h:sb+ab('Música','<span class="pro">Pro</span>')+orb(10,.08,'Escuchar',120)+sec(lbl('Nivel'),'<div class="meter">'+[30,55,80,45,95,60,35,70,50,85,40,65].map(h=>`<i style="height:${h}%"></i>`).join('')+'</div>')+sec(sl('Sensibilidad','65%',65))+sec(lbl('Reacciona a'),bg(['Ritmo','Graves','Todo'],0))+sec(lbl('Fuente'),bg(['LED','Pantalla','Ambos'],2))+'<div class="fill"></div>'+ad},
+{t:'Alerta sonora',d:'Versión 1.7. Detecta sonidos en el propio móvil, sin grabar ni enviar audio, y avisa con luz.',h:sb+ab('Alerta sonora','<span class="pro">Pro</span>')+orb(7,.12,'Activar',110)+sec('<div class="lst">'+[['Timbre',1],['Alarma de humo',1],['Bebé llorando',1],['Perro ladrando',0],['Cristal roto',0]].map(([n,o])=>`<div><span>${n}</span><span class="sw${o?' on':''}"></span></div>`).join('')+'</div>')+sec(lbl('Aviso con'),bg(['Flash','Pantalla','Ambas'],2))+sec(sl('Sensibilidad','Media',50))+'<div class="fill"></div>'+ad},
+{t:'Ajustes · color del tema',d:'El amarillo es el acento por defecto. Se puede elegir otro color o el dinámico del fondo de pantalla (Material You). Prueba los botones de arriba.',h:sb+ab('Ajustes')+sec(lbl('Tema'),bg(['Claro','Oscuro','Sistema'],1))+sec(lbl('Color de acento','<b>Ámbar</b>'),sws(['#ffd25e','#6fe3d4','#ffb4a6','#c5ec6b','#cfbcff','conic-gradient(#aec6ff,#ffd25e,#ffb4a6,#aec6ff)'],0),'<div style="font-size:11px;color:var(--mu);margin-top:8px">Ámbar y Dinámico gratis · el resto con Pro para siempre</div>')+sec(tg('Contraste alto',false),tg('Vibración en botones',true))+sec(lbl('Compras'),'<div class="tg"><span>Restaurar compras</span><span class="ar">›</span></div><div class="tg"><span>Pro para siempre · 2,99 €</span><span class="ar">›</span></div>')+sec(lbl('Privacidad'),'<div class="tg"><span>Opciones de privacidad de anuncios</span><span class="ar">›</span></div><div class="tg"><span>Política de privacidad</span><span class="ar">›</span></div>')+'<div class="fill"></div>'+ad},
+{t:'Desbloqueo',d:'Al tocar un modo con candado. Un solo toque reproduce 3 vídeos seguidos y desbloquea los modos Pro 5 minutos.',h:sb+`<div class="ab"><span>LumiAI</span></div>`+card(12,.1,'Estrobo','1–15 destellos por segundo',P)+card(6,.14,'Morse','Tu mensaje en luz',P)+`<div class="scrim"></div><div class="sheet2"><b style="font-size:17px">Estrobo es Pro</b><p style="color:var(--mu);font-size:12px;margin:4px 0 10px">Mira 3 anuncios de vídeo seguidos y desbloquea todos los modos Pro durante 5 minutos. Los anuncios del resto de la app siguen.</p><span class="bt a">Ver 3 vídeos seguidos · Pro 5 min</span><span class="bt b">Pro para siempre · 2,99 € · sin anuncios</span><p style="color:var(--mu);font-size:11px;margin:10px 0 0">Si un vídeo falla, los ya vistos se conservan y puedes continuar.</p></div>`},
+{t:'Tanda en curso',d:'Entre vídeo y vídeo no hay que tocar nada: el siguiente ya está precargado y empieza solo. Al acabar el tercero, se abre el modo.',h:sb+`<div class="ab"><span>Anuncio 2 de 3</span></div><div class="sec"><div class="seg"><i class="d"></i><i class="d" style="background:linear-gradient(90deg,var(--a) 55%,var(--tr) 55%)"></i><i></i></div><div class="lb" style="margin:0"><span>Después: Pro 5 min</span><b>0:17</b></div></div><div class="vid">Vídeo del anunciante</div><div class="fill"></div><p style="text-align:center;color:var(--mu);font-size:11.5px;margin:0 20px 18px">Cerrar el anuncio cancela la tanda; los vídeos completos ya vistos cuentan.</p>`}
+];
+const r=document.getElementById('rail2');
+r.innerHTML=S.map(s=>`<article class="opt"><div class="ph tall"><div class="sc m">${s.h}</div></div><h3>${s.t}</h3><p>${s.d}</p></article>`).join('');
+const go=(el,d)=>{const w=el.querySelector('.opt').offsetWidth+22;el.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev2').addEventListener('click',()=>go(r,-1));document.getElementById('next2').addEventListener('click',()=>go(r,1));
+r.tabIndex=0;r.setAttribute('aria-label','Vistas del diseño elegido');r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(r,1);e.preventDefault()}if(e.key==='ArrowLeft'){go(r,-1);e.preventDefault()}});
+document.querySelectorAll('.thm button').forEach(b=>b.addEventListener('click',()=>{r.dataset.t=b.dataset.t;document.querySelectorAll('.thm button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));}
+
+</script>
+</body>
+</html>
