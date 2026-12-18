@@ -8,7 +8,7 @@ Entregable visual (5 propuestas de interfaz + plan): ver artefacto publicado y `
 1. **Mismo repo (público), mismo paquete y mismo Firebase**, con la app actual en la rama `v1` y la nueva en `v2`, independientes. Ver [ADR-001](adr/ADR-001-repo-y-paquete.md).
 2. **MVP 1.0 mínimo y "limpio para Play"**: linterna (on/off + intensidad), luz de pantalla, SOS, Quick Settings tile y widget. **Sin micrófono, sin cuentas, sin servicio en primer plano** → cero declaraciones sensibles en Play Console.
 3. **Samsung (S26 Ultra / One UI 8.5)**: no peleamos contra la notificación/tarjeta del sistema; nos apoyamos en ella. Linterna continua **sin notificación propia** y sincronizada por `TorchCallback`. Validado con un *spike* en el S26 antes de escribir la UI. Ver [ADR-002](adr/ADR-002-samsung-linterna.md).
-4. **Freemium sin login**: **Pro para siempre 2,99 €** (`INAPP`), que quita todos los anuncios; o **modos Pro 5 minutos** tras **2 rondas de 3 anuncios recompensados** (los anuncios siguen). Banner cada 3 tarjetas y en las vistas de modo + intersticial con límite de frecuencia. UMP para consentimiento.
+4. **Freemium sin login**: **Pro para siempre 2,99 €** (`INAPP`), que quita todos los anuncios; o **modos Pro 5 minutos** con **una tanda de 3 anuncios recompensados seguidos en un solo toque** (los anuncios siguen). Banner cada 3 tarjetas y en las vistas de modo + intersticial con límite de frecuencia. UMP para consentimiento.
 5. **Interfaz decidida**: principal en una columna (linterna fija arriba, una tarjeta por modo, banner cada 3 tarjetas) y una vista por modo con el estilo del orbe. Especificación en [MODOS.md](MODOS.md).
 6. **Material 3 Expressive** real (Compose Material3 1.5 estable: `MaterialExpressiveTheme`, ButtonGroup, FloatingToolbar, formas y movimiento expresivo).
 7. **Roadmap por actualizaciones** cada 2–3 semanas añadiendo un tipo de luz por versión (Estrobo → Morse → Baliza → Lámpara de color → Letrero LED → Música → Alerta sonora).
@@ -71,7 +71,7 @@ Diferenciadores para LumiAI v2: diseño M3 Expressive cuidado (la mayoría son f
 | Producto | Qué da | Notas de política |
 |---|---|---|
 | Gratis | Linterna, intensidad, pantalla blanca/cálida, SOS, tile, widget | SOS siempre gratis (seguridad, reseñas) |
-| Pro temporal | Solo los modos Pro durante **5 minutos** | Ver **2 rondas de 3 recompensados seguidos** (6 en total), divulgado antes; progreso visible por ronda; recompensa entregada siempre; banners e intersticiales siguen; al acabar los modos vuelven a bloquearse |
+| Pro temporal | Solo los modos Pro durante **5 minutos** | Un toque reproduce **3 recompensados encadenados** (precarga del siguiente), divulgado antes; indicador "Anuncio N de 3"; recompensa entregada siempre; banners e intersticiales siguen; al acabar los modos vuelven a bloquearse |
 | Pro para siempre | Todo Pro + **sin ningún anuncio** para siempre | `INAPP` no consumible `pro_lifetime` a **2,99 €**, reconocido y restaurado con `queryPurchasesAsync` |
 
 Anuncios:
@@ -80,7 +80,8 @@ Anuncios:
 - **App Open**: no en MVP (choca con "encender rápido").
 - **UMP** (GDPR/UK + estados de EE. UU.) antes de cargar nada; botón "Opciones de privacidad" en Ajustes. `app-ads.txt` en el dominio del desarrollador.
 - Pro para siempre elimina banners, intersticiales y recompensados. El Pro temporal no quita anuncios.
-- Riesgo de producto a vigilar: 6 vídeos por 5 minutos es exigente; medir conversión y abandono con Remote Config (rondas y minutos configurables).
+- Nº de vídeos y minutos configurables por Remote Config; medir abandono a mitad de tanda.
+- Color de acento del tema elegible en Ajustes desde la 1.0 (Ámbar y Dinámico gratis, resto con Pro para siempre).
 
 ## 5. Requisitos de Google Play (checklist MVP)
 
@@ -107,7 +108,7 @@ Anuncios:
 | 1.1 | Estrobo con frecuencia + temporizador de apagado | — | 2 semanas |
 | 1.2 | Morse por texto | — | 2 semanas |
 | 1.3 | Baliza (patrones en segundo plano si el spike lo permite) | FGS `specialUse` (con declaración) | 2 semanas |
-| 1.4 | Lámpara de color / ambiente en pantalla | — | 2 semanas |
+| 1.4 | Pestaña Color en Pantalla (antigua Lámpara de color: colores y efectos) | — | 2 semanas |
 | 1.5 | Letrero LED | — | 2 semanas |
 | 1.6 | Música (flash al ritmo) | `RECORD_AUDIO`, FGS `microphone` | 3 semanas |
 | 1.7 | Alerta sonora (YAMNet en dispositivo) | Notificaciones, pantalla completa opcional | 4 semanas |
@@ -121,7 +122,7 @@ Encender/apagar desde app, tile propio, tile de Samsung, widget, Now Bar y notif
 
 ## 8. Preguntas abiertas para el propietario
 
-Decidido el 18-dic-2026: paquete reutilizado, mismo repo público y Firebase, interfaz 3 en una columna con estilo 1, 2,99 € de por vida, 5 min por 2×3 anuncios. La build actual está subida a prueba cerrada pero sin testers aún.
+Decidido el 18-dic-2026: paquete reutilizado, mismo repo público y Firebase, interfaz 3 en una columna con estilo 1, 2,99 € de por vida, 5 min por una tanda de 3 anuncios en un toque, Pantalla y Lámpara fusionadas, acento de tema elegible. La build actual está subida a prueba cerrada pero sin testers aún.
 
 1. ¿La cuenta de desarrollador es personal y posterior a nov-2023 (aplica 12 testers/14 días)? Recomendado: empezar ya la prueba cerrada con la build actual.
 2. Dominio para política de privacidad y `app-ads.txt`.

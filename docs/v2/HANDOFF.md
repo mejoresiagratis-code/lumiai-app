@@ -3,7 +3,7 @@
 Última actualización: 18-dic-2026 · Por: Producto (coordinador)
 
 ## Estado
-- Plan maestro (`PLAN.md`) con decisiones del propietario del 18-dic: ADR-001 aceptado (mismo repo/paquete, ramas v1/v2), interfaz elegida y vistas de cada modo (`MODOS.md`, `mockups/`), monetización 2,99 € / 5 min por 2×3 anuncios.
+- Plan maestro (`PLAN.md`) con decisiones del propietario del 18-dic: ADR-001 aceptado (mismo repo/paquete, ramas v1/v2), interfaz elegida y vistas de cada modo (`MODOS.md`, `mockups/`), monetización 2,99 € / 5 min por una tanda de 3 anuncios en un toque; Pantalla y Lámpara de color fusionadas; acento de tema elegible.
 - ADR-002 (Samsung) propuesto, pendiente del spike.
 
 ## Siguiente paso
