@@ -42,6 +42,38 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 30
 
+      # AAB firmado para Play (prueba cerrada/interna). Usa los mismos secretos que v1. Sin secretos, se
+      # salta y no falla. IDs de banner/intersticial: secretos LUMI_ADMOB_BANNER / LUMI_ADMOB_INTERSTITIAL.
+      - name: Signed release AAB
+        id: release
+        env:
+          LUMI_KEYSTORE_BASE64: ${{ secrets.LUMI_KEYSTORE_BASE64 }}
+          LUMI_KEYSTORE_PASSWORD: ${{ secrets.LUMI_KEYSTORE_PASSWORD }}
+          LUMI_KEY_ALIAS: ${{ secrets.LUMI_KEY_ALIAS }}
+          LUMI_KEY_PASSWORD: ${{ secrets.LUMI_KEY_PASSWORD }}
+          LUMI_ADMOB_BANNER: ${{ secrets.LUMI_ADMOB_BANNER }}
+          LUMI_ADMOB_INTERSTITIAL: ${{ secrets.LUMI_ADMOB_INTERSTITIAL }}
+          LUMI_PRIVACY_URL: ${{ vars.LUMI_PRIVACY_URL }}
+        run: |
+          if [ -z "$LUMI_KEYSTORE_BASE64" ]; then
+            echo "::warning::Sin secretos de firma: no se genera el AAB de Play."
+            exit 0
+          fi
+          ./gradlew :app:bundleRelease --stacktrace
+          echo "built=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload release AAB
+        if: steps.release.outputs.built == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lumiai-v2-release-aab-${{ github.run_number }}
+          path: |
+            app/build/outputs/bundle/release/*.aab
+            app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
+
       - name: Upload reports on failure
         if: failure()
         uses: actions/upload-artifact@v4
