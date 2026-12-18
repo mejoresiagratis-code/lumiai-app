@@ -1,4 +1,4 @@
-package com.mejoresiagratis.lumiai.ui.sos
+package com.mejoresiagratis.lumiai.ui.pattern
 
 import android.content.Context
 import android.os.Build
@@ -10,7 +10,6 @@ import androidx.lifecycle.viewModelScope
 import com.mejoresiagratis.lumiai.core.torch.FlashPattern
 import com.mejoresiagratis.lumiai.core.torch.PatternPlayer
 import com.mejoresiagratis.lumiai.core.torch.PatternRunner
-import com.mejoresiagratis.lumiai.data.SOS_UNITS_MS
 import com.mejoresiagratis.lumiai.data.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -24,15 +23,15 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Fuentes de luz del SOS, en el orden de la fila de botones. */
-object SosSource {
+/** Fuentes de luz de los modos con patrón, en el orden de la fila de botones. */
+object LightSource {
     const val LED = 0
     const val SCREEN = 1
     const val BOTH = 2
 }
 
 @HiltViewModel
-class SosViewModel @Inject constructor(
+class PatternViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val repo: SettingsRepository,
     private val runner: PatternRunner,
@@ -50,22 +49,22 @@ class SosViewModel @Inject constructor(
 
     /** En Samsung y sin permiso todavía: hay que explicar por qué se pide la cámara (ADR-002). */
     fun needsCameraRationale(source: Int, alreadyAsked: Boolean): Boolean =
-        source != SosSource.SCREEN && runner.prefersCameraSession && !runner.hasCameraPermission() && !alreadyAsked
+        source != LightSource.SCREEN && runner.prefersCameraSession && !runner.hasCameraPermission() && !alreadyAsked
 
     fun markCameraAsked() { viewModelScope.launch { repo.setCameraAsked() } }
 
-    fun save(source: Int, speed: Int, vibrate: Boolean) {
+    fun saveSos(source: Int, speed: Int, vibrate: Boolean) {
         viewModelScope.launch { repo.setSos(source, speed, vibrate) }
     }
 
-    fun start(source: Int, speed: Int, vibrate: Boolean, level: Int) {
+    /** Reproduce [pattern] en bucle por la fuente elegida ([LightSource]). */
+    fun start(pattern: FlashPattern, source: Int, vibrate: Boolean, level: Int) {
         stop()
-        val pattern = FlashPattern.sos(SOS_UNITS_MS[speed])
         val onStep: (FlashPattern.Step) -> Unit = { step ->
             _lit.value = step.on
             if (vibrate && step.on) vibrate(step.ms)
         }
-        if (source == SosSource.SCREEN) {
+        if (source == LightSource.SCREEN) {
             screenJob = viewModelScope.launch {
                 screenRunning.value = true
                 try {

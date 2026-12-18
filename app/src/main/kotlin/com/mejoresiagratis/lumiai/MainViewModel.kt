@@ -8,6 +8,11 @@ import com.mejoresiagratis.lumiai.core.torch.TorchController
 import com.mejoresiagratis.lumiai.core.torch.TorchState
 import com.mejoresiagratis.lumiai.data.Settings
 import com.mejoresiagratis.lumiai.data.SettingsRepository
+import com.mejoresiagratis.lumiai.ads.AdsManager
+import com.mejoresiagratis.lumiai.monetization.Entitlement
+import com.mejoresiagratis.lumiai.monetization.Entitlements
+import com.mejoresiagratis.lumiai.monetization.MonetizationStore
+import kotlinx.coroutines.flow.combine
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -15,11 +20,26 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+val FREE_ACCENTS = setOf(Accent.AMBER, Accent.DYNAMIC)
+
 @HiltViewModel
 class MainViewModel @Inject constructor(
     private val repo: SettingsRepository,
     private val torch: TorchController,
+    entitlements: Entitlements,
+    val ads: AdsManager,
+    monetization: MonetizationStore,
 ) : ViewModel() {
+
+    val entitlement: StateFlow<Entitlement> = entitlements.state
+
+    /** Banners: AdMob listo (consentimiento dado) y sin Pro para siempre. */
+    val showBanners: StateFlow<Boolean> = combine(ads.ready, entitlements.state) { r, e -> r && e.showAds }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    init {
+        viewModelScope.launch { monetization.countLaunch() }
+    }
 
     val settings: StateFlow<Settings?> =
         repo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -39,6 +59,11 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch { repo.setScreen(kelvin, brightness, timer) }
     }
 
-    fun setAccent(a: Accent) { viewModelScope.launch { repo.setAccent(a) } }
+    /** Ámbar y Dinámico son gratis; el resto de acentos, con Pro para siempre (plan §4). */
+    fun setAccent(a: Accent): Boolean {
+        if (a !in FREE_ACCENTS && !entitlement.value.lifetime) return false
+        viewModelScope.launch { repo.setAccent(a) }
+        return true
+    }
     fun setThemeMode(m: ThemeMode) { viewModelScope.launch { repo.setThemeMode(m) } }
 }

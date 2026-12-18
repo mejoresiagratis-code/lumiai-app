@@ -12,6 +12,9 @@ plugins {
 val lumiVersionCode: Int = (project.findProperty("versionCode") as String?)?.toInt()
     ?: (((System.currentTimeMillis() / 1000L) - 1_767_225_600L) / 60L + 1000L).toInt()
 
+fun adUnit(prop: String, env: String): String =
+    (project.findProperty(prop) as String?) ?: System.getenv(env) ?: ""
+
 android {
     namespace = "com.mejoresiagratis.lumiai"
     compileSdk = 37
@@ -23,6 +26,8 @@ android {
         versionCode = lumiVersionCode
         versionName = "2.0.0-dev"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // URL pública de la política de privacidad (pendiente de dominio): -PprivacyUrl=… o LUMI_PRIVACY_URL.
+        buildConfigField("String", "PRIVACY_URL", "\"${adUnit("privacyUrl", "LUMI_PRIVACY_URL")}\"")
     }
 
     signingConfigs {
@@ -59,12 +64,23 @@ android {
             applicationIdSuffix = ".v2dev"
             versionNameSuffix = "-lab"
             resValue("string", "app_name", "LumiAI v2 lab")
+            // IDs de PRUEBA de Google en debug: nunca generan impresiones reales.
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+            buildConfigField("String", "ADMOB_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
+            buildConfigField("String", "ADMOB_REWARDED", "\"ca-app-pub-3940256099942544/5224354917\"")
         }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             signingConfig = signingConfigs.getByName("release")
             resValue("string", "app_name", "LumiAI")
+            // IDs reales de la cuenta AdMob de LumiAI (los mismos de v1). Banner e intersticial se pasan
+            // con -PadmobBanner / -PadmobInterstitial (o variables LUMI_ADMOB_*); vacíos = ese formato no se pide.
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-4452549520942931~7390634923"
+            buildConfigField("String", "ADMOB_BANNER", "\"${adUnit("admobBanner", "LUMI_ADMOB_BANNER")}\"")
+            buildConfigField("String", "ADMOB_INTERSTITIAL", "\"${adUnit("admobInterstitial", "LUMI_ADMOB_INTERSTITIAL")}\"")
+            buildConfigField("String", "ADMOB_REWARDED", "\"ca-app-pub-4452549520942931/3592393086\"")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
@@ -107,6 +123,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    implementation(libs.play.services.ads)
+    implementation(libs.user.messaging.platform)
+    implementation(libs.billing.ktx)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)

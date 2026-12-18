@@ -1,10 +1,8 @@
 package com.mejoresiagratis.lumiai.ui.home
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -42,6 +40,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mejoresiagratis.lumiai.BuildConfig
 import com.mejoresiagratis.lumiai.MainViewModel
 import com.mejoresiagratis.lumiai.R
+import com.mejoresiagratis.lumiai.ads.BannerAd
+import com.mejoresiagratis.lumiai.ui.pro.formatLeft
 import com.mejoresiagratis.lumiai.Route
 import com.mejoresiagratis.lumiai.core.designsystem.ExpressiveBlob
 import com.mejoresiagratis.lumiai.core.designsystem.WavySlider
@@ -60,7 +60,7 @@ private data class ModeCard(
 private val modes = listOf(
     ModeCard(4, R.string.mode_screen, R.string.mode_screen_desc, false, Route.SCREEN),
     ModeCard(3, R.string.mode_sos, R.string.mode_sos_desc, false, Route.SOS),
-    ModeCard(12, R.string.mode_strobe, R.string.mode_strobe_desc, true),
+    ModeCard(12, R.string.mode_strobe, R.string.mode_strobe_desc, true, Route.STROBE),
     ModeCard(6, R.string.mode_morse, R.string.mode_morse_desc, true),
     ModeCard(5, R.string.mode_beacon, R.string.mode_beacon_desc, true),
     ModeCard(2, R.string.mode_led, R.string.mode_led_desc, true),
@@ -87,6 +87,8 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Route) -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val savedLevel = settings?.level ?: 100
     var dragLevel by remember(savedLevel) { mutableFloatStateOf(savedLevel / 100f) }
+    val ent by vm.entitlement.collectAsStateWithLifecycle()
+    val banners by vm.showBanners.collectAsStateWithLifecycle()
     val cs = MaterialTheme.colorScheme
 
     Surface(color = cs.background, modifier = Modifier.fillMaxSize()) {
@@ -102,6 +104,17 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Route) -> Unit) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("LumiAI", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.ExtraBold)
                     Spacer(Modifier.weight(1f))
+                    TextButton(onClick = { onOpen(Route.PRO) }) {
+                        Text(
+                            when {
+                                ent.lifetime -> stringResource(R.string.pro)
+                                ent.tempLeftMs > 0 -> stringResource(R.string.pro) + " · " + formatLeft(ent.tempLeftMs)
+                                else -> stringResource(R.string.get_pro)
+                            },
+                            color = cs.tertiary,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                     TextButton(onClick = { onOpen(Route.SETTINGS) }) { Text(stringResource(R.string.settings)) }
                 }
             }
@@ -164,8 +177,8 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Route) -> Unit) {
             }
             items(rows) { row ->
                 when (row) {
-                    is HomeItem.Mode -> ModeRow(row.card, onOpen)
-                    is HomeItem.Ad -> AdSlot()
+                    is HomeItem.Mode -> ModeRow(row.card, locked = row.card.pro && !ent.proModes, onOpen = onOpen)
+                    is HomeItem.Ad -> BannerAd(visible = banners)
                 }
             }
             if (BuildConfig.DEBUG) {
@@ -178,7 +191,7 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Route) -> Unit) {
 private fun pct(f: Float) = (f * 100).roundToInt().coerceIn(1, 100)
 
 @Composable
-private fun ModeRow(card: ModeCard, onOpen: (Route) -> Unit) {
+private fun ModeRow(card: ModeCard, locked: Boolean, onOpen: (Route) -> Unit) {
     val cs = MaterialTheme.colorScheme
     val route = card.route
     Surface(
@@ -207,23 +220,12 @@ private fun ModeRow(card: ModeCard, onOpen: (Route) -> Unit) {
             if (route == null) {
                 Text(stringResource(R.string.coming_soon), style = MaterialTheme.typography.labelSmall, color = cs.onSurfaceVariant)
             } else {
-                Text("›", style = MaterialTheme.typography.headlineSmall, color = cs.primary)
+                Text(
+                    if (locked) stringResource(R.string.unlock) else "›",
+                    style = if (locked) MaterialTheme.typography.labelMedium else MaterialTheme.typography.headlineSmall,
+                    color = if (locked) cs.tertiary else cs.primary,
+                )
             }
-        }
-    }
-}
-
-@Composable
-private fun AdSlot() {
-    val cs = MaterialTheme.colorScheme
-    Surface(
-        color = cs.background,
-        border = BorderStroke(1.dp, cs.outlineVariant),
-        shape = RoundedCornerShape(12.dp),
-        modifier = Modifier.fillMaxWidth().height(56.dp),
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(stringResource(R.string.ad_placeholder), style = MaterialTheme.typography.labelMedium, color = cs.onSurfaceVariant)
         }
     }
 }

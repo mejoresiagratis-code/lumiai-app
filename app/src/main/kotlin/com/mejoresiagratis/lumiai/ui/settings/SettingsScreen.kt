@@ -1,5 +1,7 @@
 package com.mejoresiagratis.lumiai.ui.settings
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,7 +36,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mejoresiagratis.lumiai.BuildConfig
+import com.mejoresiagratis.lumiai.FREE_ACCENTS
 import com.mejoresiagratis.lumiai.MainViewModel
+import com.mejoresiagratis.lumiai.ui.common.findActivity
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.mejoresiagratis.lumiai.R
 import com.mejoresiagratis.lumiai.core.designsystem.Accent
 import com.mejoresiagratis.lumiai.core.designsystem.ConnectedChoice
@@ -50,14 +58,20 @@ private fun accentName(a: Accent) = when (a) {
 }
 
 @Composable
-fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
+fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onPro: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val s = settings ?: return
+    val ent by vm.entitlement.collectAsStateWithLifecycle()
+    val privacyOptions by vm.ads.privacyOptionsRequired.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     val cs = MaterialTheme.colorScheme
     val accents = Accent.entries.filter { it != Accent.DYNAMIC || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S }
 
     Surface(color = cs.background, modifier = Modifier.fillMaxSize()) {
-        Column(Modifier.systemBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(
+            Modifier.systemBarsPadding().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = onBack) { Text("← " + stringResource(R.string.back)) }
                 Text(stringResource(R.string.settings), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
@@ -85,10 +99,41 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit) {
                                 .padding(5.dp)
                                 .clip(CircleShape)
                                 .background(a.seed)
-                                .clickable(role = Role.RadioButton) { vm.setAccent(a) }
-                                .semantics { contentDescription = name; selected = a == s.accent }
+                                .clickable(role = Role.RadioButton) { if (!vm.setAccent(a)) onPro() }
+                                .semantics {
+                                    contentDescription = if (a in FREE_ACCENTS || ent.lifetime) name else "$name, Pro"
+                                    selected = a == s.accent
+                                }
                         )
                     }
+                }
+            }
+            if (!ent.lifetime) {
+                Text(stringResource(R.string.accent_pro_note), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+            }
+            Section(stringResource(R.string.pro_title)) {
+                TextButton(onClick = onPro) {
+                    Text(stringResource(if (ent.lifetime) R.string.pro_lifetime_owned else R.string.get_pro))
+                }
+            }
+            Section(stringResource(R.string.privacy)) {
+                Column {
+                    if (privacyOptions) {
+                        TextButton(onClick = { context.findActivity()?.let(vm.ads::showPrivacyOptions) }) {
+                            Text(stringResource(R.string.privacy_options))
+                        }
+                    }
+                    if (BuildConfig.PRIVACY_URL.isNotEmpty()) {
+                        TextButton(onClick = {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_URL)))
+                        }) { Text(stringResource(R.string.privacy_policy)) }
+                    }
+                    Text(
+                        stringResource(R.string.version_label, BuildConfig.VERSION_NAME),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = cs.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 12.dp),
+                    )
                 }
             }
         }

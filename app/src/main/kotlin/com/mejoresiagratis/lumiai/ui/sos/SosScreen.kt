@@ -1,9 +1,6 @@
 package com.mejoresiagratis.lumiai.ui.sos
 
-import android.Manifest
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -15,11 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -45,17 +40,23 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mejoresiagratis.lumiai.MainViewModel
 import com.mejoresiagratis.lumiai.R
+import com.mejoresiagratis.lumiai.ads.BannerAd
 import com.mejoresiagratis.lumiai.core.designsystem.ConnectedChoice
 import com.mejoresiagratis.lumiai.core.designsystem.ExpressiveBlob
 import com.mejoresiagratis.lumiai.ui.common.ModeHeader
 import com.mejoresiagratis.lumiai.ui.common.OptionSection
 import com.mejoresiagratis.lumiai.ui.common.SwitchRow
+import com.mejoresiagratis.lumiai.ui.pattern.LightSource
+import com.mejoresiagratis.lumiai.ui.pattern.PatternViewModel
+import com.mejoresiagratis.lumiai.ui.pattern.rememberCameraGate
+import com.mejoresiagratis.lumiai.core.torch.FlashPattern
+import com.mejoresiagratis.lumiai.data.SOS_UNITS_MS
 
 private val SosRed = Color(0xFFE53935)
 
 /** SOS: siempre gratis y sin intersticial (plan §4). Solo corre con la vista visible (ADR-002). */
 @Composable
-fun SosScreen(main: MainViewModel, onBack: () -> Unit, vm: SosViewModel = hiltViewModel()) {
+fun SosScreen(main: MainViewModel, showBanner: Boolean, onBack: () -> Unit, vm: PatternViewModel = hiltViewModel()) {
     val settings by main.settings.collectAsStateWithLifecycle()
     val s = settings ?: return
     val running by vm.running.collectAsStateWithLifecycle()
@@ -63,14 +64,10 @@ fun SosScreen(main: MainViewModel, onBack: () -> Unit, vm: SosViewModel = hiltVi
     var source by remember { mutableIntStateOf(s.sosSource) }
     var speed by remember { mutableIntStateOf(s.sosSpeed) }
     var vibrate by remember { mutableStateOf(s.sosVibrate) }
-    var rationale by remember { mutableStateOf(false) }
 
-    fun go() = vm.start(source, speed, vibrate, s.level)
+    fun go() = vm.start(FlashPattern.sos(SOS_UNITS_MS[speed]), source, vibrate, s.level)
 
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        vm.markCameraAsked()
-        go()
-    }
+    val gatedStart = rememberCameraGate(vm, source, s.cameraAsked) { go() }
 
     // Parar al salir de la vista o al ocultar la app.
     val owner = LocalLifecycleOwner.current
@@ -89,13 +86,9 @@ fun SosScreen(main: MainViewModel, onBack: () -> Unit, vm: SosViewModel = hiltVi
     }
 
     fun toggle() {
-        when {
-            running -> vm.stop()
-            vm.needsCameraRationale(source, s.cameraAsked) -> rationale = true
-            else -> go()
-        }
+        if (running) vm.stop() else gatedStart()
     }
-    fun back() { vm.stop(); vm.save(source, speed, vibrate); onBack() }
+    fun back() { vm.stop(); vm.saveSos(source, speed, vibrate); onBack() }
 
     BackHandler { back() }
 
@@ -138,6 +131,7 @@ fun SosScreen(main: MainViewModel, onBack: () -> Unit, vm: SosViewModel = hiltVi
             OptionSection(stringResource(R.string.extras)) {
                 SwitchRow(stringResource(R.string.vibrate), vibrate) { vibrate = it; if (running) go() }
             }
+            BannerAd(visible = showBanner)
             Text(
                 stringResource(R.string.sos_visible_note),
                 style = MaterialTheme.typography.bodySmall,
@@ -149,7 +143,7 @@ fun SosScreen(main: MainViewModel, onBack: () -> Unit, vm: SosViewModel = hiltVi
     }
 
     // Pantalla roja intermitente a pantalla completa; tocar para parar.
-    if (running && source != SosSource.LED) {
+    if (running && source != LightSource.LED) {
         Box(
             Modifier
                 .fillMaxSize()
@@ -163,23 +157,5 @@ fun SosScreen(main: MainViewModel, onBack: () -> Unit, vm: SosViewModel = hiltVi
                 modifier = Modifier.systemBarsPadding().padding(24.dp),
             )
         }
-    }
-
-    if (rationale) {
-        AlertDialog(
-            onDismissRequest = { rationale = false },
-            title = { Text(stringResource(R.string.camera_rationale_title)) },
-            text = { Text(stringResource(R.string.camera_rationale_body)) },
-            confirmButton = {
-                TextButton(onClick = { rationale = false; permission.launch(Manifest.permission.CAMERA) }) {
-                    Text(stringResource(R.string.camera_rationale_allow))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { rationale = false; vm.markCameraAsked(); go() }) {
-                    Text(stringResource(R.string.camera_rationale_skip))
-                }
-            },
-        )
     }
 }
