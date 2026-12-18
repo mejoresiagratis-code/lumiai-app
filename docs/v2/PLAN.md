@@ -5,13 +5,14 @@ Entregable visual (5 propuestas de interfaz + plan): ver artefacto publicado y `
 
 ## 0. Resumen ejecutivo
 
-1. **App nueva en repo nuevo privado** (`lumiai-v2`), reutilizando solo conocimiento (docs, lecciones, tests de dominio) del repo actual, que queda congelado como referencia de solo lectura. Ver [ADR-001](adr/ADR-001-repo-y-paquete.md).
+1. **Mismo repo (público), mismo paquete y mismo Firebase**, con la app actual en la rama `v1` y la nueva en `v2`, independientes. Ver [ADR-001](adr/ADR-001-repo-y-paquete.md).
 2. **MVP 1.0 mínimo y "limpio para Play"**: linterna (on/off + intensidad), luz de pantalla, SOS, Quick Settings tile y widget. **Sin micrófono, sin cuentas, sin servicio en primer plano** → cero declaraciones sensibles en Play Console.
 3. **Samsung (S26 Ultra / One UI 8.5)**: no peleamos contra la notificación/tarjeta del sistema; nos apoyamos en ella. Linterna continua **sin notificación propia** y sincronizada por `TorchCallback`. Validado con un *spike* en el S26 antes de escribir la UI. Ver [ADR-002](adr/ADR-002-samsung-linterna.md).
-4. **Freemium sin login**: Pro permanente con **pago único** (Play Billing, producto `INAPP`) o **Pro temporal** viendo **3 anuncios recompensados seguidos** (2 h, divulgado antes). Banner adaptativo anclado + intersticial con límite de frecuencia en pausas naturales. UMP para consentimiento.
-5. **Material 3 Expressive** real (Compose Material3 1.5 estable: `MaterialExpressiveTheme`, ButtonGroup, FloatingToolbar, formas y movimiento expresivo).
-6. **Roadmap por actualizaciones** cada 2–3 semanas añadiendo un tipo de luz por versión (Estrobo → Morse → Baliza → Lámpara de color → Letrero LED → Música → Alerta sonora).
-7. **Equipo por departamentos** con memoria en el repo (`AGENTS.md`, `HANDOFF.md`, ADRs) para que Claude, ChatGPT/Codex o Grok continúen igual.
+4. **Freemium sin login**: **Pro para siempre 2,99 €** (`INAPP`), que quita todos los anuncios; o **modos Pro 5 minutos** tras **2 rondas de 3 anuncios recompensados** (los anuncios siguen). Banner cada 3 tarjetas y en las vistas de modo + intersticial con límite de frecuencia. UMP para consentimiento.
+5. **Interfaz decidida**: principal en una columna (linterna fija arriba, una tarjeta por modo, banner cada 3 tarjetas) y una vista por modo con el estilo del orbe. Especificación en [MODOS.md](MODOS.md).
+6. **Material 3 Expressive** real (Compose Material3 1.5 estable: `MaterialExpressiveTheme`, ButtonGroup, FloatingToolbar, formas y movimiento expresivo).
+7. **Roadmap por actualizaciones** cada 2–3 semanas añadiendo un tipo de luz por versión (Estrobo → Morse → Baliza → Lámpara de color → Letrero LED → Música → Alerta sonora).
+8. **Equipo por departamentos** con memoria en el repo (`AGENTS.md`, `HANDOFF.md`, ADRs) para que Claude, ChatGPT/Codex o Grok continúen igual.
 
 ## 1. Auditoría del repo original (qué NO repetir)
 
@@ -70,15 +71,16 @@ Diferenciadores para LumiAI v2: diseño M3 Expressive cuidado (la mayoría son f
 | Producto | Qué da | Notas de política |
 |---|---|---|
 | Gratis | Linterna, intensidad, pantalla blanca/cálida, SOS, tile, widget | SOS siempre gratis (seguridad, reseñas) |
-| Pro temporal | Todo Pro durante 2 h (Remote Config) | Ver **3 recompensados seguidos**, divulgado antes ("Mira 3 anuncios → Pro 2 h"); progreso visible 1/3, 2/3; recompensa entregada siempre; no se puede encadenar mientras está activo |
-| Pro permanente | Todo Pro + sin anuncios | `INAPP` no consumible `pro_lifetime`, reconocido (acknowledge) y restaurado con `queryPurchasesAsync` |
+| Pro temporal | Solo los modos Pro durante **5 minutos** | Ver **2 rondas de 3 recompensados seguidos** (6 en total), divulgado antes; progreso visible por ronda; recompensa entregada siempre; banners e intersticiales siguen; al acabar los modos vuelven a bloquearse |
+| Pro para siempre | Todo Pro + **sin ningún anuncio** para siempre | `INAPP` no consumible `pro_lifetime` a **2,99 €**, reconocido y restaurado con `queryPurchasesAsync` |
 
 Anuncios:
-- **Banner adaptativo anclado** abajo en Home y Ajustes; nunca en pantalla de luz a pantalla completa ni en SOS.
+- **Banner adaptativo**: en la principal cada 3 tarjetas y abajo en cada vista de modo; nunca en luz a pantalla completa.
 - **Intersticial** solo en pausas naturales (al salir de un modo Pro o volver de Ajustes), máximo 1 cada 3 min y nunca en la primera sesión ni justo al abrir. El vídeo intersticial puede tener botón de saltar según el anunciante: la app no puede forzarlo; lo "bloqueante hasta el final" es el **recompensado**.
 - **App Open**: no en MVP (choca con "encender rápido").
 - **UMP** (GDPR/UK + estados de EE. UU.) antes de cargar nada; botón "Opciones de privacidad" en Ajustes. `app-ads.txt` en el dominio del desarrollador.
-- Pro permanente elimina banner e intersticial.
+- Pro para siempre elimina banners, intersticiales y recompensados. El Pro temporal no quita anuncios.
+- Riesgo de producto a vigilar: 6 vídeos por 5 minutos es exigente; medir conversión y abandono con Remote Config (rondas y minutos configurables).
 
 ## 5. Requisitos de Google Play (checklist MVP)
 
@@ -119,8 +121,7 @@ Encender/apagar desde app, tile propio, tile de Samsung, widget, Now Bar y notif
 
 ## 8. Preguntas abiertas para el propietario
 
-1. Paquete: ¿reutilizar `com.mejoresiagratis.lumiai` (misma ficha) o paquete nuevo? (ADR-001)
-2. ¿La cuenta de desarrollador es personal y posterior a nov-2023 (aplica 12 testers/14 días)?
-3. Precio del Pro permanente (propuesta: 2,99 €) y duración del temporal (propuesta: 2 h por 3 anuncios).
-4. Dominio para política de privacidad y `app-ads.txt`.
-5. Elegir 1 de las 5 propuestas de interfaz (o mezcla).
+Decidido el 18-dic-2026: paquete reutilizado, mismo repo público y Firebase, interfaz 3 en una columna con estilo 1, 2,99 € de por vida, 5 min por 2×3 anuncios. La build actual está subida a prueba cerrada pero sin testers aún.
+
+1. ¿La cuenta de desarrollador es personal y posterior a nov-2023 (aplica 12 testers/14 días)? Recomendado: empezar ya la prueba cerrada con la build actual.
+2. Dominio para política de privacidad y `app-ads.txt`.

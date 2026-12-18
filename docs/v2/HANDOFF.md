@@ -3,13 +3,13 @@
 Última actualización: 18-dic-2026 · Por: Producto (coordinador)
 
 ## Estado
-- Plan maestro propuesto (`PLAN.md`), 5 propuestas de interfaz publicadas, ADR-001 y ADR-002 propuestos.
-- Repo v2 aún no creado.
+- Plan maestro (`PLAN.md`) con decisiones del propietario del 18-dic: ADR-001 aceptado (mismo repo/paquete, ramas v1/v2), interfaz elegida y vistas de cada modo (`MODOS.md`, `mockups/`), monetización 2,99 € / 5 min por 2×3 anuncios.
+- ADR-002 (Samsung) propuesto, pendiente del spike.
 
 ## Siguiente paso
-1. Propietario: elegir paquete (ADR-001), propuesta de interfaz, precio Pro.
-2. Android: crear repo privado `lumiai-v2`, esqueleto multi-módulo + CI.
+1. Propietario: arrancar la prueba cerrada con la build actual; confirmar tipo de cuenta y dominio para privacidad/app-ads.txt.
+2. Android: crear ramas `v1` (+ etiqueta) y `v2`, esqueleto multi-módulo + CI con versionCode monótono.
 3. Android + QA Samsung: spike de linterna (ADR-002) en S26 Ultra.
 
 ## Bloqueos
-- Ninguno técnico. Pendiente de decisiones del propietario.
+- Ninguno técnico. Ninguno de producto.

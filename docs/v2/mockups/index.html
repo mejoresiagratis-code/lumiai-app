@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LumiAI v2 plan</title>
-<meta name="claude:search" content="Plan maestro para rehacer desde cero una app Android de linterna con Material 3 Expressive. Muestra cinco propuestas de interfaz como maquetas de móvil, la auditoría de la app anterior, la estrategia para Samsung One UI, monetización freemium con anuncios y pago único, requisitos de Google Play, roadmap y equipo por departamentos.">
+<meta name="claude:search" content="Plan maestro para rehacer desde cero una app Android de linterna con Material 3 Expressive. Muestra el diseño elegido con la vista de cada modo y cinco propuestas de interfaz como maquetas de móvil, la auditoría de la app anterior, la estrategia para Samsung One UI, monetización freemium con anuncios y pago único, requisitos de Google Play, roadmap y equipo por departamentos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&display=swap" rel="stylesheet">
 <style>
@@ -116,25 +116,76 @@ th{font-size:13.5px;color:#4a5275}
 code{background:#ffffff1a;padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 .light code{background:#141a3a14}
 @media(prefers-reduced-motion:no-preference){.s1 .orb path{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}}
+.dz{background:#17130a;color:#fff3d1}.dz .lead{color:#c9b98a}.dz button{background:#ffd25e;color:#2a1d00}
+.dz .opt h3{color:#fff3d1}.dz .opt p{color:#c9b98a}
+.m{background:#17130a;color:#fff3d1;font-size:12.5px}
+.ph.tall{height:700px}
+.m .ab{display:flex;align-items:center;gap:8px;padding:6px 14px 4px;font-weight:800;font-size:17px}
+.m .ab .sp{flex:1}.m .bk{font-size:18px;width:28px}
+.m .pro{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:#ffd25e;color:#2a1d00}
+.m .tmr{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:#ff6b6b;color:#fff}
+.m .orbw{display:grid;place-items:center;margin:4px 0 2px}
+.m .sec{margin:8px 14px 0;background:#231d10;border-radius:20px;padding:10px 12px}
+.m .lb{display:flex;justify-content:space-between;color:#c9b98a;font-size:11.5px;margin-bottom:3px}
+.m .lb b{color:#fff3d1}
+.m .wv{display:block;width:100%;height:22px}
+.m .chs{display:flex;flex-wrap:wrap;gap:6px}
+.m .c{padding:6px 10px;border-radius:999px;background:#2c2514;color:#ffe9a8;font-weight:600;font-size:11.5px}
+.m .c.on{background:#ffd25e;color:#2a1d00}
+.m .bg{display:flex;gap:3px}
+.m .bg span{flex:1;text-align:center;padding:8px 0;background:#2c2514;font-weight:700;font-size:11.5px;border-radius:8px}
+.m .bg span:first-child{border-radius:999px 8px 8px 999px}.m .bg span:last-child{border-radius:8px 999px 999px 8px}
+.m .bg span.on{background:#ffd25e;color:#2a1d00;border-radius:999px}
+.m .tg{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+.m .sw{width:38px;height:22px;border-radius:999px;background:#4a3f22;position:relative;flex:none}
+.m .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#c9b98a}
+.m .sw.on{background:#ffd25e}.m .sw.on::after{left:19px;background:#2a1d00}
+.m .ad{color:#c9b98a;margin:8px 14px}
+.m .fill{flex:1}
+.m .card{display:flex;align-items:center;gap:10px;margin:6px 12px;background:#231d10;border-radius:22px;padding:9px 12px}
+.m .card b{display:block;font-size:13.5px}.m .card small{color:#c9b98a;font-size:11px}
+.m .card .tx{flex:1}
+.m .card .ar{color:#c9b98a;font-size:16px}
+.m .nw{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:#8fd3ff;color:#062033}
+.m .hero{margin:4px 12px 6px;background:#ffd25e;color:#2a1d00;border-radius:28px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.m .hero b{font-size:17px;display:block}.m .hero .tx{flex:1}
+.m .hero .wv path:first-child{stroke:#2a1d00}
+.m .fld{background:#2c2514;border-radius:12px;padding:9px 10px;font-weight:700;font-size:14px;letter-spacing:.04em}
+.m .warn{font-size:11px;color:#ffb3a8;margin-top:6px}
+.m .sheet2{position:absolute;left:0;right:0;bottom:0;background:#231d10;border-radius:28px 28px 0 0;padding:16px 16px 18px;box-shadow:0 -10px 30px #0008}
+.m .scrim{position:absolute;inset:0;background:#0009}
+.m .seg{display:flex;gap:4px;margin:6px 0}.m .seg i{flex:1;height:7px;border-radius:9px;background:#4a3f22}.m .seg i.d{background:#ff6b6b}
+.m .bt{display:block;text-align:center;border-radius:999px;padding:11px;font-weight:800;margin-top:8px;font-size:12.5px}
+.m .bt.a{background:#ffd25e;color:#2a1d00}.m .bt.b{background:#2c2514;color:#ffe9a8}
+.m .meter{display:flex;align-items:flex-end;gap:3px;height:46px}.m .meter i{flex:1;background:#ffd25e;border-radius:3px}
+.m .led{background:#000;border-radius:12px;padding:10px 8px;font:800 22px/1 monospace;color:#ff4d4d;white-space:nowrap;overflow:hidden;letter-spacing:.08em}
+.m .lst div{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #2c2514}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Secciones"><a href="#ui">5 interfaces</a><a href="#samsung">Samsung</a><a href="#auditoria">Auditoría</a><a href="#monet">Monetización</a><a href="#play">Google Play</a><a href="#roadmap">Roadmap</a><a href="#equipo">Equipo</a><a href="#repo">Repo</a><a href="#fuentes">Fuentes</a></nav>
+<nav class="nav" aria-label="Secciones"><a href="#elegido">Diseño elegido</a><a href="#ui">5 propuestas</a><a href="#samsung">Samsung</a><a href="#auditoria">Auditoría</a><a href="#monet">Monetización</a><a href="#play">Google Play</a><a href="#roadmap">Roadmap</a><a href="#equipo">Equipo</a><a href="#repo">Repo</a><a href="#fuentes">Fuentes</a></nav>
 
 <header class="band"><div class="wrap">
 <h1>LumiAI v2: una linterna nueva, mínima para Play y lista para crecer</h1>
 <p class="lead">Plan para rehacer la app desde cero con Material 3 Expressive. Publicamos una 1.0 sin micrófono, sin cuentas y sin servicio en primer plano, y añadimos un tipo de luz en cada actualización.</p>
 <div class="dec">
-<div><b>Repo nuevo privado</b>El actual es público, tiene claves y 86 versiones de parches. Queda congelado como referencia.</div>
+<div><b>Mismo repo, ramas v1 y v2</b>Mismo repo público, Firebase y paquete. La app actual vive en v1 y la nueva en v2; cada una avanza o vuelve atrás por su lado.</div>
 <div><b>Samsung: una sola notificación</b>Linterna continua sin notificación propia; Samsung muestra la suya y la Now Bar. Se valida con un spike en el S26 Ultra.</div>
-<div><b>Gratis + Pro sin login</b>Pago único de por vida, o Pro 2 h viendo 3 anuncios recompensados seguidos.</div>
-<div><b>Te toca decidir</b>Qué interfaz, si reutilizamos el paquete actual y el precio del Pro.</div>
+<div><b>Gratis + Pro sin login</b>Pro para siempre por 2,99 € y sin anuncios, o modos Pro 5 minutos tras 2 rondas de 3 anuncios.</div>
+<div><b>Diseño decidido</b>Hub en una columna con banner cada 3 tarjetas, y una vista por modo con el estilo del orbe.</div>
 </div>
 </div></header>
+<section class="band dz" id="elegido"><div class="wrap">
+<h2>Diseño elegido: hub en una columna con el estilo del orbe</h2>
+<p class="lead">La linterna queda fija arriba. Debajo va una tarjeta por modo, una por fila, con un banner cada tres tarjetas. Al tocar una tarjeta se abre su vista, con su forma expresiva propia y sus opciones. Los modos Pro llevan candado; con Pro temporal activo se ve la cuenta atrás.</p>
+<div class="ctrl"><button id="prev2" aria-label="Anterior">Anterior</button><button id="next2" aria-label="Siguiente">Siguiente</button></div>
+<div class="rail" id="rail2"></div>
+<p style="font-size:14px;color:#c9b98a">Ejemplo con valores de muestra. Música y Alerta sonora llegan en las versiones 1.6 y 1.7.</p>
+</div></section>
 
 <section class="band light" id="ui"><div class="wrap">
-<h2>Cinco propuestas de interfaz</h2>
-<p class="lead">Todas usan M3 Expressive (formas que cambian, movimiento con muelle, grupos de botones, barra flotante) y dejan sitio para banner. Recomiendo la 3, con el botón con forma de la 1.</p>
+<h2>Las cinco propuestas iniciales</h2>
+<p class="lead">Todas usan M3 Expressive (formas que cambian, movimiento con muelle, grupos de botones, barra flotante) y dejan sitio para banner. Elegida: la 3 en una sola columna, con el estilo visual de la 1.</p>
 <div class="ctrl"><button id="prev" aria-label="Anterior">Anterior</button><button id="next" aria-label="Siguiente">Siguiente</button></div>
 <div class="rail" id="rail">
 
@@ -228,17 +279,17 @@ code{background:#ffffff1a;padding:1px 5px;border-radius:5px;overflow-wrap:anywhe
 <div>
 <h2>Gratis útil, Pro por pago único o por anuncios</h2>
 <p><b>Gratis:</b> linterna con intensidad, luz de pantalla, SOS, tile y widget, con banner.</p>
-<p><b>Pro temporal:</b> 3 recompensados seguidos dan 2 h. Se avisa del número antes de empezar, se ve el progreso y no se puede encadenar mientras está activo. Es lo que AdMob exige para anuncios en lote.</p>
-<p><b>Pro permanente:</b> producto único no consumible (propuesta 2,99 €), restaurable en cualquier móvil con la misma cuenta de Google, sin anuncios.</p>
+<p><b>Pro temporal:</b> 2 rondas de 3 recompensados seguidos desbloquean los modos Pro durante 5 minutos. Los banners e intersticiales siguen. Se avisa del número antes de empezar y se ve el progreso, como exige AdMob para anuncios en lote. Al acabar, los modos vuelven a bloquearse.</p>
+<p><b>Pro para siempre:</b> 2,99 €, pago único no consumible, restaurable con la misma cuenta de Google. Quita banners, intersticiales y cualquier anuncio para siempre.</p>
 <p><b>Intersticial:</b> solo en pausas naturales, como mucho uno cada 3 minutos, nunca al abrir ni en SOS. Puede tener botón de saltar; lo que no se puede saltar es el recompensado.</p>
 <p><b>Consentimiento:</b> UMP antes de cargar anuncios y "Opciones de privacidad" en Ajustes.</p>
 </div>
 <div class="sheet" role="img" aria-label="Maqueta de la hoja de desbloqueo">
 <h3>Desbloquea Pro</h3><p style="font-size:14px;color:#6b5a3a">Estrobo, Morse, colores y temporizador.</p>
-<div class="prog"><i class="d"></i><i class="d"></i><i></i></div>
-<div style="font-size:13px">2 de 3 anuncios vistos</div>
-<span class="b1">Ver anuncio 3 de 3 · Pro 2 h</span>
-<span class="b2">Pro para siempre · 2,99 €</span>
+<div class="prog"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i></div>
+<div style="font-size:13px">Ronda 2: 1 de 3 anuncios vistos</div>
+<span class="b1">Ver anuncio 5 de 6 · Pro 5 min</span>
+<span class="b2">Pro para siempre · 2,99 € · sin anuncios</span>
 </div>
 </div></section>
 
@@ -293,13 +344,14 @@ code{background:#ffffff1a;padding:1px 5px;border-radius:5px;overflow-wrap:anywhe
 </div></section>
 
 <section class="band" id="repo"><div class="wrap">
-<h2>Repo nuevo privado, mismo paquete si la ficha solo está en pruebas</h2>
+<h2>Mismo repo y paquete, con v1 y v2 independientes</h2>
 <ol class="steps">
-<li><b>Rama en el repo actual:</b> no. Sigue siendo público y mezcla 86 versiones de historia.</li>
-<li><b>Repo nuevo privado <code>lumiai-v2</code>:</b> sí. Historia limpia, AGENTS.md desde el primer commit, secretos solo en CI.</li>
-<li><b>Paquete:</b> reutilizar <code>com.mejoresiagratis.lumiai</code> conserva ficha, testers y progreso. Necesita la misma clave de subida y versión mayor que 86. Un paquete nuevo empieza ficha desde cero.</li>
+<li><b>Repo:</b> el mismo, público. Claves de firma e IDs sensibles solo en los secretos de GitHub, nunca en ficheros nuevos.</li>
+<li><b>Ramas:</b> la app actual en <code>v1</code> con etiqueta de su última versión; la nueva en <code>v2</code>. <code>main</code> pasa a v2 solo cuando la apruebes.</li>
+<li><b>Paquete y Firebase:</b> <code>com.mejoresiagratis.lumiai</code> y el mismo <code>google-services.json</code>. Conserva ficha y testers.</li>
+<li><b>Volver atrás:</b> el número de versión lo da un contador del CI que solo sube, sea cual sea la rama. Para volver a v1 se recompila con el siguiente número y Play lo trata como actualización.</li>
+<li><b>Prueba cerrada:</b> puede empezar ya con la build actual; los 14 días corren mientras se construye la v2.</li>
 </ol>
-<p style="margin-top:16px">Los documentos del plan (PLAN, ADRs, AGENTS, HANDOFF, equipo) están en la rama de trabajo del repo actual, listos para copiarse al nuevo.</p>
 </div></section>
 
 <footer class="band light" id="fuentes"><div class="wrap">
@@ -318,6 +370,47 @@ code{background:#ffffff1a;padding:1px 5px;border-radius:5px;overflow-wrap:anywhe
 {const r=document.getElementById('rail');const go=d=>{const w=r.querySelector('.opt').offsetWidth+22;r.scrollBy({left:d*w,behavior:'smooth'})};
 document.getElementById('prev').addEventListener('click',()=>go(-1));document.getElementById('next').addEventListener('click',()=>go(1));
 r.tabIndex=0;r.setAttribute('aria-label','Propuestas de interfaz');r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});}
+</script>
+<script>
+{const shape=(n,d,r=46)=>{let p='';for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,rr=r*(1-d+d*Math.cos(n*a));p+=(i?'L':'M')+(50+rr*Math.cos(a)).toFixed(1)+' '+(50+rr*Math.sin(a)).toFixed(1)}return p+'Z'};
+const orb=(n,d,lbl,sz=150,fill='#ffd25e',ink='#2a1d00')=>`<div class="orbw"><svg viewBox="0 0 100 100" width="${sz}" height="${sz}" style="filter:drop-shadow(0 0 26px ${fill}88)" aria-hidden="true"><path d="${shape(n,d)}" fill="${fill}"/><text x="50" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="${ink}">${lbl}</text></svg></div>`;
+const ico=(n,d,f='#ffd25e')=>`<svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><path d="${shape(n,d)}" fill="${f}"/></svg>`;
+const wv=(pct)=>{const x=pct*2.28;let p='M0 11';for(let i=0;i<x;i+=7)p+=`q3.5 ${(i/7)%2?7:-7} 7 0`;return `<svg class="wv" viewBox="0 0 228 22" preserveAspectRatio="none"><path d="${p}" fill="none" stroke="#ffd25e" stroke-width="4" stroke-linecap="round"/><path d="M${x+8} 11H228" stroke="#4a3f22" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="11" r="7" fill="#fff3d1"/></svg>`};
+const sl=(l,v,p)=>`<div class="lb"><span>${l}</span><b>${v}</b></div>${wv(p)}`;
+const ch=(a,on=0)=>`<div class="chs">${a.map((x,i)=>`<span class="c${i===on?' on':''}">${x}</span>`).join('')}</div>`;
+const bg=(a,on=0)=>`<div class="bg">${a.map((x,i)=>`<span class="${i===on?'on':''}">${x}</span>`).join('')}</div>`;
+const tg=(l,on)=>`<div class="tg"><span>${l}</span><span class="sw${on?' on':''}"></span></div>`;
+const sec=(...a)=>`<div class="sec">${a.join('')}</div>`;
+const lbl=t=>`<div class="lb"><span>${t}</span></div>`;
+const sb=`<div class="sb"><span>21:47</span><span>94%</span></div>`;
+const ab=(t,x='')=>`<div class="ab"><span class="bk">←</span><span>${t}</span><span class="sp"></span>${x}</div>`;
+const ad=`<div class="ad">Banner adaptativo · anuncio</div>`;
+const P='<span class="lock">Pro</span>';
+const card=(n,d,t,s,x='')=>`<div class="card">${ico(n,d)}<div class="tx"><b>${t} ${x}</b><small>${s}</small></div><span class="ar">›</span></div>`;
+const S=[
+{t:'Principal',d:'La linterna siempre arriba con su interruptor e intensidad. Debajo, un modo por fila; cada 3 tarjetas, un banner.',tall:1,h:sb+`<div class="ab"><span>LumiAI</span><span class="sp"></span><span class="tmr">Pro 4:12</span></div>
+<div class="hero">${ico(9,.12,'#2a1d00')}<div class="tx"><small>Linterna</small><b>Encendida · 70%</b>${wv(70)}</div></div>
+${card(4,.18,'Pantalla','Blanca, cálida o lectura')}${card(3,.2,'SOS','Siempre gratis')}${card(12,.1,'Estrobo','1–15 destellos por segundo',P)}${ad}
+${card(6,.14,'Morse','Tu mensaje en luz',P)}${card(5,.22,'Baliza','Destello cada pocos segundos',P)}${card(8,.16,'Lámpara de color','Colores y efectos',P)}${ad}
+${card(2,.12,'Letrero LED','Texto que se desplaza',P+' <span class="nw">Nuevo</span>')}${card(10,.08,'Música','Destellos al ritmo',P)}`},
+{t:'Linterna',d:'Forma de galleta, intensidad real del LED y apagado automático. Recuerda el último nivel.',h:sb+ab('Linterna')+orb(9,.12,'Encendida',150)+sec(sl('Intensidad','70%',70))+sec(lbl('Apagado automático'),ch(['Nunca','5 min','15 min','30 min'],0))+sec(tg('Encender al abrir la app',true),tg('Vibrar al encender',false))+sec(lbl('Accesos rápidos'),'<small style="color:#c9b98a">Ajustes rápidos y widget añadidos</small>')+'<div class="fill"></div>'+ad},
+{t:'Pantalla',d:'La pantalla como luz: temperatura de color, brillo y modo lectura nocturna. Al iniciar se va a pantalla completa.',h:sb+ab('Pantalla')+orb(4,.18,'Iniciar',130,'#fff1d6')+sec(sl('Temperatura','3200 K',35))+sec(sl('Brillo','90%',90))+sec(lbl('Ajuste rápido'),ch(['Blanca','Cálida','Lectura nocturna'],1))+sec(tg('Forzar brillo máximo',true),tg('Apagar a los 10 min',false))+'<div class="fill"></div>'+ad},
+{t:'SOS',d:'Gratis siempre. Patrón internacional ··· — — — ··· por LED, pantalla o ambos. Sin anuncios intersticiales.',h:sb+ab('SOS')+orb(3,.2,'SOS',150,'#ff6b6b','#fff')+'<div style="text-align:center;color:#ff6b6b;letter-spacing:.1em">··· — — — ···</div>'+sec(lbl('Fuente de luz'),bg(['LED','Pantalla','Ambos'],2))+sec(sl('Velocidad','Normal',50))+sec(tg('Pantalla roja intermitente',true),tg('Vibración',true))+'<div class="fill"></div>'+ad},
+{t:'Estrobo',d:'Frecuencia y duración del destello ajustables, con aviso de fotosensibilidad la primera vez.',h:sb+ab('Estrobo','<span class="tmr">Pro 4:12</span>')+orb(12,.1,'Iniciar',140)+sec(sl('Frecuencia','8 Hz',53))+sec(sl('Duración del destello','40%',40))+sec(lbl('Preajustes'),ch(['Fiesta','Señal','Lento','Personal'],0))+sec(lbl('Fuente'),bg(['LED','Pantalla','Ambos'],0),'<div class="warn">Puede afectar a personas fotosensibles</div>')+'<div class="fill"></div>'+ad},
+{t:'Morse',d:'Escribe un texto y LumiAI lo emite en luz, con vista previa de puntos y rayas.',h:sb+ab('Morse','<span class="pro">Pro</span>')+orb(6,.14,'Emitir',120)+sec(lbl('Mensaje'),'<div class="fld">HOLA MUNDO</div><div style="margin-top:6px;letter-spacing:.08em;color:#ffd25e">···· ——— ·—·· ·—</div>')+sec(sl('Velocidad','12 ppm',45))+sec(tg('Repetir',true),'<div style="margin-top:6px"></div>',bg(['LED','Pantalla','Ambos'],0))+'<div class="fill"></div>'+ad},
+{t:'Baliza',d:'Un destello cada pocos segundos para señalizar. En 1.3 funcionará también con la pantalla bloqueada.',h:sb+ab('Baliza','<span class="pro">Pro</span>')+orb(5,.22,'Iniciar',140)+sec(sl('Intervalo','3 s',30))+sec(sl('Duración del destello','0,2 s',20))+sec(lbl('Apagado automático'),ch(['15 min','30 min','1 h','Nunca'],1))+sec(tg('Doble destello',false))+'<div class="fill"></div>'+ad},
+{t:'Lámpara de color',d:'Luz ambiente en pantalla con color y efectos: fija, respiración, arcoíris o vela.',h:sb+ab('Lámpara de color','<span class="pro">Pro</span>')+orb(8,.16,'Iniciar',130,'#ff9f7a')+sec(lbl('Color'),'<div class="chs">'+['#fff','#ffd9a0','#ff9f7a','#ff6b6b','#d8a8ff','#9fd0ff','#a6f0c6'].map((c,i)=>`<span style="width:26px;height:26px;border-radius:50%;background:${c};${i==2?'outline:3px solid #ffd25e;outline-offset:2px':''}"></span>`).join('')+'</div>')+sec(lbl('Efecto'),ch(['Fija','Respirar','Arcoíris','Vela'],1))+sec(sl('Velocidad del efecto','Lenta',25))+sec(sl('Brillo','60%',60))+'<div class="fill"></div>'+ad},
+{t:'Letrero LED',d:'Texto grande que se desplaza en horizontal, ideal para conciertos o recoger a alguien.',h:sb+ab('Letrero LED','<span class="pro">Pro</span>')+'<div style="margin:6px 14px"><div class="led">BIENVENIDA ANA ✦ BIENV</div></div>'+sec(lbl('Texto'),'<div class="fld">BIENVENIDA ANA</div>')+sec(lbl('Color'),ch(['Rojo','Ámbar','Verde','Azul','Blanco'],0))+sec(sl('Tamaño','Grande',75))+sec(sl('Velocidad','Media',50))+sec(lbl('Dirección'),bg(['←','→','Parpadeo'],0))+'<div class="fill"></div>'+'<div class="bt a" style="margin:8px 14px">Mostrar a pantalla completa</div>'},
+{t:'Música',d:'Versión 1.6. El flash late al ritmo de lo que suena. Pide permiso de micrófono solo al entrar aquí.',h:sb+ab('Música','<span class="pro">Pro</span>')+orb(10,.08,'Escuchar',120)+sec(lbl('Nivel'),'<div class="meter">'+[30,55,80,45,95,60,35,70,50,85,40,65].map(h=>`<i style="height:${h}%"></i>`).join('')+'</div>')+sec(sl('Sensibilidad','65%',65))+sec(lbl('Reacciona a'),bg(['Ritmo','Graves','Todo'],0))+sec(lbl('Fuente'),bg(['LED','Pantalla','Ambos'],2))+'<div class="fill"></div>'+ad},
+{t:'Alerta sonora',d:'Versión 1.7. Detecta sonidos en el propio móvil, sin grabar ni enviar audio, y avisa con luz.',h:sb+ab('Alerta sonora','<span class="pro">Pro</span>')+orb(7,.12,'Activar',110)+sec('<div class="lst">'+[['Timbre',1],['Alarma de humo',1],['Bebé llorando',1],['Perro ladrando',0],['Cristal roto',0]].map(([n,o])=>`<div><span>${n}</span><span class="sw${o?' on':''}"></span></div>`).join('')+'</div>')+sec(lbl('Aviso con'),bg(['Flash','Pantalla','Ambas'],2))+sec(sl('Sensibilidad','Media',50))+'<div class="fill"></div>'+ad},
+{t:'Desbloqueo',d:'Al tocar un modo con candado. 5 minutos por ver 2 rondas de 3 anuncios; el pago único quita además todos los anuncios.',h:sb+`<div class="ab"><span>LumiAI</span></div>`+card(12,.1,'Estrobo','1–15 destellos por segundo',P)+card(6,.14,'Morse','Tu mensaje en luz',P)+`<div class="scrim"></div><div class="sheet2"><b style="font-size:17px">Estrobo es Pro</b><p style="color:#c9b98a;font-size:12px;margin:4px 0 8px">Desbloquea todos los modos Pro durante 5 minutos viendo 2 rondas de 3 anuncios de vídeo seguidos. Los anuncios del resto de la app siguen.</p><div class="lb"><span>Ronda 1</span><b>3 de 3</b></div><div class="seg"><i class="d"></i><i class="d"></i><i class="d"></i></div><div class="lb"><span>Ronda 2</span><b>1 de 3</b></div><div class="seg"><i class="d"></i><i></i><i></i></div><span class="bt a">Ver anuncio 5 de 6</span><span class="bt b">Pro para siempre · 2,99 € · sin anuncios</span></div>`}
+];
+const r=document.getElementById('rail2');
+r.innerHTML=S.map(s=>`<article class="opt"><div class="ph tall"><div class="sc m">${s.h}</div></div><h3>${s.t}</h3><p>${s.d}</p></article>`).join('');
+const go=(el,d)=>{const w=el.querySelector('.opt').offsetWidth+22;el.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev2').addEventListener('click',()=>go(r,-1));document.getElementById('next2').addEventListener('click',()=>go(r,1));
+r.tabIndex=0;r.setAttribute('aria-label','Vistas del diseño elegido');r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(r,1);e.preventDefault()}if(e.key==='ArrowLeft'){go(r,-1);e.preventDefault()}});}
+
 </script>
 </body>
 </html>
