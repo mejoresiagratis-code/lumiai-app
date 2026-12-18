@@ -18,3 +18,8 @@ Fuente completa: rama `v1`, `docs/build-failures-memo.md`. Añade aquí las nuev
 ## Material3 1.5.0 obliga a AGP 9.1 y compileSdk 37 (18-dic-2026)
 Con AGP 8.12 falla `checkDebugAarMetadata`. AGP 9 trae Kotlin integrado: no aplicar `org.jetbrains.kotlin.android`,
 KSP >= 2.3.6, Hilt >= 2.59.2, `buildFeatures.resValues = true` si se usa `resValue`. targetSdk puede seguir en 36.
+
+## Vibración en Samsung (lab-11, 18-dic)
+- `Vibrator.vibrate(effect)` sin atributos no vibró en el S26 (One UI la trata como respuesta táctil). Se usa `VibrationAttributes.USAGE_ALARM` (API 33+) o `AudioAttributes.USAGE_ALARM`.
+- Los anuncios rewarded de AdMob no se pueden cerrar por código: en la tanda de 3 la persona cierra cada vídeo con la X y el siguiente arranca solo.
+- La diferencia entre niveles de intensidad consecutivos (5 en el S26) es pequeña a simple vista; la prueba guiada alterna mínimo ↔ máximo sobre una pared.
