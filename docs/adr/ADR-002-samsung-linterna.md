@@ -32,6 +32,10 @@ Resultado: tabla en este ADR + vídeos en el issue del spike. Si (b) elimina el 
 | — | Respuesta del sistema a la API de linterna | `TorchCallback` confirma cada encendido/apagado en ≤ 10 ms (mismo centisegundo en el registro). |
 | 6 | SOS vía API de linterna | Pulsos cortos de ~200 ms y pausas de ~200/600 ms, regulares. |
 | 7 | Estrobo 8 Hz vía API de linterna | Ciclo de ~70 ms estable durante toda la prueba; el LED sigue la frecuencia. |
-| 8/9 | SOS y estrobo vía sesión de cámara | La sesión abre en ~250 ms; el sistema marca la linterna como "no disponible (cámara en uso)" mientras dura; al cerrar vuelve a "apagada". Pendiente: confirmar si el LED parpadeó y si apareció el punto verde. |
-| — | Parpadeo de notificación | El propietario marcó "Parpadeo visto" tras las pruebas; pendiente confirmar en cuál. |
-| 1–5, 10, 11 | Segundo plano, Recientes, "Desactivar", tiles, intensidad, cámara ocupada | Pendiente. |
+| 8/9 | SOS y estrobo vía sesión de cámara | La sesión abre en ~250 ms; el LED parpadea bien; aparece el punto verde de cámara; **la notificación de Samsung no parpadea**. El sistema marca la linterna como "no disponible (cámara en uso)" mientras dura. |
+| — | Parpadeo de notificación | **Con la API de linterna la notificación/tarjeta de Samsung parpadea** en SOS y estrobo (el problema de v1). Con sesión de cámara, no. |
+| 1–5 | Segundo plano, Recientes, "Desactivar", tiles | Todo correcto. |
+| 11 | Cámara de Samsung abierta con la linterna encendida en segundo plano | La linterna se apaga, la app lo refleja y no falla. |
+| 10 | Intensidad | Pendiente. |
+
+**Conclusión:** continuo por API de linterna sin servicio ni notificación propia queda validado. Para patrones, la sesión de cámara elimina el parpadeo a cambio del permiso de cámara y el punto verde; decisión del propietario pendiente.
