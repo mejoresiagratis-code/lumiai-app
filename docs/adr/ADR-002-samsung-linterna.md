@@ -1,6 +1,6 @@
 # ADR-002 — Control de linterna y notificaciones en Samsung One UI
 
-Estado: **propuesto, pendiente de spike en S26 Ultra** · Fecha: 18-dic-2026
+Estado: **aceptado** (spike S26 Ultra hecho, 18-dic-2026) · Fecha: 18-dic-2026
 
 ## Contexto
 - One UI muestra una notificación del sistema "Linterna encendida · Desactivar" y, en One UI 8.5, una tarjeta en la Now Bar cuando el LED se enciende por la API de linterna. Es de SystemUI y no se puede ocultar.
@@ -38,4 +38,9 @@ Resultado: tabla en este ADR + vídeos en el issue del spike. Si (b) elimina el 
 | 11 | Cámara de Samsung abierta con la linterna encendida en segundo plano | La linterna se apaga, la app lo refleja y no falla. |
 | 10 | Intensidad | Pendiente. |
 
-**Conclusión:** continuo por API de linterna sin servicio ni notificación propia queda validado. Para patrones, la sesión de cámara elimina el parpadeo a cambio del permiso de cámara y el punto verde; decisión del propietario pendiente.
+**Conclusión:** continuo por API de linterna sin servicio ni notificación propia queda validado. Para patrones, la sesión de cámara elimina el parpadeo a cambio del permiso de cámara y el punto verde; decisión del propietario.
+
+## Decisión final (propietario, 18-dic-2026)
+- Continuo: API de linterna (`setTorchMode` / `turnOnTorchWithStrengthLevel`) en todas las marcas, sin FGS ni notificación propia.
+- Patrones (SOS, estrobo, morse…): **sesión de cámara solo en Samsung** (`Build.MANUFACTURER == "samsung"`), API de linterna en el resto.
+- Permiso `CAMERA` en el manifiesto de release; se pide solo en Samsung al abrir por primera vez un modo con patrón, con explicación previa (sin cámara, el patrón cae a la API de linterna). Declarar el uso en la ficha de Play y en la política de privacidad (no se captura ni guarda imagen).
