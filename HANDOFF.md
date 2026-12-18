@@ -43,12 +43,20 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 - A12 ⚠️ esperado: el lab es `.v2dev` instalado a mano, Billing conecta pero `pro_lifetime` solo existirá para el paquete de Play. Se valida con el AAB en prueba cerrada.
 - M8/M9 ✅ verificados en la 2.ª pasada (22:33): tanda de 3 recompensados en 37 s → "5 min de Pro", estrobo Pro por sesión de cámara. Con Pro temporal se siguió mostrando intersticial, como está decidido.
 
+## Roadmap 1.1 (18-dic-2026, rama `feat/1.1-estrobo-apagado`)
+- **Apagado automático de la linterna** (Ajustes → Nunca/5/15/30 min): `autooff/AutoOff.kt`. Sin servicio en primer plano ni SCHEDULE_EXACT_ALARM: alarmas inexactas `setAndAllowWhileIdle` que saltan al 55 % de lo que falta hasta quedar a <30 s (ver LESSONS). Emulador: 5 min → apagada a los 4 min 50 s.
+- **Estrobo**: preajustes Lento/Fiesta/Rápido/Máximo (2/5/10/15 Hz), duración del destello Corto/Medio/Largo (20/50/80 %), opciones guardadas en DataStore y aviso de fotosensibilidad la primera vez. Emulador: aviso solo una vez, opciones recordadas al volver.
+- versionCode ahora es un `ValueSource` (la caché de configuración lo congelaba en builds locales).
+- S26 con el APK 1.1 (507741): prueba guiada 16 ✅ 0 ❌; A12 ⚠️ igual que antes.
+
 ## Siguiente paso
-1. **Propietario:** pasar la prueba guiada en el S26 y pegar el informe. Hacer `docs/play/CHECKLIST-1.0.md` (bloques banner+intersticial en AdMob y sus secretos, producto `pro_lifetime`, URL pública de `docs/legal/privacidad.md` → variable `LUMI_PRIVACY_URL`, subir AAB a prueba cerrada, 12 testers × 14 días si la cuenta es personal posterior a nov-2023).
-2. **Agente Android:** corregir lo que salga del informe (❌/⚠️). Después, roadmap 1.1 (Morse/Baliza) según `docs/PLAN.md` §6.
+1. **Propietario:** probar en el S26 el apagado automático (5 min) y el estrobo con el APK corregido. Decidir: estado de comerciante en Play, sustituir la política publicada (es la de v1) y subir `app-ads.txt`.
+2. **Agente Android:** roadmap 1.2 (Morse) según `docs/PLAN.md` §6.
 
 ## Bloqueos / pendientes del propietario
 - Tipo de cuenta de Play (personal/empresa) y dominio para privacidad y `app-ads.txt`.
 - Bloques AdMob de banner e intersticial (sin ellos la release solo muestra recompensados).
-- Producto `pro_lifetime` en Play Console.
+- ~~Producto `pro_lifetime`~~ creado y activo el 18-dic-2026 (2,99 € final en España; base 2,49 € sin IVA).
+- Estado de comerciante a nivel de app (única declaración pendiente en Contenido de la app).
+- La política publicada en mejoresiagratis.com/lumiai/privacy-policy.html es la de v1 (dice que no usa cámara y habla de suscripción); `app-ads.txt` da 404.
 - Tag `v1-final` no se pudo subir desde el entorno de Claude (la rama `v1` basta).

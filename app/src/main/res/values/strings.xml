@@ -111,7 +111,7 @@
     <string name="privacy_policy">Privacy policy</string>
     <string name="version_label">Version %1$s</string>
     <string name="torch_auto_off">Flashlight · auto off</string>
-    <string name="torch_auto_off_note">Turns the flashlight off after that time, even if you leave the app. It may be a couple of minutes late when the phone is in deep sleep.</string>
+    <string name="torch_auto_off_note">Turns the flashlight off after that time, even if you leave the app. It may be a little late when the phone is in deep sleep.</string>
     <string name="strobe_presets">Presets</string>
     <string name="strobe_preset_slow">Slow</string>
     <string name="strobe_preset_party">Party</string>

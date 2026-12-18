@@ -111,7 +111,7 @@
     <string name="privacy_policy">Política de privacidad</string>
     <string name="version_label">Versión %1$s</string>
     <string name="torch_auto_off">Linterna · apagado automático</string>
-    <string name="torch_auto_off_note">Apaga la linterna pasado ese tiempo, aunque salgas de la app. Con el móvil en reposo profundo puede tardar un par de minutos más.</string>
+    <string name="torch_auto_off_note">Apaga la linterna pasado ese tiempo, aunque salgas de la app. Con el móvil en reposo profundo puede tardar algo más.</string>
     <string name="strobe_presets">Preajustes</string>
     <string name="strobe_preset_slow">Lento</string>
     <string name="strobe_preset_party">Fiesta</string>

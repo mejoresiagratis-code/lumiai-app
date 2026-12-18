@@ -23,3 +23,7 @@ KSP >= 2.3.6, Hilt >= 2.59.2, `buildFeatures.resValues = true` si se usa `resVal
 - `Vibrator.vibrate(effect)` sin atributos no vibró en el S26 (One UI la trata como respuesta táctil). Se usa `VibrationAttributes.USAGE_ALARM` (API 33+) o `AudioAttributes.USAGE_ALARM`.
 - Los anuncios rewarded de AdMob no se pueden cerrar por código: en la tanda de 3 la persona cierra cada vídeo con la X y el siguiente arranca solo.
 - La diferencia entre niveles de intensidad consecutivos (5 en el S26) es pequeña a simple vista; la prueba guiada alterna mínimo ↔ máximo sobre una pared.
+
+## Build local y alarmas (1.1, 18-dic)
+- Con `org.gradle.configuration-cache=true`, el `System.currentTimeMillis()` del versionCode se congelaba: builds locales seguidas salían con un versionCode menor (INSTALL_FAILED_VERSION_DOWNGRADE). Ahora es un `ValueSource` que se recalcula en cada build.
+- `setAndAllowWhileIdle` es inexacta: Android la puede retrasar hasta el 75 % de la espera (5 min → 8 min 45 s en el emulador). El apagado automático salta al 55 % de lo que falta hasta quedar a menos de 30 s, sin pedir SCHEDULE_EXACT_ALARM.
