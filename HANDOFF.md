@@ -34,7 +34,7 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 
 ## Cómo prueba el propietario
 1. Instala `lumiai-v2-lab-N` (se llama "LumiAI v2 lab", id `com.mejoresiagratis.lumiai.v2dev`, convive con la app de Play).
-2. Principal → "Laboratorio Samsung" → **▶ Prueba guiada 1.0**: 28 pasos; los medibles se hacen solos (latencias, ritmo de SOS/estrobo, Desactivar de Samsung, accesos, widget, anuncios, Billing) y el resto son Sí/No con nota.
+2. Principal → "Laboratorio Samsung" → **▶ Prueba guiada 1.0**: 19 pasos (desde el 18-dic se quitaron los que ya dieron verde y no dependen de Samsung: accesos directos, widget, Pantalla, SOS por pantalla, colores Pro, banners, accesos del icono); los medibles se hacen solos (latencias, ritmo de SOS/estrobo, Desactivar de Samsung, anuncios, Billing) y el resto son Sí/No con nota.
 3. Al final: **Descargar** (Descargas/LumiAI-prueba-*.md), **Compartir** o **Copiar**. Ese informe es lo que hay que analizar.
 - Guía manual equivalente: `docs/qa/prueba-1.0.md`. Spike Samsung: `docs/qa/spike-s26.md` (hecho, resultados en ADR-002).
 

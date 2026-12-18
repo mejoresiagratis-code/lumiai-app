@@ -65,7 +65,7 @@ fun GuidedTestScreen(onBack: () -> Unit, onOpen: (Route) -> Unit, vm: GuidedTest
                 !st.running && !st.finished -> {
                     Text(
                         "${vm.steps.size} pasos. Los automáticos se hacen solos (linterna, intensidad, SOS y estrobo medidos, " +
-                            "accesos directos, widget, anuncios, compras). En los demás te pregunto Sí/No. Al final tendrás un " +
+                            "Desactivar de Samsung, anuncios, compras). En los demás te pregunto Sí/No. Al final tendrás un " +
                             "informe con todo el registro para guardar en Descargas, compartir o copiar.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
