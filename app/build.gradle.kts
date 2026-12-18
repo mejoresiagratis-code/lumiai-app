@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -37,7 +39,7 @@ android {
                 val ksFile = layout.buildDirectory.file("lumi-release.keystore").get().asFile
                 ksFile.parentFile.mkdirs()
                 val clean = ksB64.filter { it.isLetterOrDigit() || it == '+' || it == '/' || it == '=' }
-                ksFile.writeBytes(java.util.Base64.getDecoder().decode(clean))
+                ksFile.writeBytes(Base64.getDecoder().decode(clean))
                 storeFile = ksFile
                 storePassword = System.getenv("LUMI_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("LUMI_KEY_ALIAS")
