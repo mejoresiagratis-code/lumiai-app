@@ -78,6 +78,9 @@ android {
         }
         release {
             isMinifyEnabled = true
+            // Símbolos de depuración del código nativo dentro del AAB, para que Play muestre fallos y ANR
+            // nativos con nombres de función (aviso de Play Console en la 508556).
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
             isShrinkResources = true
             signingConfig = signingConfigs.getByName("release")
             resValue("string", "app_name", "LumiAI")

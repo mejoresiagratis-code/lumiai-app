@@ -128,6 +128,18 @@ jobs:
           fi
           grep ' <init>()' wdb.txt
 
+      # Informativo: librerías nativas del AAB y si lleva sus símbolos de depuración para Play.
+      - name: Native libs and debug symbols in the AAB
+        if: steps.release.outputs.built == 'true'
+        run: |
+          AAB=$(ls app/build/outputs/bundle/release/*.aab)
+          unzip -l "$AAB" | grep -E '\.so$|debugsymbols' || echo "Sin código nativo ni símbolos."
+          if unzip -l "$AAB" | grep -q 'BUNDLE-METADATA/com.android.tools.build.debugsymbols/'; then
+            echo "Símbolos de depuración incluidos."
+          else
+            echo "::warning::El AAB no lleva símbolos de depuración nativos."
+          fi
+
       - name: Upload release AAB
         if: steps.release.outputs.built == 'true'
         uses: actions/upload-artifact@v4
