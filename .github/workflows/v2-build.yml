@@ -1,5 +1,10 @@
 name: LumiAI v2 build
 
+# Dos modos:
+# - Rápido (pull requests, p. ej. arreglos): solo lo imprescindible, en dos trabajos en paralelo:
+#   el APK lab para instalar y la guarda de R8 (minify de release, sin empaquetar ni firmar el AAB).
+# - Completo (push a v2, o lanzado a mano con "Run workflow" en cualquier rama): además tests
+#   unitarios, Android Lint y el AAB firmado para Play.
 on:
   push:
     branches: [v2]
@@ -17,11 +22,14 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  FULL: ${{ github.event_name != 'pull_request' }}
+
 jobs:
-  build:
-    name: Tests, lint and lab APK
+  lab:
+    name: Lab APK (+ tests y lint en modo completo)
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v5
@@ -31,8 +39,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/v2' }}
+      # Los runners tienen 16 GB: más memoria para el daemon (R8 corre dentro) que los 3 GB del repo.
+      # ~/.gradle/gradle.properties manda sobre el gradle.properties del proyecto.
+      - name: Gradle memory for CI
+        run: echo 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' >> ~/.gradle/gradle.properties
+
+      - name: Debug APK
+        if: env.FULL != 'true'
+        run: ./gradlew :app:assembleDebug --stacktrace
 
       - name: Unit tests, Android Lint and debug APK
+        if: env.FULL == 'true'
         run: ./gradlew testDebugUnitTest :app:lintDebug :app:assembleDebug --stacktrace
 
       - name: Upload lab APK
@@ -42,10 +59,44 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 30
 
-      # AAB firmado para Play (prueba cerrada/interna). Usa los mismos secretos que v1. Sin secretos, se
-      # salta y no falla. IDs de banner/intersticial: secretos LUMI_ADMOB_BANNER / LUMI_ADMOB_INTERSTITIAL.
+      - name: Upload reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports-lab-${{ github.run_number }}
+          path: |
+            **/build/reports/
+          retention-days: 7
+
+  release:
+    name: R8 guard (+ AAB firmado en modo completo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/v2' }}
+      # Los runners tienen 16 GB: más memoria para el daemon (R8 corre dentro) que los 3 GB del repo.
+      # ~/.gradle/gradle.properties manda sobre el gradle.properties del proyecto.
+      - name: Gradle memory for CI
+        run: echo 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' >> ~/.gradle/gradle.properties
+
+      # Modo rápido: solo R8 sobre la release (genera mapping.txt), sin empaquetar ni firmar.
+      # Sin secretos, la release usa la firma de debug, así que no hacen falta aquí.
+      - name: R8 release minify
+        if: env.FULL != 'true'
+        run: ./gradlew :app:minifyReleaseWithR8 --stacktrace
+
+      # AAB firmado para Play (prueba cerrada/interna). Usa los mismos secretos que v1. Sin secretos,
+      # solo se pasa R8 (para la guarda) y no falla. IDs de banner/intersticial: secretos LUMI_ADMOB_*.
       - name: Signed release AAB
         id: release
+        if: env.FULL == 'true'
         env:
           LUMI_KEYSTORE_BASE64: ${{ secrets.LUMI_KEYSTORE_BASE64 }}
           LUMI_KEYSTORE_PASSWORD: ${{ secrets.LUMI_KEYSTORE_PASSWORD }}
@@ -57,17 +108,19 @@ jobs:
         run: |
           if [ -z "$LUMI_KEYSTORE_BASE64" ]; then
             echo "::warning::Sin secretos de firma: no se genera el AAB de Play."
+            ./gradlew :app:minifyReleaseWithR8 --stacktrace
             exit 0
           fi
           ./gradlew :app:bundleRelease --stacktrace
           echo "built=true" >> "$GITHUB_OUTPUT"
 
-      # Guarda de regresion (versión 507807): si R8 quita el constructor de WorkDatabase_Impl,
+      # Guarda de regresión (versión 507807): si R8 quita el constructor de WorkDatabase_Impl,
       # la app de Play se cierra al arrancar. El mapping solo lista los métodos que siguen en el AAB.
+      # Corre SIEMPRE, en los dos modos.
       - name: Check R8 kept WorkManager's database constructor
-        if: steps.release.outputs.built == 'true'
         run: |
           MAP=app/build/outputs/mapping/release/mapping.txt
+          test -s "$MAP" || { echo "::error::No hay $MAP: R8 no se ejecutó."; exit 1; }
           awk '/^androidx\.work\.impl\.WorkDatabase_Impl -> /{f=1;next} /^[^ #]/{f=0} f' "$MAP" > wdb.txt
           if ! grep -q ' <init>()' wdb.txt; then
             echo "::error::R8 ha quitado WorkDatabase_Impl.<init>(): la release se cerraría al arrancar."
@@ -91,7 +144,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: reports-${{ github.run_number }}
+          name: reports-release-${{ github.run_number }}
           path: |
             **/build/reports/
           retention-days: 7
