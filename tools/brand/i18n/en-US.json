@@ -1,0 +1,46 @@
+{
+ "_doc": "Marketing copy for the Play images. UI text comes from app/src/main/res/values/strings.xml.",
+ "android_qualifier": "",
+ "tagline": "Flashlight, screen light and SOS",
+ "price": null,
+ "qs_other": [
+  "Wi‑Fi",
+  "Bluetooth",
+  "Sound"
+ ],
+ "shots": {
+  "01": [
+   "Instant light",
+   "One tap to turn it on, then set the brightness"
+  ],
+  "02": [
+   "Screen light your way",
+   "Warm or cool, from 2700 K to 6500 K, with brightness and auto off"
+  ],
+  "03": [
+   "SOS when it matters",
+   "With the flash, a red screen or both"
+  ],
+  "04": [
+   "Strobe from 1 to 15 flashes",
+   "Pro mode, with a safety warning built in"
+  ],
+  "05": [
+   "Always within reach",
+   "Quick Settings tile, one-tap widget and app shortcuts"
+  ],
+  "06": [
+   "Your color, your style",
+   "Pick the app's accent color"
+  ],
+  "07": [
+   "Pro with one payment",
+   "No subscription. Or try it for 5 minutes by watching 3 videos"
+  ],
+  "08": [
+   "Light, dark or automatic",
+   "Follows your phone's theme"
+  ]
+ },
+ "buy_plain": "Get Pro"
+}

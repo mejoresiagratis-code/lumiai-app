@@ -137,7 +137,7 @@ write(os.path.join(RES, "drawable", "ic_shortcut.xml"), shortcut)
 
 
 # ============================================================ HTML de render
-FONT = "'Inter Display','Inter',system-ui,sans-serif"
+FONT = "'Inter Display','Inter','Noto Sans Devanagari',system-ui,sans-serif"
 BASE_CSS = f"""
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{background:transparent;font-family:{FONT};-webkit-font-smoothing:antialiased}}
@@ -381,6 +381,7 @@ def build_locale(loc):
     LOC = loc
     cfg = json.load(open(os.path.join(I18N, loc + ".json"), encoding="utf-8"))
     STR = load_strings(cfg["android_qualifier"])
+    STR.update(cfg.get("ui", {}))  # traducciones propias mientras la app no tenga ese idioma
     C = cfg["shots"]
     out = f"docs/play/assets/{loc}"
     names = {"torch": S("torch"), "screen": S("mode_screen"), "sos": S("mode_sos"), "strobe": S("mode_strobe")}
@@ -491,7 +492,7 @@ p{{font-size:32px;color:{AMBER_LIGHT};font-weight:500;line-height:1.15}}
            ("accent_lime", "#C5EC6B"), ("accent_violet", "#CFBCFF"), ("accent_dynamic", "#AEC6FF")]
     sw = "".join(
         f'<div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:54px"><div style="width:44px;height:44px;border-radius:50%;background:{c};'
-        f'{"box-shadow:0 0 0 3px " + BG + ",0 0 0 5px " + c if k == "accent_cyan" else ""}"></div><span style="font-size:11px;color:{ON_VAR}">{S(k)}</span></div>'
+        f'{"box-shadow:0 0 0 3px " + BG + ",0 0 0 5px " + c if k == "accent_cyan" else ""}"></div><span style="font-size:10px;color:{ON_VAR};max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{S(k)}</span></div>'
         for k, c in acc)
     row_screen = mode_row("screen", 4, S("mode_screen"), S("mode_screen_desc"), False, tc)
     scr6 = home(tc, True, 0.55, locked=False).replace(
@@ -503,7 +504,7 @@ p{{font-size:32px;color:{AMBER_LIGHT};font-weight:500;line-height:1.15}}
     # 7. Pro
     scr7 = f'''<div class="scr" style="background:{BG}">{status_bar(ON_BG)}{header(S("pro_title"), t)}
  <div style="display:flex;justify-content:center;margin:12px 0 18px">{blob_svg(8, TERTIARY, 130, "pro", "#fff")}</div>
- {section(S("pro_lifetime_title"), f'<p style="color:{ON_BG};font-size:15px;line-height:1.4;margin-bottom:12px">{S("pro_lifetime_body")}</p><div class="btn" style="background:{AMBER};color:{ON_AMBER}">{S("pro_buy", cfg["price"])}</div><div style="text-align:center;color:{AMBER};font-size:14px;font-weight:600;margin-top:10px">{S("pro_restore")}</div>', t)}
+ {section(S("pro_lifetime_title"), f'<p style="color:{ON_BG};font-size:15px;line-height:1.4;margin-bottom:12px">{S("pro_lifetime_body")}</p><div class="btn" style="background:{AMBER};color:{ON_AMBER}">{S("pro_buy", cfg["price"]) if cfg.get("price") else cfg["buy_plain"]}</div><div style="text-align:center;color:{AMBER};font-size:14px;font-weight:600;margin-top:10px">{S("pro_restore")}</div>', t)}
  {section(S("pro_temp_title", 5), f'<p style="color:{ON_BG};font-size:15px;line-height:1.4;margin-bottom:12px">{S("pro_temp_body", 3, 5)}</p><div class="btn" style="background:{SURF_HIGHEST};color:{AMBER_LIGHT}">{S("pro_batch_start", 3)}</div>', t)}
 </div>'''
     shot("07", *C["07"], scr7, DARK_BG)
