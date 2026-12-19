@@ -1,0 +1,105 @@
+{
+ "_doc": "Textos de las imágenes de Play. 'ui' sustituye a los strings.xml de la app mientras la app no tenga ese idioma.",
+ "android_qualifier": "hi",
+ "tagline": "टॉर्च, स्क्रीन लाइट और SOS",
+ "price": null,
+ "buy_plain": "Pro खरीदें",
+ "qs_other": [
+  "वाई‑फ़ाई",
+  "ब्लूटूथ",
+  "आवाज़"
+ ],
+ "ui": {
+  "torch": "टॉर्च",
+  "torch_on": "चालू",
+  "torch_off": "बंद",
+  "intensity": "तीव्रता",
+  "intensity_value": "%1$d%%",
+  "get_pro": "Pro लें",
+  "settings": "सेटिंग",
+  "back": "वापस",
+  "unlock": "अनलॉक करें",
+  "mode_screen": "स्क्रीन",
+  "mode_screen_desc": "सफ़ेद, गर्म या रंगीन",
+  "mode_sos": "SOS",
+  "mode_sos_desc": "हमेशा मुफ़्त",
+  "mode_strobe": "स्ट्रोब",
+  "mode_strobe_desc": "हर सेकंड 1–15 फ़्लैश",
+  "screen_tab_white": "सफ़ेद",
+  "screen_tab_color": "रंग · Pro",
+  "screen_preset": "टोन",
+  "screen_preset_cold": "ठंडा",
+  "screen_preset_neutral": "सामान्य",
+  "screen_preset_warm": "गर्म",
+  "screen_preset_night": "रात",
+  "screen_temperature": "तापमान · %1$d K",
+  "screen_brightness": "चमक · %1$d%%",
+  "screen_timer": "अपने‑आप बंद",
+  "screen_timer_never": "कभी नहीं",
+  "minutes_short": "%1$d मि",
+  "stop": "रोकें",
+  "sos_source": "रोशनी का स्रोत",
+  "sos_led": "फ़्लैश",
+  "sos_screen": "स्क्रीन",
+  "sos_both": "दोनों",
+  "speed": "गति",
+  "speed_slow": "धीमी",
+  "speed_normal": "सामान्य",
+  "speed_fast": "तेज़",
+  "extras": "अतिरिक्त",
+  "vibrate": "हर फ़्लैश पर वाइब्रेट करें",
+  "strobe_frequency": "आवृत्ति · हर सेकंड %1$d फ़्लैश",
+  "strobe_warning": "चेतावनी: चमकती रोशनी फ़ोटोसेंसिटिव मिर्गी वाले लोगों पर असर डाल सकती है।",
+  "tile_label": "LumiAI",
+  "shortcut_torch": "टॉर्च",
+  "accent": "एक्सेंट रंग",
+  "accent_amber": "एम्बर",
+  "accent_cyan": "सियान",
+  "accent_coral": "कोरल",
+  "accent_lime": "लाइम",
+  "accent_violet": "बैंगनी",
+  "accent_dynamic": "डायनेमिक",
+  "pro_title": "LumiAI Pro",
+  "pro_lifetime_title": "हमेशा के लिए Pro",
+  "pro_lifetime_body": "सभी Pro मोड, सभी थीम रंग और कोई विज्ञापन नहीं, हमेशा के लिए। सिर्फ़ एक बार भुगतान।",
+  "pro_buy": "%1$s में खरीदें",
+  "pro_restore": "खरीदारी वापस लाएं",
+  "pro_temp_title": "%1$d मिनट के लिए Pro आज़माएं",
+  "pro_temp_body": "एक टैप से लगातार %1$d वीडियो देखें और %2$d मिनट के लिए Pro मोड अनलॉक करें। विज्ञापन दिखते रहेंगे।",
+  "pro_batch_start": "%1$d वीडियो देखें"
+ },
+ "shots": {
+  "01": [
+   "तुरंत रोशनी",
+   "एक टैप में चालू करें और तीव्रता सेट करें"
+  ],
+  "02": [
+   "अपनी पसंद की स्क्रीन लाइट",
+   "गर्म या ठंडी, 2700 K से 6500 K, चमक और ऑटो‑बंद के साथ"
+  ],
+  "03": [
+   "ज़रूरत के वक़्त SOS",
+   "फ़्लैश से, लाल स्क्रीन से या दोनों से"
+  ],
+  "04": [
+   "1 से 15 फ़्लैश तक स्ट्रोब",
+   "Pro मोड, सुरक्षा चेतावनी के साथ"
+  ],
+  "05": [
+   "हमेशा पास",
+   "क्विक सेटिंग टाइल, एक‑टैप विजेट और शॉर्टकट"
+  ],
+  "06": [
+   "आपका रंग, आपका अंदाज़",
+   "ऐप का एक्सेंट रंग चुनें"
+  ],
+  "07": [
+   "एक बार भुगतान, हमेशा Pro",
+   "कोई सदस्यता नहीं। या 3 वीडियो देखकर 5 मिनट आज़माएं"
+  ],
+  "08": [
+   "लाइट, डार्क या ऑटोमैटिक",
+   "आपके फ़ोन की थीम के साथ चलता है"
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+<!-- Generado por tools/brand/build_assets.py. Glifo tintable para dibujar dentro de ExpressiveBlob. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M9,5.6 L19,3 v11.8 a2.9,2.9 0 1 1 -2,-2.75 V7.4 l-6,1.6 v8.3 a2.9,2.9 0 1 1 -2,-2.75 Z" />
+</vector>

@@ -1,0 +1,50 @@
+{
+ "_doc": "Textos de las imágenes de Play. 'ui' sustituye a los strings.xml de la app mientras la app no tenga ese idioma.",
+ "android_qualifier": "es",
+ "tagline": "Linterna, luz de pantalla y SOS",
+ "price": null,
+ "buy_plain": "Comprar Pro",
+ "qs_other": [
+  "Wi‑Fi",
+  "Bluetooth",
+  "Sonido"
+ ],
+ "ui": {
+  "pro_temp_body": "Mira 3 videos seguidos con un solo toque y desbloquea los modos Pro durante 5 minutos. Los anuncios siguen apareciendo.",
+  "pro_batch_start": "Ver %1$d videos"
+ },
+ "shots": {
+  "01": [
+   "Luz al instante",
+   "Un toque para encender y ajusta la intensidad"
+  ],
+  "02": [
+   "Luz de pantalla a tu gusto",
+   "Cálida o fría, de 2700 K a 6500 K, con brillo y apagado automático"
+  ],
+  "03": [
+   "SOS cuando más lo necesitas",
+   "Con el flash, la pantalla roja o ambos"
+  ],
+  "04": [
+   "Estrobo de 1 a 15 destellos",
+   "Modo Pro, con aviso de seguridad incluido"
+  ],
+  "05": [
+   "Siempre a mano",
+   "Configuración rápida, widget de un toque y accesos directos"
+  ],
+  "06": [
+   "Tu color, tu estilo",
+   "Elige el color de acento de la app"
+  ],
+  "07": [
+   "Pro con un solo pago",
+   "Sin suscripciones. O pruébalo 5 minutos viendo 3 videos"
+  ],
+  "08": [
+   "Claro, oscuro o automático",
+   "Se adapta al tema de tu celular"
+  ]
+ }
+}

@@ -49,6 +49,9 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 - versionCode ahora es un `ValueSource` (la caché de configuración lo congelaba en builds locales).
 - S26 con el APK 1.1 (507741): prueba guiada 16 ✅ 0 ❌; A12 ⚠️ igual que antes.
 
+## Pack gráfico (18-dic-2026)
+- Icono adaptativo nuevo (orbe con lente, monocromo), splash, tile/widget con glifo de linterna, glifos de modos e imágenes de Play (icono 512, gráfico destacado, 8 capturas ES) en `docs/play/assets/` (ver su README). Generador: `tools/brand/`.
+
 ## Siguiente paso
 1. **Propietario:** probar en el S26 el apagado automático (5 min) y el estrobo con el APK corregido. Decidir: estado de comerciante en Play, sustituir la política publicada (es la de v1) y subir `app-ads.txt`.
 2. **Agente Android:** roadmap 1.2 (Morse) según `docs/PLAN.md` §6.

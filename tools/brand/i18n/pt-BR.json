@@ -1,0 +1,105 @@
+{
+ "_doc": "Textos de las imágenes de Play. 'ui' sustituye a los strings.xml de la app mientras la app no tenga ese idioma.",
+ "android_qualifier": "pt",
+ "tagline": "Lanterna, luz de tela e SOS",
+ "price": null,
+ "buy_plain": "Comprar o Pro",
+ "qs_other": [
+  "Wi‑Fi",
+  "Bluetooth",
+  "Som"
+ ],
+ "ui": {
+  "torch": "Lanterna",
+  "torch_on": "Ligada",
+  "torch_off": "Desligada",
+  "intensity": "Intensidade",
+  "intensity_value": "%1$d%%",
+  "get_pro": "Seja Pro",
+  "settings": "Configurações",
+  "back": "Voltar",
+  "unlock": "Desbloquear",
+  "mode_screen": "Tela",
+  "mode_screen_desc": "Branca, quente ou colorida",
+  "mode_sos": "SOS",
+  "mode_sos_desc": "Sempre grátis",
+  "mode_strobe": "Estroboscópio",
+  "mode_strobe_desc": "1–15 flashes por segundo",
+  "screen_tab_white": "Branca",
+  "screen_tab_color": "Cor · Pro",
+  "screen_preset": "Tom",
+  "screen_preset_cold": "Fria",
+  "screen_preset_neutral": "Neutra",
+  "screen_preset_warm": "Quente",
+  "screen_preset_night": "Noite",
+  "screen_temperature": "Temperatura · %1$d K",
+  "screen_brightness": "Brilho · %1$d%%",
+  "screen_timer": "Desligar automático",
+  "screen_timer_never": "Nunca",
+  "minutes_short": "%1$d min",
+  "stop": "Parar",
+  "sos_source": "Fonte de luz",
+  "sos_led": "Flash",
+  "sos_screen": "Tela",
+  "sos_both": "Ambos",
+  "speed": "Velocidade",
+  "speed_slow": "Lenta",
+  "speed_normal": "Normal",
+  "speed_fast": "Rápida",
+  "extras": "Extras",
+  "vibrate": "Vibrar a cada flash",
+  "strobe_frequency": "Frequência · %1$d flashes por segundo",
+  "strobe_warning": "Aviso: luzes piscando podem afetar pessoas com epilepsia fotossensível.",
+  "tile_label": "LumiAI",
+  "shortcut_torch": "Lanterna",
+  "accent": "Cor de destaque",
+  "accent_amber": "Âmbar",
+  "accent_cyan": "Ciano",
+  "accent_coral": "Coral",
+  "accent_lime": "Lima",
+  "accent_violet": "Violeta",
+  "accent_dynamic": "Dinâmica",
+  "pro_title": "LumiAI Pro",
+  "pro_lifetime_title": "Pro para sempre",
+  "pro_lifetime_body": "Todos os modos Pro, todas as cores de tema e nenhum anúncio, para sempre. Um único pagamento.",
+  "pro_buy": "Comprar por %1$s",
+  "pro_restore": "Restaurar compra",
+  "pro_temp_title": "Teste o Pro por %1$d minutos",
+  "pro_temp_body": "Assista a %1$d vídeos seguidos com um toque e desbloqueie os modos Pro por %2$d minutos. Os anúncios continuam aparecendo.",
+  "pro_batch_start": "Assistir a %1$d vídeos"
+ },
+ "shots": {
+  "01": [
+   "Luz na hora",
+   "Um toque para ligar e ajuste a intensidade"
+  ],
+  "02": [
+   "Luz de tela do seu jeito",
+   "Quente ou fria, de 2700 K a 6500 K, com brilho e desligamento automático"
+  ],
+  "03": [
+   "SOS quando você precisa",
+   "Com o flash, a tela vermelha ou os dois"
+  ],
+  "04": [
+   "Estroboscópio de 1 a 15 flashes",
+   "Modo Pro, com aviso de segurança"
+  ],
+  "05": [
+   "Sempre à mão",
+   "Configurações rápidas, widget de um toque e atalhos"
+  ],
+  "06": [
+   "Sua cor, seu estilo",
+   "Escolha a cor de destaque do app"
+  ],
+  "07": [
+   "Pro com um único pagamento",
+   "Sem assinatura. Ou teste por 5 minutos assistindo a 3 vídeos"
+  ],
+  "08": [
+   "Claro, escuro ou automático",
+   "Segue o tema do seu celular"
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "_doc": "Textos de las imágenes de Play. 'ui' sustituye a los strings.xml de la app mientras la app no tenga ese idioma.",
+ "android_qualifier": "it",
+ "tagline": "Torcia, luce dello schermo e SOS",
+ "price": "2,99 €",
+ "buy_plain": "Acquista Pro",
+ "qs_other": [
+  "Wi‑Fi",
+  "Bluetooth",
+  "Suono"
+ ],
+ "ui": {
+  "torch": "Torcia",
+  "torch_on": "Accesa",
+  "torch_off": "Spenta",
+  "intensity": "Intensità",
+  "intensity_value": "%1$d%%",
+  "get_pro": "Passa a Pro",
+  "settings": "Impostazioni",
+  "back": "Indietro",
+  "unlock": "Sblocca",
+  "mode_screen": "Schermo",
+  "mode_screen_desc": "Bianco, caldo o a colori",
+  "mode_sos": "SOS",
+  "mode_sos_desc": "Sempre gratis",
+  "mode_strobe": "Stroboscopio",
+  "mode_strobe_desc": "1–15 lampi al secondo",
+  "screen_tab_white": "Bianco",
+  "screen_tab_color": "Colore · Pro",
+  "screen_preset": "Tono",
+  "screen_preset_cold": "Freddo",
+  "screen_preset_neutral": "Neutro",
+  "screen_preset_warm": "Caldo",
+  "screen_preset_night": "Notte",
+  "screen_temperature": "Temperatura · %1$d K",
+  "screen_brightness": "Luminosità · %1$d%%",
+  "screen_timer": "Spegnimento auto",
+  "screen_timer_never": "Mai",
+  "minutes_short": "%1$d min",
+  "stop": "Ferma",
+  "sos_source": "Fonte di luce",
+  "sos_led": "Flash",
+  "sos_screen": "Schermo",
+  "sos_both": "Entrambi",
+  "speed": "Velocità",
+  "speed_slow": "Lenta",
+  "speed_normal": "Normale",
+  "speed_fast": "Veloce",
+  "extras": "Extra",
+  "vibrate": "Vibra a ogni lampo",
+  "strobe_frequency": "Frequenza · %1$d lampi al secondo",
+  "strobe_warning": "Attenzione: le luci lampeggianti possono colpire le persone con epilessia fotosensibile.",
+  "tile_label": "LumiAI",
+  "shortcut_torch": "Torcia",
+  "accent": "Colore d'accento",
+  "accent_amber": "Ambra",
+  "accent_cyan": "Ciano",
+  "accent_coral": "Corallo",
+  "accent_lime": "Lime",
+  "accent_violet": "Viola",
+  "accent_dynamic": "Dinamico",
+  "pro_title": "LumiAI Pro",
+  "pro_lifetime_title": "Pro per sempre",
+  "pro_lifetime_body": "Tutte le modalità Pro, tutti i colori del tema e nessuna pubblicità, per sempre. Un solo pagamento.",
+  "pro_buy": "Acquista a %1$s",
+  "pro_restore": "Ripristina acquisto",
+  "pro_temp_title": "Prova Pro per %1$d minuti",
+  "pro_temp_body": "Guarda %1$d video di fila con un solo tocco e sblocca le modalità Pro per %2$d minuti. Gli annunci continuano a comparire.",
+  "pro_batch_start": "Guarda %1$d video"
+ },
+ "shots": {
+  "01": [
+   "Luce all'istante",
+   "Un tocco per accendere, poi regola l'intensità"
+  ],
+  "02": [
+   "Luce dello schermo su misura",
+   "Calda o fredda, da 2700 K a 6500 K, con luminosità e spegnimento automatico"
+  ],
+  "03": [
+   "SOS quando serve",
+   "Con il flash, lo schermo rosso o entrambi"
+  ],
+  "04": [
+   "Stroboscopio da 1 a 15 lampi",
+   "Modalità Pro, con avviso di sicurezza"
+  ],
+  "05": [
+   "Sempre a portata di mano",
+   "Impostazioni rapide, widget con un tocco e scorciatoie"
+  ],
+  "06": [
+   "Il tuo colore, il tuo stile",
+   "Scegli il colore d'accento dell'app"
+  ],
+  "07": [
+   "Pro con un solo pagamento",
+   "Nessun abbonamento. Oppure provalo 5 minuti guardando 3 video"
+  ],
+  "08": [
+   "Chiaro, scuro o automatico",
+   "Segue il tema del tuo telefono"
+  ]
+ }
+}

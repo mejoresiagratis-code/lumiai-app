@@ -1,0 +1,105 @@
+{
+ "_doc": "Textos de las imágenes de Play. 'ui' sustituye a los strings.xml de la app mientras la app no tenga ese idioma.",
+ "android_qualifier": "ru",
+ "tagline": "Фонарик, свет экрана и SOS",
+ "price": null,
+ "buy_plain": "Купить Pro",
+ "qs_other": [
+  "Wi‑Fi",
+  "Bluetooth",
+  "Звук"
+ ],
+ "ui": {
+  "torch": "Фонарик",
+  "torch_on": "Включён",
+  "torch_off": "Выключен",
+  "intensity": "Яркость",
+  "intensity_value": "%1$d %%",
+  "get_pro": "Купить Pro",
+  "settings": "Настройки",
+  "back": "Назад",
+  "unlock": "Открыть",
+  "mode_screen": "Экран",
+  "mode_screen_desc": "Белый, тёплый или цветной",
+  "mode_sos": "SOS",
+  "mode_sos_desc": "Всегда бесплатно",
+  "mode_strobe": "Стробоскоп",
+  "mode_strobe_desc": "1–15 вспышек в секунду",
+  "screen_tab_white": "Белый",
+  "screen_tab_color": "Цвет · Pro",
+  "screen_preset": "Оттенок",
+  "screen_preset_cold": "Холодный",
+  "screen_preset_neutral": "Нейтр.",
+  "screen_preset_warm": "Тёплый",
+  "screen_preset_night": "Ночь",
+  "screen_temperature": "Температура · %1$d K",
+  "screen_brightness": "Яркость · %1$d %%",
+  "screen_timer": "Автовыключение",
+  "screen_timer_never": "Нет",
+  "minutes_short": "%1$d мин",
+  "stop": "Стоп",
+  "sos_source": "Источник света",
+  "sos_led": "Вспышка",
+  "sos_screen": "Экран",
+  "sos_both": "Оба",
+  "speed": "Скорость",
+  "speed_slow": "Медленно",
+  "speed_normal": "Обычно",
+  "speed_fast": "Быстро",
+  "extras": "Дополнительно",
+  "vibrate": "Вибрация при каждой вспышке",
+  "strobe_frequency": "Частота · %1$d вспышек в секунду",
+  "strobe_warning": "Внимание: мигающий свет может быть опасен для людей с фоточувствительной эпилепсией.",
+  "tile_label": "LumiAI",
+  "shortcut_torch": "Фонарик",
+  "accent": "Акцентный цвет",
+  "accent_amber": "Янтарь",
+  "accent_cyan": "Бирюза",
+  "accent_coral": "Коралл",
+  "accent_lime": "Лайм",
+  "accent_violet": "Фиалка",
+  "accent_dynamic": "Авто",
+  "pro_title": "LumiAI Pro",
+  "pro_lifetime_title": "Pro навсегда",
+  "pro_lifetime_body": "Все режимы Pro, все цвета темы и никакой рекламы — навсегда. Один платёж.",
+  "pro_buy": "Купить за %1$s",
+  "pro_restore": "Восстановить покупку",
+  "pro_temp_title": "Pro на %1$d минут",
+  "pro_temp_body": "Посмотрите %1$d видео подряд одним касанием и откройте режимы Pro на %2$d минут. Реклама продолжит показываться.",
+  "pro_batch_start": "Смотреть %1$d видео"
+ },
+ "shots": {
+  "01": [
+   "Свет за секунду",
+   "Одно касание — и настройте яркость"
+  ],
+  "02": [
+   "Свет экрана на ваш вкус",
+   "Тёплый или холодный, от 2700 K до 6500 K, с яркостью и автовыключением"
+  ],
+  "03": [
+   "SOS, когда это важно",
+   "Вспышкой, красным экраном или обоими"
+  ],
+  "04": [
+   "Стробоскоп от 1 до 15 вспышек",
+   "Режим Pro с предупреждением о безопасности"
+  ],
+  "05": [
+   "Всегда под рукой",
+   "Быстрые настройки, виджет в одно касание и ярлыки"
+  ],
+  "06": [
+   "Ваш цвет, ваш стиль",
+   "Выберите акцентный цвет приложения"
+  ],
+  "07": [
+   "Pro за один платёж",
+   "Без подписки. Или попробуйте 5 минут, посмотрев 3 видео"
+  ],
+  "08": [
+   "Светлая, тёмная или авто",
+   "Следует теме вашего телефона"
+  ]
+ }
+}
