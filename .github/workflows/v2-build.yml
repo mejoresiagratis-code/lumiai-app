@@ -111,7 +111,9 @@ jobs:
             ./gradlew :app:minifyReleaseWithR8 --stacktrace
             exit 0
           fi
-          ./gradlew :app:bundleRelease --stacktrace
+          set -o pipefail
+          ./gradlew :app:bundleRelease --stacktrace 2>&1 | tee bundle.log
+          grep -iE 'ndk|strip|debug symbol|native debug' bundle.log | sort -u | head -20 | sed 's/^/::notice::gradle: /' || true
           echo "built=true" >> "$GITHUB_OUTPUT"
 
       # Guarda de regresión (versión 507807): si R8 quita el constructor de WorkDatabase_Impl,
@@ -134,6 +136,7 @@ jobs:
         run: |
           AAB=$(ls app/build/outputs/bundle/release/*.aab)
           unzip -l "$AAB" | grep -E '\.so$|debugsymbols' || echo "Sin código nativo ni símbolos."
+          unzip -l "$AAB" | grep -oE '[^/ ]+\.so$' | sort -u | tr '\n' ' ' | sed 's/^/::notice::Librerías nativas: /'; echo
           if unzip -l "$AAB" | grep -q 'BUNDLE-METADATA/com.android.tools.build.debugsymbols/'; then
             echo "Símbolos de depuración incluidos."
           else
