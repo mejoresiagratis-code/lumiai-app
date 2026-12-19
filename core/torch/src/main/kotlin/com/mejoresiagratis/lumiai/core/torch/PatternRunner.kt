@@ -44,8 +44,11 @@ class PatternRunner @Inject constructor(
     /** Nota en el registro del laboratorio (vibración, diagnóstico). */
     fun note(text: String) = torch.note(text)
 
-    /** Arranca [pattern] en bucle. [onStep] se llama en cada paso (para pantalla y vibración). */
-    fun start(pattern: FlashPattern, level: Int, onStep: (FlashPattern.Step) -> Unit = {}) {
+    /**
+     * Arranca [pattern] (en bucle si [repeat]; si no, una vez y se para solo).
+     * [onStep] se llama en cada paso (para pantalla y vibración).
+     */
+    fun start(pattern: FlashPattern, level: Int, repeat: Boolean = true, onStep: (FlashPattern.Step) -> Unit = {}) {
         stop()
         job = scope.launch {
             _running.value = true
@@ -56,7 +59,7 @@ class PatternRunner @Inject constructor(
                     (if (prefersCameraSession && !camera) " (Samsung sin permiso de cámara)" else "")
             )
             try {
-                if (camera) playWithCamera(pattern, level, onStep) else playWithTorch(pattern, level, onStep)
+                if (camera) playWithCamera(pattern, level, repeat, onStep) else playWithTorch(pattern, level, repeat, onStep)
             } finally {
                 _running.value = false
                 torch.note("■ Patrón parado")
@@ -69,12 +72,12 @@ class PatternRunner @Inject constructor(
         job = null
     }
 
-    private suspend fun playWithTorch(pattern: FlashPattern, level: Int, onStep: (FlashPattern.Step) -> Unit) {
+    private suspend fun playWithTorch(pattern: FlashPattern, level: Int, repeat: Boolean, onStep: (FlashPattern.Step) -> Unit) {
         if (torch.state.value.isOn) torch.off()
-        PatternPlayer.play(pattern, repeat = true, onStep = onStep) { on -> if (on) torch.on(level) else torch.off() }
+        PatternPlayer.play(pattern, repeat = repeat, onStep = onStep) { on -> if (on) torch.on(level) else torch.off() }
     }
 
-    private suspend fun playWithCamera(pattern: FlashPattern, level: Int, onStep: (FlashPattern.Step) -> Unit) {
+    private suspend fun playWithCamera(pattern: FlashPattern, level: Int, repeat: Boolean, onStep: (FlashPattern.Step) -> Unit) {
         if (torch.state.value.isOn) torch.off()
         val cam = CameraSessionFlash(context) { torch.note(it) }
         val opened = try {
@@ -88,9 +91,9 @@ class PatternRunner @Inject constructor(
             cam.close()
             false
         }
-        if (!opened) return playWithTorch(pattern, level, onStep)
+        if (!opened) return playWithTorch(pattern, level, repeat, onStep)
         try {
-            PatternPlayer.play(pattern, repeat = true, onStep = onStep) { on ->
+            PatternPlayer.play(pattern, repeat = repeat, onStep = onStep) { on ->
                 cam.set(on)
                 torch.note(if (on) "Cámara: flash encendido" else "Cámara: flash apagado")
             }

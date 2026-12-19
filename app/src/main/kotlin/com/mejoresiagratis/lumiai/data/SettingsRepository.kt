@@ -42,7 +42,22 @@ data class Settings(
     val strobeSource: Int = 0,
     /** Ya se mostró y aceptó el aviso de fotosensibilidad del estrobo. */
     val strobeWarned: Boolean = false,
+    /** Morse: último mensaje escrito. */
+    val morseText: String = "SOS",
+    /** Morse: velocidad en palabras por minuto, [MORSE_WPM_MIN]..[MORSE_WPM_MAX]. */
+    val morseWpm: Int = 10,
+    /** Morse: repetir el mensaje en bucle. */
+    val morseRepeat: Boolean = true,
+    /** Morse: 0 = LED, 1 = pantalla, 2 = ambos. */
+    val morseSource: Int = 0,
 )
+
+/** Velocidades del Morse en palabras por minuto (PARIS): de principiante a operador rápido. */
+const val MORSE_WPM_MIN = 5
+const val MORSE_WPM_MAX = 25
+
+/** Longitud máxima del mensaje Morse. */
+const val MORSE_MAX_CHARS = 60
 
 /** Minutos de apagado automático de Pantalla; 0 = nunca. */
 val SCREEN_TIMERS_MIN = listOf(0, 5, 15, 30)
@@ -76,6 +91,10 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
     private val kStrobeDuty = intPreferencesKey("strobe_duty")
     private val kStrobeSource = intPreferencesKey("strobe_source")
     private val kStrobeWarned = booleanPreferencesKey("strobe_warned")
+    private val kMorseText = stringPreferencesKey("morse_text")
+    private val kMorseWpm = intPreferencesKey("morse_wpm")
+    private val kMorseRepeat = booleanPreferencesKey("morse_repeat")
+    private val kMorseSource = intPreferencesKey("morse_source")
 
     val settings: Flow<Settings> = store.data.map { p ->
         Settings(
@@ -94,6 +113,10 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
             strobeDuty = (p[kStrobeDuty] ?: 1).coerceIn(0, STROBE_DUTIES.lastIndex),
             strobeSource = (p[kStrobeSource] ?: 0).coerceIn(0, 2),
             strobeWarned = p[kStrobeWarned] ?: false,
+            morseText = (p[kMorseText] ?: "SOS").take(MORSE_MAX_CHARS),
+            morseWpm = (p[kMorseWpm] ?: 10).coerceIn(MORSE_WPM_MIN, MORSE_WPM_MAX),
+            morseRepeat = p[kMorseRepeat] ?: true,
+            morseSource = (p[kMorseSource] ?: 0).coerceIn(0, 2),
         )
     }
 
@@ -118,4 +141,10 @@ class SettingsRepository @Inject constructor(private val store: DataStore<Prefer
         it[kStrobeSource] = source.coerceIn(0, 2)
     }
     suspend fun setStrobeWarned() = store.edit { it[kStrobeWarned] = true }
+    suspend fun setMorse(text: String, wpm: Int, repeat: Boolean, source: Int) = store.edit {
+        it[kMorseText] = text.take(MORSE_MAX_CHARS)
+        it[kMorseWpm] = wpm.coerceIn(MORSE_WPM_MIN, MORSE_WPM_MAX)
+        it[kMorseRepeat] = repeat
+        it[kMorseSource] = source.coerceIn(0, 2)
+    }
 }

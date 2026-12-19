@@ -1,6 +1,6 @@
 # HANDOFF — estado vivo de LumiAI v2
 
-Última actualización: 19-dic-2026 12:00 (Madrid) · Por: Claude (arreglo del cierre al arrancar, 2.0.1)
+Última actualización: 19-dic-2026 13:30 (Madrid) · Por: Claude (roadmap 1.2: modo Morse, versión 2.1.0)
 Lee esto entero antes de tocar nada. Después, `AGENTS.md`.
 
 ## En una frase
@@ -60,9 +60,18 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 - Recuentos (estrobo Hz, minutos, vídeos/anuncios de la tanda) pasados a `<plurals>`.
 - `ConnectedChoice` reduce la letra hasta 11 sp antes de cortar con elipsis (pantallas de 360 dp).
 
+## Roadmap 1.2: Morse (19-dic-2026, versionName 2.1.0)
+- **Modo Morse (Pro)** en `ui/morse/MorseScreen.kt`: mensaje (máx. 60 caracteres), vista previa ·/— al escribir, velocidad 5–25 ppm (estándar PARIS, unidad = 1200/ppm ms), fuente Flash/Pantalla/Ambos y "Repetir el mensaje" (sin repetir se emite una vez y se para solo). Opciones guardadas en DataStore. Etiqueta "Nuevo" en la principal.
+- Codificador puro en `core:torch/MorseCode.kt` (ITU + letras con tilde + cirílico ruso; lo que no tiene código se salta y se avisa), con tests (`MorseCodeTest`: "SOS" en Morse = patrón SOS, PARIS = 50 unidades).
+- `PatternRunner.start` y `PatternViewModel.start` aceptan `repeat` (antes siempre en bucle). Patrones en Samsung siguen por sesión de cámara (ADR-002).
+- `Route` marca los modos Pro (`Route.pro`): el candado y el intersticial al volver valen para Estrobo y Morse sin listas aparte.
+- **Ajustes muestra la versión real** leída del paquete instalado: `versionName (versionCode)`, p. ej. "Versión 2.1.0 (508050)"; en el lab, "2.1.0-lab (N)".
+- Prueba guiada 1.2: solo pasos nuevos o de Samsung (A1, A5, A14 Morse medido, M10 sin parpadeo, A11, A13, M8, M11 Morse, M12 versión). Los ya verdes siguen en el código, filtrados por `CURRENT_STEPS`.
+- Notas de versión para Play (en/es): `docs/play/release-notes.md`.
+
 ## Siguiente paso
-1. **Propietario:** probar en el S26 el apagado automático (5 min) y el estrobo con el APK corregido. Decidir: estado de comerciante en Play, sustituir la política publicada (es la de v1) y subir `app-ads.txt`.
-2. **Agente Android:** roadmap 1.2 (Morse) según `docs/PLAN.md` §6.
+1. **Propietario:** probar el APK lab 1.2 con la prueba guiada y subir el AAB 2.1.0 a prueba cerrada cuando termine la revisión de la 2.0.1. Pendiente: sustituir la política publicada (es la de v1) si no está hecho.
+2. **Agente Android:** roadmap 1.3 (Baliza) según `docs/PLAN.md` §6.
 
 ## Bloqueos / pendientes del propietario
 - Tipo de cuenta de Play (personal/empresa) y dominio para privacidad y `app-ads.txt`.

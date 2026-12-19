@@ -84,7 +84,7 @@ fun LabScreen(onBack: () -> Unit, onGuided: () -> Unit, vm: LabViewModel = hiltV
                 TextButton(onClick = { vm.stop(); onBack() }) { Text("← Laboratorio Samsung", fontWeight = FontWeight.Bold) }
             }
             Button(onClick = { vm.stop(); onGuided() }, modifier = Modifier.fillMaxWidth()) {
-                Text("▶ Prueba guiada 1.0 (automática + Sí/No, informe descargable)")
+                Text("▶ Prueba guiada 1.2 (automática + Sí/No, informe descargable)")
             }
             Text(
                 "Estado: " + (if (state.isOn) "encendida" else "apagada") +

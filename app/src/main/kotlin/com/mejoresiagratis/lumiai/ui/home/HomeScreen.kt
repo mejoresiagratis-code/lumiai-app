@@ -57,13 +57,15 @@ private data class ModeCard(
     val pro: Boolean,
     /** null = aún no disponible (llega en una actualización, docs/PLAN.md §6). */
     val route: Route? = null,
+    /** Modo de la última actualización: lleva la etiqueta "Nuevo" (docs/MODOS.md). */
+    val isNew: Boolean = false,
 )
 
 private val modes = listOf(
     ModeCard(4, .18f, R.string.mode_screen, R.string.mode_screen_desc, false, Route.SCREEN),
     ModeCard(3, .20f, R.string.mode_sos, R.string.mode_sos_desc, false, Route.SOS),
     ModeCard(12, .10f, R.string.mode_strobe, R.string.mode_strobe_desc, true, Route.STROBE),
-    ModeCard(6, .14f, R.string.mode_morse, R.string.mode_morse_desc, true),
+    ModeCard(6, .14f, R.string.mode_morse, R.string.mode_morse_desc, true, Route.MORSE, isNew = true),
     ModeCard(5, .22f, R.string.mode_beacon, R.string.mode_beacon_desc, true),
     ModeCard(2, .12f, R.string.mode_led, R.string.mode_led_desc, true),
     ModeCard(10, .08f, R.string.mode_music, R.string.mode_music_desc, true),
@@ -210,13 +212,8 @@ private fun ModeRow(card: ModeCard, locked: Boolean, onOpen: (Route) -> Unit) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(card.title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    if (card.pro) {
-                        Spacer(Modifier.width(6.dp))
-                        Surface(color = cs.tertiary, contentColor = cs.onTertiary, shape = RoundedCornerShape(6.dp)) {
-                            Text(stringResource(R.string.pro), style = MaterialTheme.typography.labelSmall,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp))
-                        }
-                    }
+                    if (card.pro) Badge(stringResource(R.string.pro), cs.tertiary, cs.onTertiary)
+                    if (card.isNew) Badge(stringResource(R.string.badge_new), cs.primary, cs.onPrimary)
                 }
                 Text(stringResource(card.desc), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             }
@@ -230,6 +227,14 @@ private fun ModeRow(card: ModeCard, locked: Boolean, onOpen: (Route) -> Unit) {
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun Badge(text: String, color: androidx.compose.ui.graphics.Color, content: androidx.compose.ui.graphics.Color) {
+    Spacer(Modifier.width(6.dp))
+    Surface(color = color, contentColor = content, shape = RoundedCornerShape(6.dp)) {
+        Text(text, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp))
     }
 }
 

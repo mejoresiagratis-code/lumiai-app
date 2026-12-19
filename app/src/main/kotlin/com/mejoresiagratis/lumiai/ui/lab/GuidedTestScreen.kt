@@ -59,7 +59,7 @@ fun GuidedTestScreen(onBack: () -> Unit, onOpen: (Route) -> Unit, vm: GuidedTest
     Surface(color = cs.background, modifier = Modifier.fillMaxSize()) {
         Column(Modifier.systemBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row {
-                TextButton(onClick = onBack) { Text("← Prueba guiada 1.0", fontWeight = FontWeight.Bold) }
+                TextButton(onClick = onBack) { Text("← Prueba guiada 1.2", fontWeight = FontWeight.Bold) }
             }
             when {
                 !st.running && !st.finished -> {
