@@ -94,6 +94,10 @@ android {
         }
     }
 
+    // El CI pasa -PndkVersion con el NDK que trae el runner para extraer los símbolos nativos.
+    // Sin él (p. ej. en el PC) el AAB se genera igual, solo que sin símbolos.
+    providers.gradleProperty("ndkVersion").orNull?.let { ndkVersion = it }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

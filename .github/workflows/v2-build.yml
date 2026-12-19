@@ -112,7 +112,9 @@ jobs:
             exit 0
           fi
           set -o pipefail
-          ./gradlew :app:bundleRelease --stacktrace 2>&1 | tee bundle.log
+          NDK=$(basename "${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}")
+          echo "::notice::NDK para los símbolos: $NDK"
+          ./gradlew :app:bundleRelease -PndkVersion="$NDK" --stacktrace 2>&1 | tee bundle.log
           grep -iE 'ndk|strip|debug symbol|native debug' bundle.log | sort -u | head -20 | sed 's/^/::notice::gradle: /' || true
           echo "built=true" >> "$GITHUB_OUTPUT"
 
