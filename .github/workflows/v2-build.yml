@@ -39,6 +39,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/v2' }}
+      # Los runners tienen 16 GB: más memoria para el daemon (R8 corre dentro) que los 3 GB del repo.
+      # ~/.gradle/gradle.properties manda sobre el gradle.properties del proyecto.
+      - name: Gradle memory for CI
+        run: echo 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' >> ~/.gradle/gradle.properties
 
       - name: Debug APK
         if: env.FULL != 'true'
@@ -77,6 +81,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/v2' }}
+      # Los runners tienen 16 GB: más memoria para el daemon (R8 corre dentro) que los 3 GB del repo.
+      # ~/.gradle/gradle.properties manda sobre el gradle.properties del proyecto.
+      - name: Gradle memory for CI
+        run: echo 'org.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8' >> ~/.gradle/gradle.properties
 
       # Modo rápido: solo R8 sobre la release (genera mapping.txt), sin empaquetar ni firmar.
       # Sin secretos, la release usa la firma de debug, así que no hacen falta aquí.
