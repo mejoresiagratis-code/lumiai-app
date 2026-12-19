@@ -29,6 +29,7 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 
 ## CI
 - Workflow `.github/workflows/v2-build.yml` ("LumiAI v2 build"): push a `v2` → tests + lint + APK `lumiai-v2-lab-N` + AAB firmado `lumiai-v2-release-aab-N` (secretos de firma de v1, funcionan).
+- Modo rápido en PRs (arreglos): solo APK lab y guarda de R8 (`minifyReleaseWithR8` + comprobación de `WorkDatabase_Impl.<init>()`), en dos trabajos en paralelo; sin tests, lint ni AAB firmado. Modo completo (tests + lint + APK + AAB firmado + guarda R8) en push a `v2` o lanzando el workflow a mano ("Run workflow") sobre cualquier rama.
 - No se puede compilar en el contenedor de Claude (dl.google.com bloqueado): **toda verificación es por CI**. Mirar runs con `gh api repos/mejoresiagratis-code/lumiai-app/actions/runs?branch=v2`.
 - Último verde: run 50477904148 (PR 16, arreglo R8). El CI también comprueba en `mapping.txt` que R8 no quita `WorkDatabase_Impl.<init>()`.
 - `versionName` se sube a mano en `app/build.gradle.kts` en cada versión que va a Play (el `versionCode` sube solo). Es lo que ven los testers y Ajustes.
