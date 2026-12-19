@@ -22,12 +22,13 @@ import com.mejoresiagratis.lumiai.ui.lab.LabScreen
 import com.mejoresiagratis.lumiai.ui.screen.ScreenLightScreen
 import com.mejoresiagratis.lumiai.ui.sos.SosScreen
 import com.mejoresiagratis.lumiai.ui.strobe.StrobeScreen
+import com.mejoresiagratis.lumiai.ui.morse.MorseScreen
 import com.mejoresiagratis.lumiai.ui.pro.ProScreen
 import com.mejoresiagratis.lumiai.ui.settings.SettingsScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 /** Rutas de la app. Con pocas vistas basta este enum; Navigation 3 si crece (ADR-003 pendiente). */
-enum class Route { HOME, SETTINGS, LAB, SCREEN, SOS, STROBE, PRO, GUIDED }
+enum class Route(val pro: Boolean = false) { HOME, SETTINGS, LAB, SCREEN, SOS, STROBE(pro = true), MORSE(pro = true), PRO, GUIDED }
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -69,10 +70,10 @@ class MainActivity : ComponentActivity() {
             fun goHome(from: Route) {
                 if (guidedReturn) { guidedReturn = false; route = Route.GUIDED; return }
                 route = Route.HOME
-                if (from == Route.SETTINGS || from == Route.STROBE) vm.ads.maybeShowInterstitial(this@MainActivity)
+                if (from == Route.SETTINGS || from.pro) vm.ads.maybeShowInterstitial(this@MainActivity)
             }
             fun open(r: Route) {
-                route = if (r == Route.STROBE && !ent.proModes) Route.PRO else r
+                route = if (r.pro && !ent.proModes) Route.PRO else r
             }
             LaunchedEffect(shortcutRoute) { shortcutRoute?.let { route = it; shortcutRoute = null } }
             BackHandler(enabled = route != Route.HOME) { goHome(route) }
@@ -91,6 +92,14 @@ class MainActivity : ComponentActivity() {
                             tempLeftMs = if (ent.lifetime) 0 else ent.tempLeftMs,
                             showBanner = banners,
                             onBack = { goHome(Route.STROBE) },
+                            onLocked = { route = Route.PRO },
+                        )
+                        Route.MORSE -> MorseScreen(
+                            vm,
+                            proModes = ent.proModes,
+                            tempLeftMs = if (ent.lifetime) 0 else ent.tempLeftMs,
+                            showBanner = banners,
+                            onBack = { goHome(Route.MORSE) },
                             onLocked = { route = Route.PRO },
                         )
                         Route.PRO -> ProScreen(onBack = { goHome(route) })

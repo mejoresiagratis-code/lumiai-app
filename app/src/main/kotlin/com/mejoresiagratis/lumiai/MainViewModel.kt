@@ -67,6 +67,10 @@ class MainViewModel @Inject constructor(
         viewModelScope.launch { repo.setStrobe(hz, duty, source) }
     }
 
+    fun setMorse(text: String, wpm: Int, repeat: Boolean, source: Int) {
+        viewModelScope.launch { repo.setMorse(text, wpm, repeat, source) }
+    }
+
     fun setStrobeWarned() {
         viewModelScope.launch { repo.setStrobeWarned() }
     }

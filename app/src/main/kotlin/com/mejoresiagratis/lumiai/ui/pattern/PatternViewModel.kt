@@ -60,8 +60,9 @@ class PatternViewModel @Inject constructor(
         viewModelScope.launch { repo.setSos(source, speed, vibrate) }
     }
 
-    /** Reproduce [pattern] en bucle por la fuente elegida ([LightSource]). */
-    fun start(pattern: FlashPattern, source: Int, vibrate: Boolean, level: Int) {
+    /** Reproduce [pattern] por la fuente elegida ([LightSource]); en bucle si [repeat], si no una vez. */
+    fun start(pattern: FlashPattern, source: Int, vibrate: Boolean, level: Int, repeat: Boolean = true) {
+        if (pattern.steps.isEmpty()) return
         stop()
         vibrateLogged = false
         val onStep: (FlashPattern.Step) -> Unit = { step ->
@@ -72,14 +73,14 @@ class PatternViewModel @Inject constructor(
             screenJob = viewModelScope.launch {
                 screenRunning.value = true
                 try {
-                    PatternPlayer.play(pattern, repeat = true, onStep = onStep) { }
+                    PatternPlayer.play(pattern, repeat = repeat, onStep = onStep) { }
                 } finally {
                     screenRunning.value = false
                     _lit.value = false
                 }
             }
         } else {
-            runner.start(pattern, level, onStep)
+            runner.start(pattern, level, repeat, onStep)
         }
     }
 

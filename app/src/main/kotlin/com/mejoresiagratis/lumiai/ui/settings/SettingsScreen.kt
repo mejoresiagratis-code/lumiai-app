@@ -1,6 +1,10 @@
 package com.mejoresiagratis.lumiai.ui.settings
 
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import androidx.compose.runtime.remember
+import androidx.core.content.pm.PackageInfoCompat
 import android.net.Uri
 import android.os.Build
 import androidx.compose.foundation.background
@@ -143,7 +147,7 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onPro: () -> Unit) {
                         }) { Text(stringResource(R.string.privacy_policy)) }
                     }
                     Text(
-                        stringResource(R.string.version_label, BuildConfig.VERSION_NAME),
+                        stringResource(R.string.version_label, remember(context) { installedVersion(context) }),
                         style = MaterialTheme.typography.bodySmall,
                         color = cs.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 12.dp),
@@ -153,6 +157,20 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onPro: () -> Unit) {
         }
     }
 }
+
+/**
+ * Versión real de la app instalada, leída del sistema (versionName y versionCode con los que se
+ * compiló este paquete), p. ej. "2.1.0 (507990)". Si el sistema no responde, la de BuildConfig.
+ */
+internal fun installedVersion(context: Context): String = runCatching {
+    val pm = context.packageManager
+    val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        pm.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0))
+    } else {
+        @Suppress("DEPRECATION") pm.getPackageInfo(context.packageName, 0)
+    }
+    "${info.versionName} (${PackageInfoCompat.getLongVersionCode(info)})"
+}.getOrElse { "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})" }
 
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {

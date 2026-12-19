@@ -135,4 +135,15 @@
     <plurals name="pro_disclose_body">
         <item quantity="other">%1$d iklan video akan diputar berturut-turut. Setelah selesai, kamu mendapat mode Pro selama %2$d menit.</item>
     </plurals>
+    <string name="badge_new">Baru</string>
+    <string name="morse_message">Pesan</string>
+    <string name="morse_message_hint">Tulis pesanmu</string>
+    <string name="morse_preview">Pratinjau</string>
+    <string name="morse_skipped">Karakter tanpa kode Morse dilewati.</string>
+    <string name="morse_repeat">Ulangi pesan</string>
+    <string name="morse_empty">Tulis pesan</string>
+    <string name="morse_wpm_short">%1$d KPM</string>
+    <plurals name="morse_speed">
+        <item quantity="other">Kecepatan · %1$d kata per menit</item>
+    </plurals>
 </resources>

@@ -12,6 +12,7 @@ import com.mejoresiagratis.lumiai.Route
 import com.mejoresiagratis.lumiai.ads.AdsManager
 import com.mejoresiagratis.lumiai.core.torch.FlashPattern
 import com.mejoresiagratis.lumiai.core.torch.LevelScale
+import com.mejoresiagratis.lumiai.core.torch.MorseCode
 import com.mejoresiagratis.lumiai.core.torch.PatternRunner
 import com.mejoresiagratis.lumiai.core.torch.TorchController
 import com.mejoresiagratis.lumiai.core.torch.TorchEvent
@@ -45,7 +46,7 @@ data class GuidedState(
 )
 
 /**
- * Prueba guiada de la 1.0 (solo APK de laboratorio). Ejecuta solos los pasos medibles y pregunta Sí/No
+ * Prueba guiada (1.2; solo APK de laboratorio). Ejecuta solos los pasos medibles y pregunta Sí/No
  * en los que hace falta mirar el móvil. Al acabar genera un informe con resultados + registro completo.
  */
 @HiltViewModel
@@ -69,12 +70,16 @@ class GuidedTestViewModel @Inject constructor(
         viewModelScope.launch { torch.events.collect { e -> synchronized(events) { events += e } } }
     }
 
-    val steps: List<GuidedStep> = buildSteps()
+    /**
+     * Pasos de esta versión (1.2, Morse). Los que ya dieron verde en el S26 con la 1.0/1.1 y no cambian
+     * se retiran (petición del propietario, 18-dic); siguen en [buildSteps] por si hay que volver a pasarlos.
+     */
+    val steps: List<GuidedStep> = buildSteps().filter { it.id in CURRENT_STEPS }
 
     fun start() {
         job?.cancel()
         startedAt = System.currentTimeMillis()
-        torch.note("══ Prueba guiada 1.0: inicio ══")
+        torch.note("══ Prueba guiada 1.2: inicio ══")
         _state.value = GuidedState(running = true)
         runCurrent()
     }
@@ -115,7 +120,7 @@ class GuidedTestViewModel @Inject constructor(
     private fun next() {
         val i = _state.value.index + 1
         if (i >= steps.size) {
-            torch.note("══ Prueba guiada 1.0: fin ══")
+            torch.note("══ Prueba guiada 1.2: fin ══")
             _state.update { it.copy(index = i, running = false, finished = true) }
         } else {
             _state.update { it.copy(index = i) }
@@ -284,6 +289,14 @@ class GuidedTestViewModel @Inject constructor(
             StepResult(Verdict.INFO, "paraSiempre=${e.lifetime} · temporal=${e.tempLeftMs / 1000} s · vídeos de la tanda=${e.batchDone}")
         }),
         GuidedStep("M8", "Tanda de 3 vídeos", "Pulsa Ir: en Pro toca \"Ver 3 vídeos\" y deja que terminen sin tocar nada. Vuelve con Atrás. ¿Se desbloqueó con cuenta atrás de 5:00?", goTo = Route.PRO),
+        GuidedStep("A14", "Morse \"SOS LUMI\" medido (8 s)", "Mira la notificación de Samsung mientras el LED emite Morse a 15 ppm…", auto = {
+            measurePattern(MorseCode.pattern("SOS LUMI", MorseCode.unitMs(15)), 8_000)
+        }),
+        GuidedStep("M10", "Morse sin parpadeo de Samsung", "Durante el Morse, ¿la notificación/tarjeta de linterna de Samsung parpadeó?", expectYes = false),
+        GuidedStep("M11", "Modo Morse con Pro",
+            "Pulsa Ir. Escribe \"Hola\", mira la vista previa (···· ——— ·—·· ·—), desactiva Repetir y pulsa Empezar con Flash, luego con Pantalla. ¿Se emite una vez y se para solo, y Repetir lo deja en bucle?",
+            goTo = Route.MORSE),
+        GuidedStep("M12", "Versión en Ajustes", "Pulsa Ir y baja hasta Privacidad. ¿Pone \"Versión 2.1.0-lab (número)\" con el mismo número que el nombre del APK lab?", goTo = Route.SETTINGS),
         GuidedStep("M9", "Estrobo con Pro", "Pulsa Ir y prueba Estrobo (flash y pantalla). ¿Funciona y se ve el tiempo que queda?", goTo = Route.STROBE),
     )
 
@@ -340,3 +353,6 @@ class GuidedTestViewModel @Inject constructor(
         runner.stop()
     }
 }
+
+/** Pasos activos en la prueba guiada de la 1.2: hardware, permiso, Morse nuevo, versión y la tanda para abrirlo. */
+private val CURRENT_STEPS = setOf("A1", "A5", "A14", "M10", "A11", "A13", "M8", "M11", "M12")

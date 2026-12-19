@@ -147,4 +147,17 @@
         <item quantity="many">Verranno riprodotti %1$d annunci video di fila. Al termine avrai le modalità Pro per %2$d minuti.</item>
         <item quantity="other">Verranno riprodotti %1$d annunci video di fila. Al termine avrai le modalità Pro per %2$d minuti.</item>
     </plurals>
+    <string name="badge_new">Nuovo</string>
+    <string name="morse_message">Messaggio</string>
+    <string name="morse_message_hint">Scrivi il tuo messaggio</string>
+    <string name="morse_preview">Anteprima</string>
+    <string name="morse_skipped">I caratteri senza codice Morse vengono saltati.</string>
+    <string name="morse_repeat">Ripeti il messaggio</string>
+    <string name="morse_empty">Scrivi un messaggio</string>
+    <string name="morse_wpm_short">%1$d PPM</string>
+    <plurals name="morse_speed">
+        <item quantity="one">Velocità · %1$d parola al minuto</item>
+        <item quantity="many">Velocità · %1$d parole al minuto</item>
+        <item quantity="other">Velocità · %1$d parole al minuto</item>
+    </plurals>
 </resources>
