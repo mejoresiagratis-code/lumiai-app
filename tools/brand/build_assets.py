@@ -236,7 +236,8 @@ page("widget_preview", f"""<div style="width:180px;height:180px;border-radius:48
 
 
 # ================================================================ idiomas
-# Cada idioma = tools/brand/i18n/<código>.json (textos de marketing) + strings.xml de la app (textos de la interfaz).
+# Cada idioma = tools/brand/i18n/<código>.json (textos de marketing) + strings.xml de la app (textos de la interfaz,
+# app/src/main/res/values-<android_qualifier>/). La app es la única fuente de los textos de interfaz.
 import re
 import xml.etree.ElementTree as ET
 
@@ -244,23 +245,57 @@ I18N = os.path.join(os.path.dirname(__file__), "i18n")
 
 
 def load_strings(qualifier):
-    """strings.xml del idioma, con el inglés (values/) como respaldo."""
+    """strings.xml del idioma, con el inglés (values/) y el idioma base (values-es para b+es+419) como respaldo.
+    Los <plurals> se guardan como dict {cantidad: texto}; S() elige la forma."""
+    chain = [""]
+    if qualifier:
+        if qualifier.startswith("b+"):
+            chain.append(qualifier.split("+")[1])
+        chain.append(qualifier)
     out = {}
-    for q in ["", qualifier] if qualifier else [""]:
+    for q in chain:
         p = os.path.join(RES, "values" + ("-" + q if q else ""), "strings.xml")
         if os.path.exists(p):
-            for e in ET.parse(p).getroot().iter("string"):
-                out[e.get("name")] = (e.text or "").replace("\\'", "'").replace('\\"', '"')
+            root = ET.parse(p).getroot()
+            for e in root.iter("string"):
+                out[e.get("name")] = _unescape(e.text or "")
+            for e in root.iter("plurals"):
+                out[e.get("name")] = {i.get("quantity"): _unescape(i.text or "") for i in e.iter("item")}
     return out
+
+
+def _unescape(s):
+    return s.replace("\\'", "'").replace('\\"', '"')
+
+
+def plural_form(lang, n):
+    """Reglas CLDR de enteros para los idiomas de la app."""
+    if lang == "ru":
+        if n % 10 == 1 and n % 100 != 11:
+            return "one"
+        if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
+            return "few"
+        return "many"
+    if lang in ("in", "id"):
+        return "other"
+    if lang in ("fr", "hi", "pt"):
+        return "one" if n in (0, 1) else "other"
+    return "one" if n == 1 else "other"
 
 
 STR = {}
 LOC = "es"
+QUAL = "es"
 
 
-def S(name, *args):
-    """Texto de la interfaz; convierte %1$d / %1$s / %% de Android."""
+def S(name, *args, qty=None):
+    """Texto de la interfaz; convierte %1$d / %1$s / %% de Android. En plurales la forma sale de qty
+    (por defecto, el primer argumento)."""
     s = STR[name]
+    if isinstance(s, dict):
+        n = qty if qty is not None else args[0]
+        lang = QUAL.split("+")[1] if QUAL.startswith("b+") else QUAL.split("-")[0]
+        s = s.get(plural_form(lang, n), s["other"])
     for i, a in enumerate(args, 1):
         s = re.sub(rf"%{i}\$[ds]", str(a), s)
     return s.replace("%%", "%")
@@ -377,11 +412,11 @@ def shot(n, title, sub, screen_html, bg_css, cap_color=ON_BG, extra="", scale=1.
 
 
 def build_locale(loc):
-    global STR, LOC
+    global STR, LOC, QUAL
     LOC = loc
     cfg = json.load(open(os.path.join(I18N, loc + ".json"), encoding="utf-8"))
+    QUAL = cfg["android_qualifier"] or "en"
     STR = load_strings(cfg["android_qualifier"])
-    STR.update(cfg.get("ui", {}))  # traducciones propias mientras la app no tenga ese idioma
     C = cfg["shots"]
     out = f"docs/play/assets/{loc}"
     names = {"torch": S("torch"), "screen": S("mode_screen"), "sos": S("mode_sos"), "strobe": S("mode_strobe")}
@@ -505,7 +540,7 @@ p{{font-size:32px;color:{AMBER_LIGHT};font-weight:500;line-height:1.15}}
     scr7 = f'''<div class="scr" style="background:{BG}">{status_bar(ON_BG)}{header(S("pro_title"), t)}
  <div style="display:flex;justify-content:center;margin:12px 0 18px">{blob_svg(8, TERTIARY, 130, "pro", "#fff")}</div>
  {section(S("pro_lifetime_title"), f'<p style="color:{ON_BG};font-size:15px;line-height:1.4;margin-bottom:12px">{S("pro_lifetime_body")}</p><div class="btn" style="background:{AMBER};color:{ON_AMBER}">{S("pro_buy", cfg["price"]) if cfg.get("price") else cfg["buy_plain"]}</div><div style="text-align:center;color:{AMBER};font-size:14px;font-weight:600;margin-top:10px">{S("pro_restore")}</div>', t)}
- {section(S("pro_temp_title", 5), f'<p style="color:{ON_BG};font-size:15px;line-height:1.4;margin-bottom:12px">{S("pro_temp_body", 3, 5)}</p><div class="btn" style="background:{SURF_HIGHEST};color:{AMBER_LIGHT}">{S("pro_batch_start", 3)}</div>', t)}
+ {section(S("pro_temp_title", 5), f'<p style="color:{ON_BG};font-size:15px;line-height:1.4;margin-bottom:12px">{S("pro_temp_body", 3, 5, qty=5)}</p><div class="btn" style="background:{SURF_HIGHEST};color:{AMBER_LIGHT}">{S("pro_batch_start", 3)}</div>', t)}
 </div>'''
     shot("07", *C["07"], scr7, DARK_BG)
 

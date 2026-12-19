@@ -86,24 +86,18 @@
     <string name="pro_lifetime_body">Every Pro mode, every theme color and no ads, forever. One payment.</string>
     <string name="pro_buy">Buy for %1$s</string>
     <string name="pro_restore">Restore purchase</string>
-    <string name="pro_temp_title">Try Pro for %1$d minutes</string>
-    <string name="pro_temp_body">Watch %1$d videos in a row with a single tap and unlock Pro modes for %2$d minutes. Ads keep showing.</string>
     <string name="pro_temp_left">Pro active · %1$s left</string>
     <string name="pro_batch_progress">Videos watched: %1$d of %2$d</string>
     <string name="pro_batch_playing">Video %1$d of %2$d…</string>
-    <string name="pro_batch_start">Watch %1$d videos</string>
     <string name="pro_batch_unlocked">Pro modes unlocked!</string>
     <string name="pro_batch_unavailable">No videos available right now. What you already watched is saved; try again later.</string>
     <string name="pro_note_ads">Pro forever removes banners, interstitials and videos. Unlocking with videos only opens Pro modes.</string>
-    <string name="pro_disclose_title">You will watch %1$d ads</string>
-    <string name="pro_disclose_body">%1$d video ads will play in a row. When they finish you get Pro modes for %2$d minutes.</string>
     <string name="pro_disclose_go">Start</string>
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>
     <string name="pro_buy_ok">You now have Pro forever!</string>
     <string name="pro_buy_pending">Your payment is pending. Pro turns on when Google Play confirms it.</string>
     <string name="pro_buy_error">The purchase could not be completed. Please try again.</string>
-    <string name="strobe_frequency">Frequency · %1$d flashes per second</string>
     <string name="strobe_warning">Warning: flashing lights can affect people with photosensitive epilepsy.</string>
     <string name="accent_pro_note">Amber and Dynamic are free. The other colors come with Pro forever.</string>
     <string name="privacy">Privacy</string>
@@ -123,4 +117,34 @@
     <string name="strobe_flash_long">Long</string>
     <string name="strobe_warning_title">Photosensitivity warning</string>
     <string name="strobe_warning_ok">I understand</string>
+    <!-- count = flashes per second -->
+    <plurals name="strobe_frequency">
+        <item quantity="one">Frequency · %1$d flash per second</item>
+        <item quantity="other">Frequency · %1$d flashes per second</item>
+    </plurals>
+    <!-- count = minutes -->
+    <plurals name="pro_temp_title">
+        <item quantity="one">Try Pro for %1$d minute</item>
+        <item quantity="other">Try Pro for %1$d minutes</item>
+    </plurals>
+    <!-- count = minutes (%2$d); %1$d = videos in the batch (always 3) -->
+    <plurals name="pro_temp_body">
+        <item quantity="one">Watch %1$d videos in a row with a single tap and unlock Pro modes for %2$d minute. Ads keep showing.</item>
+        <item quantity="other">Watch %1$d videos in a row with a single tap and unlock Pro modes for %2$d minutes. Ads keep showing.</item>
+    </plurals>
+    <!-- count = videos left -->
+    <plurals name="pro_batch_start">
+        <item quantity="one">Watch %1$d video</item>
+        <item quantity="other">Watch %1$d videos</item>
+    </plurals>
+    <!-- count = videos left -->
+    <plurals name="pro_disclose_title">
+        <item quantity="one">You will watch %1$d ad</item>
+        <item quantity="other">You will watch %1$d ads</item>
+    </plurals>
+    <!-- count = videos left (%1$d); %2$d = minutes (always 5) -->
+    <plurals name="pro_disclose_body">
+        <item quantity="one">%1$d video ad will play. When it finishes you get Pro modes for %2$d minutes.</item>
+        <item quantity="other">%1$d video ads will play in a row. When they finish you get Pro modes for %2$d minutes.</item>
+    </plurals>
 </resources>

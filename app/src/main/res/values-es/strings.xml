@@ -86,24 +86,18 @@
     <string name="pro_lifetime_body">Todos los modos Pro, todos los colores de tema y ningún anuncio, para siempre. Un solo pago.</string>
     <string name="pro_buy">Comprar por %1$s</string>
     <string name="pro_restore">Restaurar compra</string>
-    <string name="pro_temp_title">Probar Pro %1$d minutos</string>
-    <string name="pro_temp_body">Mira %1$d vídeos seguidos con un solo toque y desbloquea los modos Pro durante %2$d minutos. Los anuncios siguen apareciendo.</string>
     <string name="pro_temp_left">Pro activo · quedan %1$s</string>
     <string name="pro_batch_progress">Vídeos vistos: %1$d de %2$d</string>
     <string name="pro_batch_playing">Vídeo %1$d de %2$d…</string>
-    <string name="pro_batch_start">Ver %1$d vídeos</string>
     <string name="pro_batch_unlocked">¡Modos Pro desbloqueados!</string>
     <string name="pro_batch_unavailable">Ahora no hay vídeos disponibles. Lo que ya has visto se guarda; prueba en un rato.</string>
     <string name="pro_note_ads">Pro para siempre quita banners, intersticiales y vídeos. El desbloqueo con vídeos solo abre los modos Pro.</string>
-    <string name="pro_disclose_title">Vas a ver %1$d anuncios</string>
-    <string name="pro_disclose_body">Se reproducirán %1$d anuncios de vídeo seguidos. Al terminarlos tendrás los modos Pro durante %2$d minutos.</string>
     <string name="pro_disclose_go">Empezar</string>
     <string name="cancel">Cancelar</string>
     <string name="ok">Aceptar</string>
     <string name="pro_buy_ok">¡Ya tienes Pro para siempre!</string>
     <string name="pro_buy_pending">Tu pago está pendiente. Pro se activará cuando Google Play lo confirme.</string>
     <string name="pro_buy_error">No se pudo completar la compra. Inténtalo de nuevo.</string>
-    <string name="strobe_frequency">Frecuencia · %1$d destellos por segundo</string>
     <string name="strobe_warning">Aviso: las luces intermitentes pueden afectar a personas con epilepsia fotosensible.</string>
     <string name="accent_pro_note">Ámbar y Dinámico son gratis. El resto de colores vienen con Pro para siempre.</string>
     <string name="privacy">Privacidad</string>
@@ -123,4 +117,34 @@
     <string name="strobe_flash_long">Largo</string>
     <string name="strobe_warning_title">Aviso de fotosensibilidad</string>
     <string name="strobe_warning_ok">Entendido</string>
+    <plurals name="strobe_frequency">
+        <item quantity="one">Frecuencia · %1$d destello por segundo</item>
+        <item quantity="many">Frecuencia · %1$d destellos por segundo</item>
+        <item quantity="other">Frecuencia · %1$d destellos por segundo</item>
+    </plurals>
+    <plurals name="pro_temp_title">
+        <item quantity="one">Probar Pro %1$d minuto</item>
+        <item quantity="many">Probar Pro %1$d minutos</item>
+        <item quantity="other">Probar Pro %1$d minutos</item>
+    </plurals>
+    <plurals name="pro_temp_body">
+        <item quantity="one">Mira %1$d vídeos seguidos con un solo toque y desbloquea los modos Pro durante %2$d minuto. Los anuncios siguen apareciendo.</item>
+        <item quantity="many">Mira %1$d vídeos seguidos con un solo toque y desbloquea los modos Pro durante %2$d minutos. Los anuncios siguen apareciendo.</item>
+        <item quantity="other">Mira %1$d vídeos seguidos con un solo toque y desbloquea los modos Pro durante %2$d minutos. Los anuncios siguen apareciendo.</item>
+    </plurals>
+    <plurals name="pro_batch_start">
+        <item quantity="one">Ver %1$d vídeo</item>
+        <item quantity="many">Ver %1$d vídeos</item>
+        <item quantity="other">Ver %1$d vídeos</item>
+    </plurals>
+    <plurals name="pro_disclose_title">
+        <item quantity="one">Vas a ver %1$d anuncio</item>
+        <item quantity="many">Vas a ver %1$d anuncios</item>
+        <item quantity="other">Vas a ver %1$d anuncios</item>
+    </plurals>
+    <plurals name="pro_disclose_body">
+        <item quantity="one">Se reproducirá %1$d anuncio de vídeo. Al terminarlo tendrás los modos Pro durante %2$d minutos.</item>
+        <item quantity="many">Se reproducirán %1$d anuncios de vídeo seguidos. Al terminarlos tendrás los modos Pro durante %2$d minutos.</item>
+        <item quantity="other">Se reproducirán %1$d anuncios de vídeo seguidos. Al terminarlos tendrás los modos Pro durante %2$d minutos.</item>
+    </plurals>
 </resources>

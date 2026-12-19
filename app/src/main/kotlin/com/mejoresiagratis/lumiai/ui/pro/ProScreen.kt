@@ -25,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -41,6 +42,9 @@ import com.mejoresiagratis.lumiai.ui.common.OptionSection
 import com.mejoresiagratis.lumiai.ui.common.findActivity
 
 /** Formatea milisegundos restantes como m:ss. */
+/** Minutos de Pro temporal, como Int para los plurales. */
+private val TEMP_MIN: Int = (TEMP_PRO_MS / 60_000).toInt()
+
 fun formatLeft(ms: Long): String {
     val s = (ms + 999) / 1000
     return "%d:%02d".format(s / 60, s % 60)
@@ -86,8 +90,8 @@ fun ProScreen(onBack: () -> Unit, vm: ProViewModel = hiltViewModel()) {
 
             // Pro temporal
             if (!ent.lifetime) {
-                OptionSection(stringResource(R.string.pro_temp_title, TEMP_PRO_MS / 60_000)) {
-                    Text(stringResource(R.string.pro_temp_body, REWARDED_BATCH, TEMP_PRO_MS / 60_000), style = MaterialTheme.typography.bodyMedium)
+                OptionSection(pluralStringResource(R.plurals.pro_temp_title, TEMP_MIN, TEMP_MIN)) {
+                    Text(pluralStringResource(R.plurals.pro_temp_body, TEMP_MIN, REWARDED_BATCH, TEMP_MIN), style = MaterialTheme.typography.bodyMedium)
                     if (ent.tempLeftMs > 0) {
                         Text(
                             stringResource(R.string.pro_temp_left, formatLeft(ent.tempLeftMs)),
@@ -111,7 +115,7 @@ fun ProScreen(onBack: () -> Unit, vm: ProViewModel = hiltViewModel()) {
                     ) {
                         Text(
                             if (playing != null) stringResource(R.string.pro_batch_playing, playing.n, REWARDED_BATCH)
-                            else stringResource(R.string.pro_batch_start, REWARDED_BATCH - ent.batchDone)
+                            else pluralStringResource(R.plurals.pro_batch_start, REWARDED_BATCH - ent.batchDone, REWARDED_BATCH - ent.batchDone)
                         )
                     }
                     when (batch) {
@@ -128,8 +132,8 @@ fun ProScreen(onBack: () -> Unit, vm: ProViewModel = hiltViewModel()) {
     if (disclose) {
         AlertDialog(
             onDismissRequest = { disclose = false },
-            title = { Text(stringResource(R.string.pro_disclose_title, REWARDED_BATCH - ent.batchDone)) },
-            text = { Text(stringResource(R.string.pro_disclose_body, REWARDED_BATCH - ent.batchDone, TEMP_PRO_MS / 60_000)) },
+            title = { Text(pluralStringResource(R.plurals.pro_disclose_title, REWARDED_BATCH - ent.batchDone, REWARDED_BATCH - ent.batchDone)) },
+            text = { Text(pluralStringResource(R.plurals.pro_disclose_body, REWARDED_BATCH - ent.batchDone, REWARDED_BATCH - ent.batchDone, TEMP_MIN)) },
             confirmButton = {
                 TextButton(onClick = { disclose = false; activity?.let(vm::watchBatch) }) { Text(stringResource(R.string.pro_disclose_go)) }
             },

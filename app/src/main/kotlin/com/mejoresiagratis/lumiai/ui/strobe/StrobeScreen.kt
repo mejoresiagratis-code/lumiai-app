@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -135,7 +136,7 @@ fun StrobeScreen(
                     onSelect = { hz = STROBE_PRESETS_HZ[it]; save(); if (running) go() },
                 )
             }
-            OptionSection(stringResource(R.string.strobe_frequency, hz)) {
+            OptionSection(pluralStringResource(R.plurals.strobe_frequency, hz, hz)) {
                 WavySlider(
                     value = (hz - 1) / 14f,
                     onValueChange = { f -> hz = (1 + f * 14).roundToInt().coerceIn(1, 15) },
@@ -143,7 +144,7 @@ fun StrobeScreen(
                     activeColor = cs.primary,
                     inactiveColor = cs.onSurface.copy(alpha = 0.25f),
                     thumbColor = cs.onSurface,
-                    label = stringResource(R.string.strobe_frequency, hz),
+                    label = pluralStringResource(R.plurals.strobe_frequency, hz, hz),
                 )
             }
             OptionSection(stringResource(R.string.strobe_flash_length)) {
