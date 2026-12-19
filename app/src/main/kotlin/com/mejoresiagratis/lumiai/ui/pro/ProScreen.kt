@@ -69,7 +69,7 @@ fun ProScreen(onBack: () -> Unit, vm: ProViewModel = hiltViewModel()) {
         ) {
             ModeHeader(stringResource(R.string.pro_title), onBack = { vm.clearBatch(); onBack() })
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                ExpressiveBlob(lobes = 8, color = cs.tertiary, size = 120.dp, active = ent.proModes)
+                ExpressiveBlob(lobes = 8, depth = .16f, color = cs.tertiary, size = 120.dp, active = ent.proModes)
             }
 
             // Pro para siempre

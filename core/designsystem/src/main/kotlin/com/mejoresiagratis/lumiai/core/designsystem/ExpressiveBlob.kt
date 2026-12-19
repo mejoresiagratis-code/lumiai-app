@@ -27,8 +27,10 @@ import kotlin.math.sin
 
 /**
  * Forma expresiva con [lobes] lóbulos (galleta, flor, trébol…), al estilo de MaterialShapes.
- * Cuando [active] es true gira despacio y se "infla"; al apagarse se redondea hacia un círculo.
- * Cada modo usa su propio número de lóbulos (docs/MODOS.md).
+ * Misma fórmula y valores que el mockup elegido (docs/v2/mockups, `shape(n, d)`): radio
+ * r·(1 − d + d·cos(n·θ)) y la forma ocupa el 92 % de la caja. Cada modo tiene sus lóbulos y su
+ * profundidad (docs/MODOS.md); en reposo la forma se mantiene marcada, nunca se aplana a un
+ * círculo. Cuando [active] es true gira despacio y se infla un poco más.
  */
 @Composable
 fun ExpressiveBlob(
@@ -41,7 +43,7 @@ fun ExpressiveBlob(
     reduceMotion: Boolean = false,
     content: @Composable () -> Unit = {},
 ) {
-    val d by animateFloatAsState(if (active) depth else depth * 0.25f, label = "blobDepth")
+    val d by animateFloatAsState(if (active) depth * 1.15f else depth, label = "blobDepth")
     val spin = rememberInfiniteTransition(label = "blobSpin")
     val angle by spin.animateFloat(
         initialValue = 0f,
@@ -51,7 +53,7 @@ fun ExpressiveBlob(
     )
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            val r = min(this.size.width, this.size.height) / 2f
+            val r = min(this.size.width, this.size.height) / 2f * 0.92f
             val c = Offset(this.size.width / 2f, this.size.height / 2f)
             val path = blobPath(lobes, d, r, c)
             rotate(if (active && !reduceMotion) angle else 0f, c) {
@@ -62,7 +64,7 @@ fun ExpressiveBlob(
     }
 }
 
-internal fun blobPath(lobes: Int, depth: Float, r: Float, c: Offset, points: Int = 180): Path {
+internal fun blobPath(lobes: Int, depth: Float, r: Float, c: Offset, points: Int = 240): Path {
     val p = Path()
     for (i in 0..points) {
         val a = i.toFloat() / points * 2f * Math.PI.toFloat()

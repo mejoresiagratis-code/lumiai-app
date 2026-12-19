@@ -50,6 +50,8 @@ import kotlin.math.roundToInt
 
 private data class ModeCard(
     val lobes: Int,
+    /** Profundidad de los lóbulos, la misma del mockup elegido. */
+    val depth: Float,
     @StringRes val title: Int,
     @StringRes val desc: Int,
     val pro: Boolean,
@@ -58,14 +60,14 @@ private data class ModeCard(
 )
 
 private val modes = listOf(
-    ModeCard(4, R.string.mode_screen, R.string.mode_screen_desc, false, Route.SCREEN),
-    ModeCard(3, R.string.mode_sos, R.string.mode_sos_desc, false, Route.SOS),
-    ModeCard(12, R.string.mode_strobe, R.string.mode_strobe_desc, true, Route.STROBE),
-    ModeCard(6, R.string.mode_morse, R.string.mode_morse_desc, true),
-    ModeCard(5, R.string.mode_beacon, R.string.mode_beacon_desc, true),
-    ModeCard(2, R.string.mode_led, R.string.mode_led_desc, true),
-    ModeCard(10, R.string.mode_music, R.string.mode_music_desc, true),
-    ModeCard(7, R.string.mode_sound, R.string.mode_sound_desc, true),
+    ModeCard(4, .18f, R.string.mode_screen, R.string.mode_screen_desc, false, Route.SCREEN),
+    ModeCard(3, .20f, R.string.mode_sos, R.string.mode_sos_desc, false, Route.SOS),
+    ModeCard(12, .10f, R.string.mode_strobe, R.string.mode_strobe_desc, true, Route.STROBE),
+    ModeCard(6, .14f, R.string.mode_morse, R.string.mode_morse_desc, true),
+    ModeCard(5, .22f, R.string.mode_beacon, R.string.mode_beacon_desc, true),
+    ModeCard(2, .12f, R.string.mode_led, R.string.mode_led_desc, true),
+    ModeCard(10, .08f, R.string.mode_music, R.string.mode_music_desc, true),
+    ModeCard(7, .12f, R.string.mode_sound, R.string.mode_sound_desc, true),
 )
 
 /** Una fila del listado: tarjeta de modo o hueco de banner (cada 3 tarjetas, docs/MODOS.md). */
@@ -143,6 +145,7 @@ fun HomeScreen(vm: MainViewModel, onOpen: (Route) -> Unit) {
                         ) {
                             ExpressiveBlob(
                                 lobes = 9,
+                                depth = .12f,
                                 color = if (torch.isOn) cs.onPrimary else cs.primary,
                                 size = 64.dp,
                                 active = torch.isOn,
@@ -202,7 +205,7 @@ private fun ModeRow(card: ModeCard, locked: Boolean, onOpen: (Route) -> Unit) {
             .then(if (route != null) Modifier.clickable { onOpen(route) } else Modifier),
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            ExpressiveBlob(lobes = card.lobes, color = cs.primary, size = 40.dp, active = false)
+            ExpressiveBlob(lobes = card.lobes, depth = card.depth, color = cs.primary, size = 44.dp, active = false)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
