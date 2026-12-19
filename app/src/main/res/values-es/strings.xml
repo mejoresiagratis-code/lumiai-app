@@ -110,4 +110,17 @@
     <string name="privacy_options">Opciones de privacidad de anuncios</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="version_label">Versión %1$s</string>
+    <string name="torch_auto_off">Linterna · apagado automático</string>
+    <string name="torch_auto_off_note">Apaga la linterna pasado ese tiempo, aunque salgas de la app. Con el móvil en reposo profundo puede tardar algo más.</string>
+    <string name="strobe_presets">Preajustes</string>
+    <string name="strobe_preset_slow">Lento</string>
+    <string name="strobe_preset_party">Fiesta</string>
+    <string name="strobe_preset_fast">Rápido</string>
+    <string name="strobe_preset_max">Máximo</string>
+    <string name="strobe_flash_length">Duración del destello</string>
+    <string name="strobe_flash_short">Corto</string>
+    <string name="strobe_flash_medium">Medio</string>
+    <string name="strobe_flash_long">Largo</string>
+    <string name="strobe_warning_title">Aviso de fotosensibilidad</string>
+    <string name="strobe_warning_ok">Entendido</string>
 </resources>

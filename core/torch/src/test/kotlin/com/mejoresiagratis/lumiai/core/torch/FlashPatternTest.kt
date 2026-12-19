@@ -23,6 +23,12 @@ class FlashPatternTest {
         assertEquals(40L, p.steps.first().ms)
     }
 
+    @Test fun `estrobo a 15 Hz con destello corto mantiene el periodo y un destello visible`() {
+        val p = FlashPattern.strobe(15f, 0.2f)
+        assertTrue(p.steps[0].on && p.steps[0].ms >= 10)
+        assertTrue(p.totalMs in 64..68)
+    }
+
     @Test fun `estrobo acota frecuencias absurdas`() {
         assertTrue(FlashPattern.strobe(1000f).steps.all { it.ms >= 10 })
     }

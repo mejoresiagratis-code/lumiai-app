@@ -1,5 +1,7 @@
 # Prueba de la 1.0 en el S26 Ultra (APK de laboratorio)
 
+> **Recomendado:** usa la prueba guiada del propio APK (Principal → Laboratorio Samsung → ▶ Prueba guiada 1.0). Hace sola lo medible, pregunta Sí/No el resto y genera un informe para Descargar/Compartir/Copiar. Esta tabla es la versión manual equivalente.
+
 APK: artefacto `lumiai-v2-lab-N` del último run verde. En el APK de prueba los anuncios son **de prueba de Google** y la compra solo funciona si tu cuenta es tester de licencias y `pro_lifetime` existe en Play Console.
 
 | # | Qué probar | Esperado |

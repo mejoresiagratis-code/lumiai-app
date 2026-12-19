@@ -1,28 +1,65 @@
 # HANDOFF — estado vivo de LumiAI v2
 
-Última actualización: 18-dic-2026 · Por: Producto (coordinador)
+Última actualización: 18-dic-2026 21:00 (Madrid) · Por: Claude (Android + QA)
+Lee esto entero antes de tocar nada. Después, `AGENTS.md`.
 
-## Estado
-- Plan maestro (`PLAN.md`) con decisiones del propietario del 18-dic: ADR-001 aceptado (mismo repo/paquete, ramas v1/v2), interfaz elegida y vistas de cada modo (`MODOS.md`, `mockups/`), monetización 2,99 € / 5 min por una tanda de 3 anuncios en un toque; Pantalla y Lámpara de color fusionadas; acento de tema elegible.
-- ADR-002 (Samsung) propuesto, pendiente del spike.
+## En una frase
+La **1.0 está programada y compila en verde** en la rama `v2` (APK de laboratorio + AAB firmado para Play). Falta que el propietario pruebe en su Samsung S26 Ultra con la **prueba guiada** y haga los pasos de Play/AdMob.
 
-## Código (rama `v2`)
-- Esqueleto compilando en CI (workflow `LumiAI v2 build`, run verde 18-dic-2026): `:app`, `:core:designsystem`, `:core:torch`.
-- Toolchain: AGP 9.1.1 (Kotlin integrado), Gradle 9.3.1, Kotlin 2.2.10, KSP 2.3.6, Hilt 2.59.2, compileSdk 37, targetSdk 36, BOM 2026.11.01 (Material3 1.5.0 Expressive).
-- APK de laboratorio: artefacto `lumiai-v2-lab-N` de cada run (id `com.mejoresiagratis.lumiai.v2dev`, convive con la app de Play).
-- Rama `v1` = main congelado (b999318). El tag `v1-final` no se pudo subir desde el entorno de Claude.
+## Decisiones del propietario (Pablo) — no reabrir sin él
+| Tema | Decisión |
+|---|---|
+| Repo | Mismo repo `mejoresiagratis-code/lumiai-app` (público, no se paga privado), mismo paquete `com.mejoresiagratis.lumiai`, mismo Firebase/google-services. |
+| Ramas | `v1` = app anterior congelada (= main b999318). `v2` = app nueva desde 0. Independientes: se puede volver a v1. `versionCode` = minutos desde 2026-01-01 + 1000 (siempre sube). |
+| Interfaz | Principal en UNA columna: linterna fija arriba, una tarjeta por modo, banner cada 3 tarjetas. Vistas de modo estilo "propuesta 1" (orbe/forma expresiva, oscuro cálido). Material 3 Expressive. |
+| Botones | Grupos siempre en una sola línea o filas alineadas (pesos iguales), nunca saltos libres. |
+| Pantalla + Lámpara de color | Fusionadas: modo Pantalla con pestañas Blanca (gratis) y Color (Pro, llega en 1.4). |
+| Tema | Color de acento elegible. Ámbar y Dinámico gratis; Cian/Coral/Lima/Violeta con Pro para siempre. |
+| Pro para siempre | `pro_lifetime`, pago único 2,99 €. Quita TODOS los anuncios para siempre. |
+| Pro temporal | UNA tanda de 3 vídeos recompensados seguidos con UN toque → modos Pro 5 min. Los anuncios siguen. Luego se vuelven a bloquear. |
+| Samsung (ADR-002, spike 18-dic) | Continuo por API de linterna, sin servicio en primer plano ni notificación propia. Patrones (SOS, estrobo…) por **sesión de cámara solo en Samsung** (la API hace parpadear la notificación de One UI); permiso CAMERA pedido solo ahí con explicación previa. |
+| Logs | El propietario quiere registros copiables/descargables en un toque para pasarlos a la IA. |
 
-## 1.0 (18-dic-2026)
-- Hecho en `v2`: Pantalla (Blanca), SOS, Estrobo (primer modo Pro), widget, accesos directos, tile; Pro para siempre `pro_lifetime` (Billing 9); tanda de 3 recompensados → 5 min de Pro; AdMob con UMP, banners e intersticial; acentos Pro; AAB firmado en CI.
-- Patrones: sesión de cámara solo en Samsung (ADR-002 aceptado).
-- Pendiente del propietario: `docs/play/CHECKLIST-1.0.md` (bloques AdMob, producto en Play, URL de privacidad, prueba cerrada). Prueba manual: `docs/qa/prueba-1.0.md`.
+## Qué hay en `v2` (código)
+- Módulos: `:app`, `:core:designsystem` (tema, ExpressiveBlob, WavySlider, ConnectedChoice), `:core:torch` (Camera2TorchController = único dueño del LED, PatternRunner con ruta Samsung/cámara, FlashPattern, CameraSessionFlash).
+- `app`: `MainActivity` (rutas enum: HOME, SETTINGS, LAB, SCREEN, SOS, STROBE, PRO, GUIDED), `ui/home`, `ui/screen` (Pantalla), `ui/sos`, `ui/strobe` (Pro), `ui/pattern` (PatternViewModel + permiso de cámara), `ui/pro`, `ui/settings`, `ui/lab` (laboratorio + prueba guiada, solo debug), `tile`, `widget` (RemoteViews), `monetization` (BillingRepository, Entitlements, MonetizationStore), `ads` (AdsManager con UMP/intersticial/tanda, BannerAd).
+- Diagnóstico: todo (linterna, patrones, anuncios, compras, pasos de la prueba) va a `TorchController.note()`; el laboratorio lo muestra con hora real y lo copia.
+- Toolchain: AGP 9.1.1 (Kotlin integrado), Gradle 9.3.1, Kotlin 2.2.10, KSP 2.3.6, Hilt 2.59.2, compileSdk 37, targetSdk 36, BOM 2026.11.01 (Material3 1.5.0), ads 25.2.0, UMP 4.0.0, Billing 9.1.0.
+- IDs AdMob: debug = IDs de prueba de Google; release = app y recompensado reales (los de v1); banner/intersticial desde secretos `LUMI_ADMOB_BANNER` / `LUMI_ADMOB_INTERSTITIAL` (vacíos = no se piden).
+
+## CI
+- Workflow `.github/workflows/v2-build.yml` ("LumiAI v2 build"): push a `v2` → tests + lint + APK `lumiai-v2-lab-N` + AAB firmado `lumiai-v2-release-aab-N` (secretos de firma de v1, funcionan).
+- No se puede compilar en el contenedor de Claude (dl.google.com bloqueado): **toda verificación es por CI**. Mirar runs con `gh api repos/mejoresiagratis-code/lumiai-app/actions/runs?branch=v2`.
+- Último verde: run 50374524743 (prueba guiada).
+
+## Cómo prueba el propietario
+1. Instala `lumiai-v2-lab-N` (se llama "LumiAI v2 lab", id `com.mejoresiagratis.lumiai.v2dev`, convive con la app de Play).
+2. Principal → "Laboratorio Samsung" → **▶ Prueba guiada 1.0**: 19 pasos (desde el 18-dic se quitaron los que ya dieron verde y no dependen de Samsung: accesos directos, widget, Pantalla, SOS por pantalla, colores Pro, banners, accesos del icono); los medibles se hacen solos (latencias, ritmo de SOS/estrobo, Desactivar de Samsung, anuncios, Billing) y el resto son Sí/No con nota.
+3. Al final: **Descargar** (Descargas/LumiAI-prueba-*.md), **Compartir** o **Copiar**. Ese informe es lo que hay que analizar.
+- Guía manual equivalente: `docs/qa/prueba-1.0.md`. Spike Samsung: `docs/qa/spike-s26.md` (hecho, resultados en ADR-002).
+
+## Resultado en el S26 Ultra (18-dic-2026 22:29, lab 507721, 19 pasos)
+16 ✅ · 0 ❌ · 1 ⚠️ · 2 ℹ️. Linterna 13 ms, intensidad 5/5 niveles, SOS y estrobo por sesión de cámara con error medio 1-2 ms, sin parpadeo de Samsung, Desactivar detectado, tile OK, anuncios (UMP + intersticial + recompensado) cargan.
+- A12 ⚠️ esperado: el lab es `.v2dev` instalado a mano, Billing conecta pero `pro_lifetime` solo existirá para el paquete de Play. Se valida con el AAB en prueba cerrada.
+- M8/M9 ✅ verificados en la 2.ª pasada (22:33): tanda de 3 recompensados en 37 s → "5 min de Pro", estrobo Pro por sesión de cámara. Con Pro temporal se siguió mostrando intersticial, como está decidido.
+
+## Roadmap 1.1 (18-dic-2026, rama `feat/1.1-estrobo-apagado`)
+- **Apagado automático de la linterna** (Ajustes → Nunca/5/15/30 min): `autooff/AutoOff.kt`. Sin servicio en primer plano ni SCHEDULE_EXACT_ALARM: alarmas inexactas `setAndAllowWhileIdle` que saltan al 55 % de lo que falta hasta quedar a <30 s (ver LESSONS). Emulador: 5 min → apagada a los 4 min 50 s.
+- **Estrobo**: preajustes Lento/Fiesta/Rápido/Máximo (2/5/10/15 Hz), duración del destello Corto/Medio/Largo (20/50/80 %), opciones guardadas en DataStore y aviso de fotosensibilidad la primera vez. Emulador: aviso solo una vez, opciones recordadas al volver.
+- versionCode ahora es un `ValueSource` (la caché de configuración lo congelaba en builds locales).
+- S26 con el APK 1.1 (507741): prueba guiada 16 ✅ 0 ❌; A12 ⚠️ igual que antes.
 
 ## Pack gráfico (18-dic-2026)
 - Icono adaptativo nuevo (orbe con lente, monocromo), splash, tile/widget con glifo de linterna, glifos de modos e imágenes de Play (icono 512, gráfico destacado, 8 capturas ES) en `docs/play/assets/` (ver su README). Generador: `tools/brand/`.
 
 ## Siguiente paso
-1. Propietario: arrancar la prueba cerrada con la build actual; confirmar tipo de cuenta y dominio para privacidad/app-ads.txt.
-2. QA Samsung: ejecutar la prueba de `docs/qa/spike-s26.md` con el APK de laboratorio y anotar resultados en ADR-002.
+1. **Propietario:** probar en el S26 el apagado automático (5 min) y el estrobo con el APK corregido. Decidir: estado de comerciante en Play, sustituir la política publicada (es la de v1) y subir `app-ads.txt`.
+2. **Agente Android:** roadmap 1.2 (Morse) según `docs/PLAN.md` §6.
 
-## Bloqueos
-- Ninguno técnico. Ninguno de producto.
+## Bloqueos / pendientes del propietario
+- Tipo de cuenta de Play (personal/empresa) y dominio para privacidad y `app-ads.txt`.
+- Bloques AdMob de banner e intersticial (sin ellos la release solo muestra recompensados).
+- ~~Producto `pro_lifetime`~~ creado y activo el 18-dic-2026 (2,99 € final en España; base 2,49 € sin IVA).
+- Estado de comerciante a nivel de app (única declaración pendiente en Contenido de la app).
+- La política publicada en mejoresiagratis.com/lumiai/privacy-policy.html es la de v1 (dice que no usa cámara y habla de suscripción); `app-ads.txt` da 404.
+- Tag `v1-final` no se pudo subir desde el entorno de Claude (la rama `v1` basta).

@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +22,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,6 +47,8 @@ import com.mejoresiagratis.lumiai.core.designsystem.ConnectedChoice
 import com.mejoresiagratis.lumiai.core.designsystem.ExpressiveBlob
 import com.mejoresiagratis.lumiai.core.designsystem.WavySlider
 import com.mejoresiagratis.lumiai.core.torch.FlashPattern
+import com.mejoresiagratis.lumiai.data.STROBE_DUTIES
+import com.mejoresiagratis.lumiai.data.STROBE_PRESETS_HZ
 import com.mejoresiagratis.lumiai.ui.common.ModeHeader
 import com.mejoresiagratis.lumiai.ui.common.OptionSection
 import com.mejoresiagratis.lumiai.ui.pattern.LightSource
@@ -67,13 +72,18 @@ fun StrobeScreen(
     val s = settings ?: return
     val running by vm.running.collectAsStateWithLifecycle()
     val lit by vm.lit.collectAsStateWithLifecycle()
-    var hz by remember { mutableIntStateOf(8) }
-    var source by remember { mutableIntStateOf(LightSource.LED) }
+    var hz by remember { mutableIntStateOf(s.strobeHz) }
+    var duty by remember { mutableIntStateOf(s.strobeDuty) }
+    var source by remember { mutableIntStateOf(s.strobeSource) }
+    var askWarning by remember { mutableStateOf(false) }
 
     LaunchedEffect(proModes) { if (!proModes) { vm.stop(); onLocked() } }
 
-    fun go() = vm.start(FlashPattern.strobe(hz.toFloat()), source, vibrate = false, level = s.level)
+    fun go() = vm.start(FlashPattern.strobe(hz.toFloat(), STROBE_DUTIES[duty]), source, vibrate = false, level = s.level)
+    fun save() = main.setStrobe(hz, duty, source)
     val gatedStart = rememberCameraGate(vm, source, s.cameraAsked) { go() }
+    // Aviso de fotosensibilidad: se acepta una vez antes del primer estrobo.
+    fun startOrWarn() = if (s.strobeWarned) gatedStart() else askWarning = true
 
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
@@ -103,7 +113,7 @@ fun StrobeScreen(
                 Modifier
                     .fillMaxWidth()
                     .padding(vertical = 8.dp)
-                    .clickable(role = Role.Button) { if (running) vm.stop() else gatedStart() }
+                    .clickable(role = Role.Button) { if (running) vm.stop() else startOrWarn() }
                     .semantics { contentDescription = action },
                 contentAlignment = Alignment.Center,
             ) {
@@ -113,27 +123,66 @@ fun StrobeScreen(
                     Text(action, style = MaterialTheme.typography.titleMedium, color = cs.onPrimary)
                 }
             }
+            OptionSection(stringResource(R.string.strobe_presets)) {
+                ConnectedChoice(
+                    options = listOf(
+                        stringResource(R.string.strobe_preset_slow),
+                        stringResource(R.string.strobe_preset_party),
+                        stringResource(R.string.strobe_preset_fast),
+                        stringResource(R.string.strobe_preset_max),
+                    ),
+                    selected = STROBE_PRESETS_HZ.indexOf(hz),
+                    onSelect = { hz = STROBE_PRESETS_HZ[it]; save(); if (running) go() },
+                )
+            }
             OptionSection(stringResource(R.string.strobe_frequency, hz)) {
                 WavySlider(
                     value = (hz - 1) / 14f,
                     onValueChange = { f -> hz = (1 + f * 14).roundToInt().coerceIn(1, 15) },
-                    onValueChangeFinished = { if (running) go() },
+                    onValueChangeFinished = { save(); if (running) go() },
                     activeColor = cs.primary,
                     inactiveColor = cs.onSurface.copy(alpha = 0.25f),
                     thumbColor = cs.onSurface,
                     label = stringResource(R.string.strobe_frequency, hz),
                 )
             }
+            OptionSection(stringResource(R.string.strobe_flash_length)) {
+                ConnectedChoice(
+                    options = listOf(
+                        stringResource(R.string.strobe_flash_short),
+                        stringResource(R.string.strobe_flash_medium),
+                        stringResource(R.string.strobe_flash_long),
+                    ),
+                    selected = duty,
+                    onSelect = { duty = it; save(); if (running) go() },
+                )
+            }
             OptionSection(stringResource(R.string.sos_source)) {
                 ConnectedChoice(
                     options = listOf(stringResource(R.string.sos_led), stringResource(R.string.sos_screen), stringResource(R.string.sos_both)),
                     selected = source,
-                    onSelect = { source = it; if (running) go() },
+                    onSelect = { source = it; save(); if (running) go() },
                 )
             }
             Text(stringResource(R.string.strobe_warning), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
             BannerAd(visible = showBanner)
         }
+    }
+
+    if (askWarning) {
+        AlertDialog(
+            onDismissRequest = { askWarning = false },
+            title = { Text(stringResource(R.string.strobe_warning_title)) },
+            text = { Text(stringResource(R.string.strobe_warning)) },
+            confirmButton = {
+                TextButton(onClick = { askWarning = false; main.setStrobeWarned(); gatedStart() }) {
+                    Text(stringResource(R.string.strobe_warning_ok))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { askWarning = false }) { Text(stringResource(R.string.cancel)) }
+            },
+        )
     }
 
     if (running && source != LightSource.LED) {

@@ -50,7 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
  * es una herramienta interna de QA, no parte de la app publicada.
  */
 @Composable
-fun LabScreen(onBack: () -> Unit, vm: LabViewModel = hiltViewModel()) {
+fun LabScreen(onBack: () -> Unit, onGuided: () -> Unit, vm: LabViewModel = hiltViewModel()) {
     val state by vm.torchState.collectAsStateWithLifecycle()
     val log by vm.log.collectAsStateWithLifecycle()
     val running by vm.running.collectAsStateWithLifecycle()
@@ -82,6 +82,9 @@ fun LabScreen(onBack: () -> Unit, vm: LabViewModel = hiltViewModel()) {
         Column(Modifier.systemBarsPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row {
                 TextButton(onClick = { vm.stop(); onBack() }) { Text("← Laboratorio Samsung", fontWeight = FontWeight.Bold) }
+            }
+            Button(onClick = { vm.stop(); onGuided() }, modifier = Modifier.fillMaxWidth()) {
+                Text("▶ Prueba guiada 1.0 (automática + Sí/No, informe descargable)")
             }
             Text(
                 "Estado: " + (if (state.isOn) "encendida" else "apagada") +

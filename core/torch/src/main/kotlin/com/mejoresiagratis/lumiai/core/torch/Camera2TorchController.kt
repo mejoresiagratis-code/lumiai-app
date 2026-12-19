@@ -35,7 +35,7 @@ class Camera2TorchController @Inject constructor(
     )
     override val state: StateFlow<TorchState> = _state.asStateFlow()
 
-    private val _events = MutableSharedFlow<TorchEvent>(replay = 64, extraBufferCapacity = 64)
+    private val _events = MutableSharedFlow<TorchEvent>(replay = 300, extraBufferCapacity = 64)
     override val events: SharedFlow<TorchEvent> = _events.asSharedFlow()
 
     init {

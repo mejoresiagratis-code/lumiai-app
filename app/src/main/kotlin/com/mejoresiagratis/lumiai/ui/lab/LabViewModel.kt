@@ -37,7 +37,7 @@ class LabViewModel @Inject constructor(
 ) : ViewModel() {
 
     val torchState: StateFlow<TorchState> = torch.state
-    private val t0 = SystemClock.elapsedRealtime()
+    private val clock = java.text.SimpleDateFormat("HH:mm:ss.SSS", java.util.Locale.ROOT)
 
     private val _log = MutableStateFlow<List<String>>(emptyList())
     val log: StateFlow<List<String>> = _log.asStateFlow()
@@ -54,8 +54,9 @@ class LabViewModel @Inject constructor(
     }
 
     private fun append(e: TorchEvent) {
-        val secs = (e.atMs - t0) / 1000.0
-        val line = String.format(java.util.Locale.ROOT, "%7.2f s  %s", secs, e.text)
+        // Hora real del evento (atMs es elapsedRealtime): legible y comparable con vídeos y capturas.
+        val wall = System.currentTimeMillis() - (SystemClock.elapsedRealtime() - e.atMs)
+        val line = clock.format(java.util.Date(wall)) + "  " + e.text
         Log.i("LumiLab", line)
         _log.update { (it + line).takeLast(300) }
     }

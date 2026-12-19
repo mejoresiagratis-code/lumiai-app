@@ -16,6 +16,7 @@ import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.acknowledgePurchase
 import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
+import com.mejoresiagratis.lumiai.core.torch.TorchController
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -49,7 +50,10 @@ sealed interface PurchaseResult {
 class BillingRepository @Inject constructor(
     @ApplicationContext context: Context,
     private val store: MonetizationStore,
+    private val diag: TorchController,
 ) : PurchasesUpdatedListener {
+
+    private fun note(text: String) = diag.note("Compras: $text")
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val mutex = Mutex()
@@ -64,6 +68,10 @@ class BillingRepository @Inject constructor(
 
     private var details: ProductDetails? = null
 
+    private val _setupCode = MutableStateFlow<Int?>(null)
+    /** Código de conexión con Play (0 = OK); null mientras conecta. Para el laboratorio. */
+    val setupCode: StateFlow<Int?> = _setupCode.asStateFlow()
+
     private val _purchaseEvents = MutableStateFlow<PurchaseResult?>(null)
     val purchaseEvents: StateFlow<PurchaseResult?> = _purchaseEvents.asStateFlow()
 
@@ -76,6 +84,8 @@ class BillingRepository @Inject constructor(
     init {
         client.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {
+                note("conexión ${result.responseCode} ${result.debugMessage}")
+                _setupCode.value = result.responseCode
                 if (result.responseCode == BillingClient.BillingResponseCode.OK) refresh()
             }
 
@@ -105,6 +115,7 @@ class BillingRepository @Inject constructor(
         for (p in result.purchasesList) {
             if (PRO_LIFETIME_ID in p.products && p.purchaseState == Purchase.PurchaseState.PURCHASED && acknowledge(p)) ok = true
         }
+        note("Pro para siempre = $ok")
         setOwned(ok)
     }
 
@@ -121,7 +132,8 @@ class BillingRepository @Inject constructor(
                 )
                 .build()
         )
-        val d = result.productDetailsList?.firstOrNull() ?: return
+        val d = result.productDetailsList?.firstOrNull()
+        if (d == null) { note("producto $PRO_LIFETIME_ID no encontrado (${result.billingResult.responseCode})"); return }
         details = d
         _price.value = d.oneTimePurchaseOfferDetailsList?.firstOrNull()?.formattedPrice
     }
@@ -160,6 +172,7 @@ class BillingRepository @Inject constructor(
                 BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> { restore(); PurchaseResult.Success }
                 else -> PurchaseResult.Error(result.debugMessage)
             }
+            note("resultado de compra: $outcome")
             _purchaseEvents.value = outcome
         }
     }

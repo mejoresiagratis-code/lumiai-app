@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.mejoresiagratis.lumiai.R
+import com.mejoresiagratis.lumiai.data.TORCH_TIMERS_MIN
 import com.mejoresiagratis.lumiai.core.designsystem.Accent
 import com.mejoresiagratis.lumiai.core.designsystem.ConnectedChoice
 import com.mejoresiagratis.lumiai.core.designsystem.ThemeMode
@@ -75,6 +76,19 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onPro: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = onBack) { Text("← " + stringResource(R.string.back)) }
                 Text(stringResource(R.string.settings), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
+            }
+            Section(stringResource(R.string.torch_auto_off)) {
+                Column {
+                    ConnectedChoice(
+                        options = TORCH_TIMERS_MIN.map {
+                            if (it == 0) stringResource(R.string.screen_timer_never) else stringResource(R.string.minutes_short, it)
+                        },
+                        selected = s.torchAutoOff,
+                        onSelect = vm::setTorchAutoOff,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(stringResource(R.string.torch_auto_off_note), style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant)
+                }
             }
             Section(stringResource(R.string.theme)) {
                 ConnectedChoice(

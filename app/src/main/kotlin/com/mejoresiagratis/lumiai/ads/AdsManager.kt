@@ -15,6 +15,7 @@ import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import com.mejoresiagratis.lumiai.BuildConfig
+import com.mejoresiagratis.lumiai.core.torch.TorchController
 import com.mejoresiagratis.lumiai.monetization.Entitlements
 import com.mejoresiagratis.lumiai.monetization.MonetizationStore
 import com.mejoresiagratis.lumiai.monetization.REWARDED_BATCH
@@ -52,7 +53,11 @@ class AdsManager @Inject constructor(
     @ApplicationContext private val context: Context,
     private val entitlements: Entitlements,
     private val store: MonetizationStore,
+    private val diag: TorchController,
 ) {
+    /** Registro de diagnóstico compartido (se ve y se copia en el laboratorio). */
+    private fun note(text: String) = diag.note("Anuncios: $text")
+
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val consent: ConsentInformation = UserMessagingPlatform.getConsentInformation(context)
 
@@ -95,18 +100,29 @@ class AdsManager @Inject constructor(
     private fun afterConsent() {
         _privacyOptions.value =
             consent.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+        note("consentimiento ${consent.consentStatus}, puede pedir=${consent.canRequestAds()}, opciones privacidad=${_privacyOptions.value}")
         if (!consent.canRequestAds() || initStarted) return
         initStarted = true
         scope.launch {
             // Con Pro para siempre no se inicializa AdMob: cero peticiones.
-            if (!entitlements.state.value.showAds) return@launch
+            if (!entitlements.state.value.showAds) { note("Pro para siempre: AdMob no se inicia"); return@launch }
             MobileAds.initialize(context) {
+                note("AdMob iniciado")
                 _ready.value = true
                 preloadInterstitial()
                 preloadRewarded()
             }
         }
     }
+
+    /** Foto del estado de anuncios para la prueba guiada del laboratorio. */
+    fun diagnostics(): String =
+        "consentimiento=${consent.consentStatus} puedePedir=${consent.canRequestAds()} admob=${_ready.value} " +
+            "intersticialCargado=${interstitial != null} recompensadoCargado=${rewarded != null} " +
+            "bannerId=${BuildConfig.ADMOB_BANNER.isNotEmpty()} intersticialId=${BuildConfig.ADMOB_INTERSTITIAL.isNotEmpty()}"
+
+    val rewardedLoaded: Boolean get() = rewarded != null
+    val interstitialLoaded: Boolean get() = interstitial != null
 
     private fun canRequest() = _ready.value && consent.canRequestAds() && entitlements.state.value.showAds
 
@@ -117,8 +133,8 @@ class AdsManager @Inject constructor(
         interstitialLoading = true
         InterstitialAd.load(context, BuildConfig.ADMOB_INTERSTITIAL, AdRequest.Builder().build(),
             object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) { interstitial = ad; interstitialLoading = false }
-                override fun onAdFailedToLoad(error: LoadAdError) { interstitialLoading = false }
+                override fun onAdLoaded(ad: InterstitialAd) { interstitial = ad; interstitialLoading = false; note("intersticial cargado") }
+                override fun onAdFailedToLoad(error: LoadAdError) { interstitialLoading = false; note("intersticial sin cargar (${error.code}) ${error.message}") }
             })
     }
 
@@ -129,6 +145,14 @@ class AdsManager @Inject constructor(
             val firstSession = store.prefs.first().launches <= 1
             val ad = interstitial
             if (!canRequest() || firstSession || now - lastInterstitialAt < INTERSTITIAL_GAP_MS || ad == null) {
+                note(
+                    "intersticial no mostrado: " + when {
+                        !canRequest() -> "sin permiso/AdMob o con Pro"
+                        firstSession -> "primera sesión"
+                        now - lastInterstitialAt < INTERSTITIAL_GAP_MS -> "menos de 3 min desde el último"
+                        else -> "no cargado"
+                    }
+                )
                 preloadInterstitial()
                 return@launch
             }
@@ -138,6 +162,7 @@ class AdsManager @Inject constructor(
                 override fun onAdDismissedFullScreenContent() = preloadInterstitial()
                 override fun onAdFailedToShowFullScreenContent(error: AdError) = preloadInterstitial()
             }
+            note("intersticial mostrado")
             ad.show(activity)
         }
     }
@@ -150,11 +175,13 @@ class AdsManager @Inject constructor(
         RewardedAd.load(context, BuildConfig.ADMOB_REWARDED, AdRequest.Builder().build(),
             object : RewardedAdLoadCallback() {
                 override fun onAdLoaded(ad: RewardedAd) {
+                    note("recompensado cargado")
                     rewarded = ad
                     rewardedLoading = false
                     onRewardedLoaded?.invoke()
                 }
                 override fun onAdFailedToLoad(error: LoadAdError) {
+                    note("recompensado sin cargar (${error.code}) ${error.message}")
                     rewardedLoading = false
                     onRewardedLoaded?.invoke()
                 }
@@ -179,6 +206,7 @@ class AdsManager @Inject constructor(
     private fun playNext(activity: Activity) {
         val n = entitlements.state.value.batchDone + 1
         _batch.value = BatchState.Playing(n.coerceAtMost(REWARDED_BATCH))
+        note("tanda: vídeo $n de $REWARDED_BATCH")
         val ad = rewarded
         if (ad == null) {
             if (!rewardedLoading) preloadRewarded()
@@ -194,13 +222,16 @@ class AdsManager @Inject constructor(
         ad.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdShowedFullScreenContent() = preloadRewarded() // precarga del siguiente
             override fun onAdDismissedFullScreenContent() {
-                if (!earned) { _batch.value = BatchState.Idle; return }
+                if (!earned) { note("tanda: vídeo cerrado sin recompensa"); _batch.value = BatchState.Idle; return }
                 scope.launch {
                     val unlocked = store.addRewardedView(System.currentTimeMillis())
-                    if (unlocked) _batch.value = BatchState.Unlocked else playNext(activity)
+                    if (unlocked) { note("tanda completa: 5 min de Pro"); _batch.value = BatchState.Unlocked } else playNext(activity)
                 }
             }
-            override fun onAdFailedToShowFullScreenContent(error: AdError) { _batch.value = BatchState.Unavailable }
+            override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                note("recompensado no se pudo mostrar (${error.code}) ${error.message}")
+                _batch.value = BatchState.Unavailable
+            }
         }
         ad.show(activity) { earned = true }
     }

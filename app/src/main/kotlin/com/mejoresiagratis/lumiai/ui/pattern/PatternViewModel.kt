@@ -2,6 +2,9 @@ package com.mejoresiagratis.lumiai.ui.pattern
 
 import android.content.Context
 import android.os.Build
+import android.media.AudioAttributes
+import android.media.AudioManager
+import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -60,6 +63,7 @@ class PatternViewModel @Inject constructor(
     /** Reproduce [pattern] en bucle por la fuente elegida ([LightSource]). */
     fun start(pattern: FlashPattern, source: Int, vibrate: Boolean, level: Int) {
         stop()
+        vibrateLogged = false
         val onStep: (FlashPattern.Step) -> Unit = { step ->
             _lit.value = step.on
             if (vibrate && step.on) vibrate(step.ms)
@@ -86,13 +90,37 @@ class PatternViewModel @Inject constructor(
         _lit.value = false
     }
 
-    private fun vibrate(ms: Long) {
-        val v: Vibrator? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    private val vibrator: Vibrator? by lazy {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             context.getSystemService(VibratorManager::class.java)?.defaultVibrator
         } else {
-            context.getSystemService(Vibrator::class.java)
+            @Suppress("DEPRECATION")
+            context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
         }
-        v?.vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE))
+    }
+
+    private var vibrateLogged = false
+
+    /**
+     * Vibra como una ALARMA: en Samsung (One UI) las vibraciones sin uso declarado se tratan como
+     * respuesta táctil y se silencian con el modo silencio o la intensidad táctil a 0 (fallo M11 de lab-11).
+     */
+    private fun vibrate(ms: Long) {
+        val v = vibrator ?: return
+        if (!vibrateLogged) {
+            vibrateLogged = true
+            val ringer = context.getSystemService(AudioManager::class.java)?.ringerMode
+            runner.note("Vibración: motor=${v.hasVibrator()} · amplitud=${v.hasAmplitudeControl()} · timbre=$ringer · uso=ALARMA")
+        }
+        val effect = VibrationEffect.createOneShot(ms.coerceAtMost(1_000), 255)
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                v.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_ALARM))
+            } else {
+                @Suppress("DEPRECATION")
+                v.vibrate(effect, AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build())
+            }
+        }.onFailure { runner.note("Vibración falló: ${it.javaClass.simpleName}") }
     }
 
     override fun onCleared() {
