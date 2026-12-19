@@ -62,6 +62,19 @@ jobs:
           ./gradlew :app:bundleRelease --stacktrace
           echo "built=true" >> "$GITHUB_OUTPUT"
 
+      # Guarda de regresion (versión 507807): si R8 quita el constructor de WorkDatabase_Impl,
+      # la app de Play se cierra al arrancar. El mapping solo lista los métodos que siguen en el AAB.
+      - name: Check R8 kept WorkManager's database constructor
+        if: steps.release.outputs.built == 'true'
+        run: |
+          MAP=app/build/outputs/mapping/release/mapping.txt
+          awk '/^androidx\.work\.impl\.WorkDatabase_Impl -> /{f=1;next} /^[^ #]/{f=0} f' "$MAP" > wdb.txt
+          if ! grep -q ' <init>()' wdb.txt; then
+            echo "::error::R8 ha quitado WorkDatabase_Impl.<init>(): la release se cerraría al arrancar."
+            exit 1
+          fi
+          grep ' <init>()' wdb.txt
+
       - name: Upload release AAB
         if: steps.release.outputs.built == 'true'
         uses: actions/upload-artifact@v4
