@@ -25,7 +25,7 @@
 - Un solo dueño del LED: `core:torch` (`TorchController`, `PatternRunner`). El acceso Pro lo decide solo `monetization/Entitlements` (`proModes`, `showAds`).
 - Patrones en Samsung: sesión de cámara si hay permiso; en el resto, API de linterna (ADR-002). Los patrones solo corren con su vista visible.
 - Nada de micrófono, cuentas o servicios en primer plano fuera de la versión del roadmap que los introduce.
-- Cada string en `values/` (EN) y `values-es/` (ES).
+- Cada string en `values/` (EN) y en TODOS los idiomas: `values-es`, `values-b+es+419` (solo lo que cambia frente a `es`), `values-pt` (Brasil), `values-fr`, `values-de`, `values-it`, `values-ru`, `values-hi`, `values-in` (indonesio). Lint falla si falta alguno (MissingTranslation). Los recuentos van en `<plurals>` (ruso: one/few/many/other) y se leen con `pluralStringResource`. Las etiquetas de los grupos de botones deben caber en 412 dp sin reducir la letra (ver `docs/i18n.md`). Si añades un idioma: carpeta `values-*`, `res/xml/locales_config.xml` y su JSON en `tools/brand/i18n/`.
 
 ## Mapa
 - `docs/PLAN.md` — plan maestro y roadmap · `docs/MODOS.md` — vistas y opciones de cada modo

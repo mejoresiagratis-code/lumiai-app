@@ -1,6 +1,6 @@
 # HANDOFF — estado vivo de LumiAI v2
 
-Última actualización: 18-dic-2026 21:00 (Madrid) · Por: Claude (Android + QA)
+Última actualización: 19-dic-2026 04:00 (Madrid) · Por: Claude (traducción)
 Lee esto entero antes de tocar nada. Después, `AGENTS.md`.
 
 ## En una frase
@@ -51,6 +51,12 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 
 ## Pack gráfico (18-dic-2026)
 - Icono adaptativo nuevo (orbe con lente, monocromo), splash, tile/widget con glifo de linterna, glifos de modos e imágenes de Play (icono 512, gráfico destacado, 8 capturas ES) en `docs/play/assets/` (ver su README). Generador: `tools/brand/`.
+
+## Idiomas (19-dic-2026)
+- La app está en 10 idiomas, los mismos de la ficha de Play: en, es, es-419, pt-BR, fr, de, it, ru, hi, id. `locales_config.xml` los ofrece en el selector de idioma por app (Android 13+). Detalles y reglas en `docs/i18n.md`.
+- Base: los textos de las capturas de Play (antes bloques `ui` de `tools/brand/i18n/*.json`, ahora eliminados). Las capturas salen ya de los `strings.xml` de la app; se comprobó que regeneran el mismo texto, salvo ru (Холодный → Холод, Тёплый → Тепло en Tono, para que quepan).
+- Recuentos (estrobo Hz, minutos, vídeos/anuncios de la tanda) pasados a `<plurals>`.
+- `ConnectedChoice` reduce la letra hasta 11 sp antes de cortar con elipsis (pantallas de 360 dp).
 
 ## Siguiente paso
 1. **Propietario:** probar en el S26 el apagado automático (5 min) y el estrobo con el APK corregido. Decidir: estado de comerciante en Play, sustituir la política publicada (es la de v1) y subir `app-ads.txt`.

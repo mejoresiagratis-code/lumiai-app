@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Español de Latinoamérica: solo lo que cambia respecto a values-es (Android usa values-es para el resto). -->
+<resources>
+    <string name="torch_no_flash">Este teléfono no tiene flash</string>
+    <string name="intensity_not_supported">Este teléfono no permite ajustar la intensidad</string>
+    <string name="pro_batch_progress">Videos vistos: %1$d de %2$d</string>
+    <string name="pro_batch_playing">Video %1$d de %2$d…</string>
+    <string name="pro_batch_unavailable">Ahora no hay videos disponibles. Lo que ya viste se guarda; intenta de nuevo más tarde.</string>
+    <string name="pro_note_ads">Pro para siempre quita banners, intersticiales y videos. El desbloqueo con videos solo abre los modos Pro.</string>
+    <string name="torch_auto_off_note">Apaga la linterna pasado ese tiempo, aunque salgas de la app. Con el teléfono en reposo profundo puede tardar un poco más.</string>
+    <plurals name="strobe_frequency">
+        <item quantity="one">Frecuencia · %1$d destello por segundo</item>
+        <item quantity="many">Frecuencia · %1$d destellos por segundo</item>
+        <item quantity="other">Frecuencia · %1$d destellos por segundo</item>
+    </plurals>
+    <plurals name="pro_temp_title">
+        <item quantity="one">Probar Pro %1$d minuto</item>
+        <item quantity="many">Probar Pro %1$d minutos</item>
+        <item quantity="other">Probar Pro %1$d minutos</item>
+    </plurals>
+    <plurals name="pro_temp_body">
+        <item quantity="one">Mira %1$d videos seguidos con un solo toque y desbloquea los modos Pro durante %2$d minuto. Los anuncios siguen apareciendo.</item>
+        <item quantity="many">Mira %1$d videos seguidos con un solo toque y desbloquea los modos Pro durante %2$d minutos. Los anuncios siguen apareciendo.</item>
+        <item quantity="other">Mira %1$d videos seguidos con un solo toque y desbloquea los modos Pro durante %2$d minutos. Los anuncios siguen apareciendo.</item>
+    </plurals>
+    <plurals name="pro_batch_start">
+        <item quantity="one">Ver %1$d video</item>
+        <item quantity="many">Ver %1$d videos</item>
+        <item quantity="other">Ver %1$d videos</item>
+    </plurals>
+    <plurals name="pro_disclose_title">
+        <item quantity="one">Vas a ver %1$d anuncio</item>
+        <item quantity="many">Vas a ver %1$d anuncios</item>
+        <item quantity="other">Vas a ver %1$d anuncios</item>
+    </plurals>
+    <plurals name="pro_disclose_body">
+        <item quantity="one">Se reproducirá %1$d anuncio de video. Al terminarlo tendrás los modos Pro durante %2$d minutos.</item>
+        <item quantity="many">Se reproducirán %1$d anuncios de video seguidos. Al terminarlos tendrás los modos Pro durante %2$d minutos.</item>
+        <item quantity="other">Se reproducirán %1$d anuncios de video seguidos. Al terminarlos tendrás los modos Pro durante %2$d minutos.</item>
+    </plurals>
+</resources>

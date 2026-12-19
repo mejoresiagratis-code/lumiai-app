@@ -1,6 +1,6 @@
 {
- "_doc": "Textos de las imágenes de Play. 'ui' sustituye a los strings.xml de la app mientras la app no tenga ese idioma.",
- "android_qualifier": "es",
+ "_doc": "Textos de marketing de las imágenes de Play. Los textos de la interfaz salen de app/src/main/res/values-<android_qualifier>/strings.xml.",
+ "android_qualifier": "b+es+419",
  "tagline": "Linterna, luz de pantalla y SOS",
  "price": null,
  "buy_plain": "Comprar Pro",
@@ -9,10 +9,6 @@
   "Bluetooth",
   "Sonido"
  ],
- "ui": {
-  "pro_temp_body": "Mira 3 videos seguidos con un solo toque y desbloquea los modos Pro durante 5 minutos. Los anuncios siguen apareciendo.",
-  "pro_batch_start": "Ver %1$d videos"
- },
  "shots": {
   "01": [
    "Luz al instante",
