@@ -118,7 +118,7 @@ fun StrobeScreen(
                     .semantics { contentDescription = action },
                 contentAlignment = Alignment.Center,
             ) {
-                ExpressiveBlob(lobes = 12, color = if (running && lit) cs.tertiary else cs.primary, size = 200.dp, active = running)
+                ExpressiveBlob(lobes = 12, depth = .10f, color = if (running && lit) cs.tertiary else cs.primary, size = 200.dp, active = running)
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("$hz Hz", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = cs.onPrimary)
                     Text(action, style = MaterialTheme.typography.titleMedium, color = cs.onPrimary)

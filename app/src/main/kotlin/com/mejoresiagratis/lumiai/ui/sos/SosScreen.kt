@@ -108,7 +108,7 @@ fun SosScreen(main: MainViewModel, showBanner: Boolean, onBack: () -> Unit, vm: 
                     .semantics { contentDescription = action + " SOS" },
                 contentAlignment = Alignment.Center,
             ) {
-                ExpressiveBlob(lobes = 3, color = if (running && lit) SosRed else cs.primary, size = 200.dp, active = running)
+                ExpressiveBlob(lobes = 3, depth = .20f, color = if (running && lit) SosRed else cs.primary, size = 200.dp, active = running)
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("SOS", style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black, color = cs.onPrimary)
                     Text(action, style = MaterialTheme.typography.titleMedium, color = cs.onPrimary)
