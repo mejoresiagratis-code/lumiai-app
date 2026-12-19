@@ -30,7 +30,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = lumiVersionCode
-        versionName = "2.0.0-dev"
+        versionName = "2.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // URL pública de la política de privacidad (pendiente de dominio): -PprivacyUrl=… o LUMI_PRIVACY_URL.
         buildConfigField("String", "PRIVACY_URL", "\"${adUnit("privacyUrl", "LUMI_PRIVACY_URL")}\"")

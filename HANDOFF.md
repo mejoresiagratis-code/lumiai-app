@@ -1,6 +1,6 @@
 # HANDOFF — estado vivo de LumiAI v2
 
-Última actualización: 19-dic-2026 04:00 (Madrid) · Por: Claude (traducción)
+Última actualización: 19-dic-2026 12:00 (Madrid) · Por: Claude (arreglo del cierre al arrancar, 2.0.1)
 Lee esto entero antes de tocar nada. Después, `AGENTS.md`.
 
 ## En una frase
@@ -30,7 +30,8 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 ## CI
 - Workflow `.github/workflows/v2-build.yml` ("LumiAI v2 build"): push a `v2` → tests + lint + APK `lumiai-v2-lab-N` + AAB firmado `lumiai-v2-release-aab-N` (secretos de firma de v1, funcionan).
 - No se puede compilar en el contenedor de Claude (dl.google.com bloqueado): **toda verificación es por CI**. Mirar runs con `gh api repos/mejoresiagratis-code/lumiai-app/actions/runs?branch=v2`.
-- Último verde: run 50374524743 (prueba guiada).
+- Último verde: run 50477904148 (PR 16, arreglo R8). El CI también comprueba en `mapping.txt` que R8 no quita `WorkDatabase_Impl.<init>()`.
+- `versionName` se sube a mano en `app/build.gradle.kts` en cada versión que va a Play (el `versionCode` sube solo). Es lo que ven los testers y Ajustes.
 
 ## Cómo prueba el propietario
 1. Instala `lumiai-v2-lab-N` (se llama "LumiAI v2 lab", id `com.mejoresiagratis.lumiai.v2dev`, convive con la app de Play).
@@ -69,3 +70,7 @@ La **1.0 está programada y compila en verde** en la rama `v2` (APK de laborator
 - Estado de comerciante a nivel de app (única declaración pendiente en Contenido de la app).
 - La política publicada en mejoresiagratis.com/lumiai/privacy-policy.html es la de v1 (dice que no usa cámara y habla de suscripción); `app-ads.txt` da 404.
 - Tag `v1-final` no se pudo subir desde el entorno de Claude (la rama `v1` basta).
+
+## 2.0.1: la versión de Play se cerraba al arrancar (19-dic-2026)
+- La 507807 (2.0.0-dev) aprobada en prueba cerrada se cerraba al abrir: R8 quitaba el constructor de `WorkDatabase_Impl` (WorkManager llega con play-services-ads). Arreglo con `-keep` en `app/proguard-rules.pro` (PR 16) y guarda en CI. Detalle en `docs/LESSONS.md`.
+- `versionName` pasa a `2.0.1`. El APK de laboratorio no lo mostraba porque no se minifica: antes de subir a Play hay que probar un release minificado.
