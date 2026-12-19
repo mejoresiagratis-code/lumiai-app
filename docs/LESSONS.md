@@ -27,3 +27,7 @@ KSP >= 2.3.6, Hilt >= 2.59.2, `buildFeatures.resValues = true` si se usa `resVal
 ## Build local y alarmas (1.1, 18-dic)
 - Con `org.gradle.configuration-cache=true`, el `System.currentTimeMillis()` del versionCode se congelaba: builds locales seguidas salían con un versionCode menor (INSTALL_FAILED_VERSION_DOWNGRADE). Ahora es un `ValueSource` que se recalcula en cada build.
 - `setAndAllowWhileIdle` es inexacta: Android la puede retrasar hasta el 75 % de la espera (5 min → 8 min 45 s en el emulador). El apagado automático salta al 55 % de lo que falta hasta quedar a menos de 30 s, sin pedir SCHEDULE_EXACT_ALARM.
+
+## La release de Play se cerraba al arrancar (507807, 19-dic)
+- play-services-ads trae WorkManager 2.7 / Room 2.2.5, cuyas reglas de consumidor no sirven con R8 en modo completo: R8 quitaba el constructor sin argumentos de `androidx.work.impl.WorkDatabase_Impl` y la app moría al iniciar WorkManager, antes de pintar nada. El APK de laboratorio (debug, sin minificar) no lo muestra: hay que probar siempre un release minificado.
+- Arreglo: `-keep class * extends androidx.room.RoomDatabase { <init>(); }` en `app/proguard-rules.pro`. El CI comprueba en `mapping.txt` que `WorkDatabase_Impl.<init>()` sigue en el AAB y falla si no.
